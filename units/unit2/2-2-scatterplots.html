@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2-2: Scatterplots – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="2-2">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 2</a>
+        <span>›</span>
+        <span>Scatterplots</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 2 · Lesson 2</div>
+      <h1>Scatterplots</h1>
+      <p>A scatterplot is the fundamental tool for visualizing relationships between two quantitative variables. Learning to read and describe scatterplots accurately is one of the most important skills on the AP exam.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Identify explanatory and response variables in a bivariate context</li>
+        <li>Construct and interpret a scatterplot</li>
+        <li>Describe the direction, form, and strength of an association</li>
+        <li>Identify outliers and unusual features in a scatterplot</li>
+      </ul>
+    </div>
+
+    <!-- Section 1: Explanatory vs Response -->
+    <h2>Explanatory and Response Variables</h2>
+
+    <div class="definition">
+      <strong>Explanatory Variable (x):</strong> The variable that may explain or predict changes in the other variable. Also called the <em>independent variable</em> or <em>predictor variable</em>. Plotted on the horizontal axis.
+    </div>
+
+    <div class="definition">
+      <strong>Response Variable (y):</strong> The variable that may change in response to the explanatory variable. Also called the <em>dependent variable</em> or <em>outcome variable</em>. Plotted on the vertical axis.
+    </div>
+
+    <div class="example">
+      <strong>Example: Identifying Variables</strong>
+      <p>A researcher records the number of hours students study per week and their GPA.</p>
+      <ul>
+        <li><strong>Explanatory (x):</strong> Hours studied per week — this is the variable we think <em>explains</em> changes in GPA</li>
+        <li><strong>Response (y):</strong> GPA — this is the outcome we are trying to predict or understand</li>
+      </ul>
+      <p>Note: Sometimes the choice of which variable is explanatory and which is response is a matter of the research question, not a mathematical requirement.</p>
+    </div>
+
+    <div class="tip">
+      The explanatory variable does <strong>not</strong> need to cause changes in the response variable — it just might help explain or predict them. The labels "explanatory" and "response" reflect our research interest, not a causal relationship.
+    </div>
+
+    <!-- Section 2: Reading Scatterplots -->
+    <h2>Describing a Scatterplot: DOFS</h2>
+    <p>When describing a scatterplot on the AP exam, always comment on four features using the acronym <strong>DOFS</strong>:</p>
+
+    <div class="definition">
+      <strong>D — Direction:</strong> Is the association <em>positive</em> (as x increases, y tends to increase) or <em>negative</em> (as x increases, y tends to decrease)?
+    </div>
+
+    <div class="definition">
+      <strong>O — Outliers:</strong> Are there any individual points that fall far from the overall pattern?
+    </div>
+
+    <div class="definition">
+      <strong>F — Form:</strong> Does the pattern appear <em>linear</em> (points cluster around a straight line) or <em>nonlinear/curved</em> (points follow a curved pattern)?
+    </div>
+
+    <div class="definition">
+      <strong>S — Strength:</strong> How closely do the points follow the overall form? Described as <em>weak</em>, <em>moderate</em>, or <em>strong</em>.
+    </div>
+
+    <div class="example">
+      <strong>Example: Describing a Scatterplot</strong>
+      <p>A scatterplot shows the relationship between outdoor temperature (°F) on the x-axis and the number of hot chocolates sold at a cafe on the y-axis. The points form a fairly tight band that slopes downward from left to right, with one point far above the pattern near x = 40.</p>
+      <p><strong>Complete description:</strong> "There is a strong, negative, linear association between outdoor temperature and hot chocolate sales. As temperature increases, hot chocolate sales tend to decrease. There is one outlier — a day with approximately 40°F temperature that had unusually high sales, perhaps due to a local event."</p>
+    </div>
+
+    <!-- Section 3: Direction -->
+    <h2>Direction in Detail</h2>
+
+    <div class="definition">
+      <strong>Positive Association:</strong> Variables tend to increase together. High values of x tend to be paired with high values of y, and low values of x with low values of y.
+      <br/>Example: Height and weight of adults.
+    </div>
+
+    <div class="definition">
+      <strong>Negative Association:</strong> As one variable increases, the other tends to decrease.
+      <br/>Example: Miles driven and fuel remaining in a gas tank.
+    </div>
+
+    <div class="definition">
+      <strong>No Association:</strong> Knowing the value of x tells you nothing useful about the value of y.
+      <br/>Example: Shoe size and GPA.
+    </div>
+
+    <!-- Section 4: Form -->
+    <h2>Form: Linear vs. Nonlinear</h2>
+    <p>The <strong>form</strong> of an association describes the overall shape of the pattern in the scatterplot.</p>
+
+    <div class="definition">
+      <strong>Linear Form:</strong> The points cluster roughly around a straight line. This is the most common form discussed in AP Statistics. Linear regression tools are appropriate.
+    </div>
+
+    <div class="definition">
+      <strong>Nonlinear (Curved) Form:</strong> The points follow a curved pattern, such as a parabola or exponential curve. A straight-line model would be inappropriate; transformations may be needed (covered in Lesson 2-6).
+    </div>
+
+    <div class="tip">
+      On the AP exam, if a scatterplot shows a clear curve, do <strong>not</strong> fit a linear model. State that "the association is nonlinear" and that a linear model would not be appropriate.
+    </div>
+
+    <!-- Section 5: Strength -->
+    <h2>Strength of Association</h2>
+    <p>Strength describes how closely the points follow the overall pattern.</p>
+    <ul>
+      <li><strong>Strong:</strong> Points cluster tightly around the pattern; little scatter around the line or curve.</li>
+      <li><strong>Moderate:</strong> Points follow the pattern but with noticeable scatter.</li>
+      <li><strong>Weak:</strong> Points only vaguely follow the pattern; considerable scatter.</li>
+    </ul>
+    <p>Strength is relative and somewhat subjective when judged visually. The correlation coefficient $r$ provides a numerical measure of the strength and direction of a <em>linear</em> association (covered in Lesson 2-3).</p>
+
+    <!-- Section 6: Interactive Note -->
+    <div class="tip">
+      <strong>Interactive Visualization:</strong> Use the <em>Scatter &amp; Regression Explorer</em> in the course tools to experiment with adding, moving, and removing points. Watch how the direction, form, and strength change as you modify the data. Pay attention to how a single outlier can dramatically alter the apparent pattern.
+    </div>
+
+    <!-- Section 7: Outliers -->
+    <h2>Outliers in Scatterplots</h2>
+
+    <div class="definition">
+      <strong>Outlier (in a scatterplot):</strong> A point that falls far outside the overall pattern of the association. An outlier may have an unusual x-value, an unusual y-value (for its x), or both.
+    </div>
+
+    <div class="example">
+      <strong>Example: Types of Outliers</strong>
+      <p>Consider a scatterplot of study time vs. exam score for a class of 30 students where the overall pattern is a moderate positive linear association.</p>
+      <ul>
+        <li><strong>High leverage point:</strong> A student who studied 20 hours — far more than everyone else — has an extreme x-value, giving it high "leverage." Whether or not it is an outlier in y depends on the student's score.</li>
+        <li><strong>Regression outlier:</strong> A student who studied only 1 hour but scored 98% is an outlier because their score is far above what the pattern would predict.</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      Never ignore an outlier without investigation. An outlier might indicate a measurement error, a data entry mistake, or a genuinely unusual observation that tells an important story. Report its presence and, if known, its cause.
+    </div>
+
+    <!-- Practice Section -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> A scatterplot is made with "number of absences" on the x-axis and "final exam score" on the y-axis for students in a statistics class. The points slope downward from left to right and cluster fairly closely around a line, with one student who had 0 absences but scored very low. Which of the following best describes this scatterplot?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Strong positive linear association with an outlier</button>
+          <button class="choice-btn" data-choice="B">B. Strong negative linear association with an outlier</button>
+          <button class="choice-btn" data-choice="C">C. Weak negative linear association with no outliers</button>
+          <button class="choice-btn" data-choice="D">D. Strong negative nonlinear association with an outlier</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>The association is <em>negative</em> (more absences → lower scores), <em>linear</em> (points cluster around a line, not a curve), and <em>strong</em> (points cluster fairly closely). There is one outlier: the student with 0 absences who scored very low — their score is far below what the pattern would predict for someone with 0 absences.</p>
+          <p>Choice A is wrong because the direction is negative, not positive. Choice C is wrong because the strength is strong, not weak. Choice D is wrong because the form is linear, not nonlinear.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> A researcher is studying the relationship between the price of a used car (in thousands of dollars) and its age (in years). She plots age on the x-axis and price on the y-axis. Which of the following is the most appropriate interpretation of the variables?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Price is the explanatory variable because it is measured in dollars</button>
+          <button class="choice-btn" data-choice="B">B. Age is the response variable because older cars tend to be cheaper</button>
+          <button class="choice-btn" data-choice="C">C. Age is the explanatory variable because the researcher thinks age explains changes in price</button>
+          <button class="choice-btn" data-choice="D">D. The variables cannot be classified as explanatory and response because no experiment was conducted</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>The researcher plotted age on the x-axis (the typical location for the explanatory variable), and her research question is how age affects price. Therefore, <em>age</em> is the explanatory variable and <em>price</em> is the response variable.</p>
+          <p>Choice A is incorrect — the explanatory variable is not determined by the units of measurement. Choice B has the variable roles backwards. Choice D is incorrect — we can always label variables as explanatory and response based on our research question; an experiment is not required.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 3.</strong> A biology student creates a scatterplot of plant height (cm) after 4 weeks versus the amount of fertilizer applied (grams). The plot shows points that increase steeply at first and then level off, following a curved pattern. There is little scatter around this curve. Which description is most accurate?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Strong, positive, nonlinear association</button>
+          <button class="choice-btn" data-choice="B">B. Strong, positive, linear association</button>
+          <button class="choice-btn" data-choice="C">C. Moderate, positive, nonlinear association</button>
+          <button class="choice-btn" data-choice="D">D. Weak, positive, curved association</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          <p>The association is <em>positive</em> (more fertilizer → taller plants), <em>nonlinear</em> (the points follow a curve, not a straight line — it "increases steeply then levels off," suggesting a diminishing returns or logarithmic shape), and <em>strong</em> (little scatter around the curve).</p>
+          <p>Choice B is wrong because the form is clearly described as curved, not linear. Choices C and D are wrong about the strength — "little scatter" indicates a strong association.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="2-2">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="2-1-two-way-tables.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Categorical Associations &amp; Two-Way Tables</span></span>
+      </a>
+      <a href="2-3-correlation.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Correlation</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

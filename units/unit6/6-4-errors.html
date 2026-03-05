@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-4: Type I &amp; Type II Errors – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-4">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 · Lesson 4</span>
+      <h1>Type I &amp; Type II Errors</h1>
+      <p class="lesson-subtitle">Every hypothesis test can make one of two kinds of mistakes. Understanding them is essential for designing good studies.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Define Type I error (false positive) and identify its probability as $\alpha$</li>
+        <li>Define Type II error (false negative) and identify its probability as $\beta$</li>
+        <li>Define the power of a test as $1 - \beta$</li>
+        <li>Explain the tradeoff between $\alpha$ and $\beta$</li>
+        <li>Describe the factors that increase power</li>
+        <li>Use a table to organize the four possible outcomes of a hypothesis test</li>
+      </ul>
+    </section>
+
+    <h2>1. The Reality of Decision Making</h2>
+    <p>When we conduct a hypothesis test, we make one of two decisions: reject $H_0$ or fail to reject $H_0$. But reality is separate from our decision. The null hypothesis is either actually true or actually false. This creates four possible scenarios — two correct decisions and two types of errors.</p>
+
+    <div class="formula-box">
+      <strong>The Four Possible Outcomes</strong>
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.6em;border:1px solid #ddd;"></th>
+            <th style="padding:0.6em;border:1px solid #ddd;text-align:center;">$H_0$ is Actually TRUE</th>
+            <th style="padding:0.6em;border:1px solid #ddd;text-align:center;">$H_0$ is Actually FALSE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:0.6em;border:1px solid #ddd;font-weight:600;">Reject $H_0$</td>
+            <td style="padding:0.6em;border:1px solid #ddd;text-align:center;background:#fee2e2;color:#991b1b;">Type I Error<br><small>Probability = $\alpha$</small></td>
+            <td style="padding:0.6em;border:1px solid #ddd;text-align:center;background:#dcfce7;color:#166534;">Correct Decision<br><small>Probability = Power = $1-\beta$</small></td>
+          </tr>
+          <tr>
+            <td style="padding:0.6em;border:1px solid #ddd;font-weight:600;">Fail to Reject $H_0$</td>
+            <td style="padding:0.6em;border:1px solid #ddd;text-align:center;background:#dcfce7;color:#166534;">Correct Decision<br><small>Probability = $1-\alpha$</small></td>
+            <td style="padding:0.6em;border:1px solid #ddd;text-align:center;background:#fee2e2;color:#991b1b;">Type II Error<br><small>Probability = $\beta$</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Type I Error</h2>
+    <div class="definition">
+      <strong>Type I Error (False Positive)</strong>
+      <p>A <strong>Type I error</strong> occurs when we <em>reject a null hypothesis that is actually true</em>. We conclude there is an effect when there really isn't one.</p>
+      <p>The probability of a Type I error equals the significance level: $P(\text{Type I error}) = \alpha$.</p>
+    </div>
+
+    <div class="example">
+      <strong>Type I Error in Context:</strong>
+      <ul>
+        <li><strong>Medical testing:</strong> A new drug actually has no effect, but our test concludes it does (false alarm). We approve an ineffective drug.</li>
+        <li><strong>Quality control:</strong> A production line is actually producing acceptable product, but our test says it's defective (false alarm). We shut down a fine assembly line.</li>
+        <li><strong>Criminal justice:</strong> A person is actually innocent, but is convicted (wrongly rejecting "innocent until proven guilty").</li>
+      </ul>
+    </div>
+
+    <p>By setting $\alpha = 0.05$, we are accepting a 5% chance of making a Type I error — a 5% chance of a false alarm — when $H_0$ is true. Choosing a smaller $\alpha$ (like 0.01) reduces this risk but has consequences (see below).</p>
+
+    <h2>3. Type II Error</h2>
+    <div class="definition">
+      <strong>Type II Error (False Negative)</strong>
+      <p>A <strong>Type II error</strong> occurs when we <em>fail to reject a null hypothesis that is actually false</em>. We miss a real effect. The probability of a Type II error is denoted $\beta$.</p>
+    </div>
+
+    <div class="example">
+      <strong>Type II Error in Context:</strong>
+      <ul>
+        <li><strong>Medical testing:</strong> A new drug actually works, but our test fails to detect the benefit. We miss an effective drug.</li>
+        <li><strong>Quality control:</strong> A production line is actually producing defective items, but our test says everything is fine. We ship bad products.</li>
+        <li><strong>Criminal justice:</strong> A guilty person is acquitted (failing to reject "innocent" when they are actually guilty).</li>
+      </ul>
+    </div>
+
+    <h2>4. Power of a Test</h2>
+    <div class="definition">
+      <strong>Power</strong>
+      <p>The <strong>power</strong> of a hypothesis test is the probability of correctly rejecting a false null hypothesis:</p>
+      $$\text{Power} = 1 - \beta = P(\text{reject } H_0 \mid H_0 \text{ is false})$$
+      <p>A high-powered test is sensitive — it reliably detects real effects. We want power to be high (ideally 0.80 or more).</p>
+    </div>
+
+    <h2>5. The Tradeoff Between $\alpha$ and $\beta$</h2>
+    <p>For a fixed sample size, there is an unavoidable tradeoff between the two error probabilities:</p>
+    <ul>
+      <li>If you decrease $\alpha$ (require stronger evidence to reject $H_0$), you make it harder to reject — meaning more Type II errors, so $\beta$ increases.</li>
+      <li>If you increase $\alpha$ (easier to reject $H_0$), you get fewer Type II errors ($\beta$ decreases) but more Type I errors.</li>
+    </ul>
+
+    <div class="warning">
+      <strong>You cannot simultaneously minimize both error types</strong> (for fixed $n$). The only way to reduce both is to increase the sample size — more data means a more powerful test that also maintains a low $\alpha$.
+    </div>
+
+    <div class="example">
+      <strong>Analogy — Smoke Detector:</strong> Imagine a smoke detector's sensitivity. If it is set very sensitively (like a low $\alpha$), it catches every real fire but rarely goes off on false alarms. Wait — that analogy goes the other way. A <em>hypersensitive</em> alarm rings at any smoke (many false positives = high $\alpha$). A <em>desensitized</em> alarm requires heavy smoke to ring (low $\alpha$, high $\beta$ — misses small fires). The ideal is a sensitive detector that reliably catches real fires without too many false alarms — achieved by good design (larger sample size) rather than just adjusting the threshold.
+    </div>
+
+    <h2>6. What Increases Power?</h2>
+    <p>Since power $= 1 - \beta$, anything that reduces $\beta$ increases power:</p>
+
+    <div class="formula-box">
+      <strong>Factors That Increase Power</strong>
+      <ol>
+        <li><strong>Larger sample size $n$</strong> — The most reliable way. More data → smaller standard error → easier to detect real differences.</li>
+        <li><strong>Larger significance level $\alpha$</strong> — Lowering the bar for rejection increases power but also increases the Type I error rate.</li>
+        <li><strong>Larger true effect size</strong> — If the truth is far from $H_0$ (e.g., $p = 0.80$ when $H_0$ says $p = 0.50$), it is easier to detect.</li>
+        <li><strong>One-sided vs. two-sided test</strong> — A one-sided test has more power in the direction tested, because all of $\alpha$ goes into one tail rather than splitting it.</li>
+        <li><strong>Lower variability</strong> — Reducing measurement error or natural variation increases power.</li>
+      </ol>
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Which Error Is Worse? It Depends on Context</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>There is no universal answer to "which error is worse." The answer depends entirely on the consequences.</p>
+        <p><strong>When Type I errors are worse:</strong> Suppose you are testing whether a new treatment has dangerous side effects. $H_0$ says "no dangerous effects." A Type I error means you conclude there are dangerous effects when there aren't — wasting resources and alarming people needlessly. Here, you want $\alpha$ small (say 0.01).</p>
+        <p><strong>When Type II errors are worse:</strong> Suppose you are testing whether a water supply contains a toxic contaminant. $H_0$ says "water is safe." A Type II error means you say the water is safe when it's actually contaminated — a potentially deadly mistake. Here, you want $\beta$ small, which means using a larger $\alpha$ and a large sample.</p>
+        <p>The FDA uses different standards for approving drugs vs. screening for medical conditions. For drug approval, the evidence bar is very high (small $\alpha$, accept more Type II errors). For cancer screening, missing a real case (Type II error) is catastrophic, so screening tests are designed with high sensitivity (low $\beta$, more false positives).</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> A researcher is testing $H_0$: the new teaching method has no effect on test scores. The researcher rejects $H_0$ and concludes the method improves scores. However, the new method actually has no effect. What type of error, if any, was made?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. No error — the researcher made the correct decision.</button>
+          <button class="choice-btn" data-choice="B">B. Type I error — $H_0$ was true but was rejected.</button>
+          <button class="choice-btn" data-choice="C">C. Type II error — $H_0$ was true but was not rejected.</button>
+          <button class="choice-btn" data-choice="D">D. Type II error — $H_0$ was false but was rejected.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The null hypothesis ($H_0$: no effect) was actually true — the method has no effect. But the researcher rejected $H_0$, concluding it did have an effect. Rejecting a true null hypothesis is a <strong>Type I error</strong>. The probability of this happening is $\alpha$, the significance level. If $\alpha = 0.05$, there was a 5% chance of this error even when doing everything correctly.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A public health official tests whether the flu vaccine is effective ($H_0$: vaccine has no effect on flu rates). The true effectiveness of the vaccine is real — it genuinely reduces flu rates. The test fails to reject $H_0$. Which of the following is true?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. A Type I error was made; the official should set a lower $\alpha$ next time.</button>
+          <button class="choice-btn" data-choice="B">B. A Type I error was made because $H_0$ was not rejected even though $H_a$ was true.</button>
+          <button class="choice-btn" data-choice="C">C. A Type II error was made; $H_0$ was false (vaccine works) but was not rejected.</button>
+          <button class="choice-btn" data-choice="D">D. No error was made; failing to reject $H_0$ is always the correct decision.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> $H_0$ says the vaccine has no effect, but in reality the vaccine does work — so $H_0$ is false. The official failed to reject a false null hypothesis. This is a <strong>Type II error</strong>. The probability is $\beta$. To reduce the chance of this error, the official should have used a larger sample, which would have increased the power of the test.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> Which of the following actions would increase the power of a hypothesis test?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Increasing the sample size from $n = 50$ to $n = 200$</button>
+          <button class="choice-btn" data-choice="B">B. Decreasing the significance level from $\alpha = 0.05$ to $\alpha = 0.01$</button>
+          <button class="choice-btn" data-choice="C">C. Switching from a one-sided to a two-sided alternative hypothesis</button>
+          <button class="choice-btn" data-choice="D">D. Decreasing the effect size (i.e., the true $p$ moves closer to $p_0$)</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> Increasing the sample size is the best way to increase power without changing error probabilities in unfavorable ways. A larger $n$ reduces the standard error, making it easier to detect a real effect.</p>
+          <p>Choice B (decreasing $\alpha$) actually decreases power — it raises the bar for rejection, making more Type II errors.</p>
+          <p>Choice C (two-sided instead of one-sided) decreases power in the specific direction of interest, since $\alpha$ is split between both tails.</p>
+          <p>Choice D (true $p$ closer to $p_0$) decreases power — the smaller the effect, the harder it is to detect.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="6-4">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="6-3-ht-proportions.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Hypothesis Tests for Proportions</span></span>
+      </a>
+      <a href="6-5-power.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Power of a Test</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-1: Sampling Distribution of the Slope – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="9-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 9 · Lesson 1</span>
+      <h1>Sampling Distribution of the Slope</h1>
+      <p class="lesson-subtitle">The slope of a least-squares regression line varies from sample to sample. Understanding this variability is the foundation of inference for regression.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Distinguish between the true regression line $\mu_y = \alpha + \beta x$ and the sample regression line $\hat{y} = a + bx$</li>
+        <li>State and check the LINE conditions for regression inference</li>
+        <li>Describe the sampling distribution of the slope estimator $b$</li>
+        <li>Interpret the standard error of the slope $SE_b$</li>
+        <li>Identify the key features of residual plots for each condition</li>
+      </ul>
+    </section>
+
+    <h2>1. Two Regression Lines</h2>
+    <p>Recall from earlier units that we use least-squares regression to describe a linear relationship between two quantitative variables. But there is an important distinction between the <em>sample</em> line and the <em>population</em> line.</p>
+
+    <div class="definition">
+      <strong>True Population Regression Line</strong>
+      $$\mu_y = \alpha + \beta x$$
+      <p>This describes the true mean response $\mu_y$ for each value of $x$ in the population. The parameters $\alpha$ (intercept) and $\beta$ (slope) are fixed but unknown. We never know these exactly.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Sample Regression Line (Least Squares)</strong>
+      $$\hat{y} = a + bx$$
+      <p>This is computed from sample data using least squares. The slope $b$ and intercept $a$ are statistics — they estimate $\beta$ and $\alpha$ respectively. If we took a different sample, we would get a different $b$ and $a$.</p>
+    </div>
+
+    <div class="example">
+      <strong>Intuition:</strong> Suppose $\beta = 2.5$ (the true relationship: each extra hour of studying increases exam score by 2.5 points on average). If we sampled 20 students and computed the least-squares line, we might get $b = 2.3$. Another sample of 20: $b = 2.8$. Another: $b = 2.4$. The value of $b$ varies — it has a <strong>sampling distribution</strong>.
+    </div>
+
+    <h2>2. Conditions for Regression Inference: LINE</h2>
+    <p>For valid regression inference, four conditions must hold. The mnemonic LINE helps remember them.</p>
+
+    <div class="definition">
+      <strong>L — Linear</strong>
+      <p>The true relationship between $x$ and $y$ is linear. The mean response $\mu_y$ is a linear function of $x$.</p>
+      <p><em>How to check:</em> Examine a scatterplot of $y$ vs. $x$ — it should show a linear trend. More definitively, look at a <strong>residual plot</strong> (residuals vs. $x$ or $\hat{y}$) — it should show no clear pattern (no curve).</p>
+    </div>
+
+    <div class="definition">
+      <strong>I — Independent</strong>
+      <p>Individual observations are independent. The error for one observation does not affect the error for another.</p>
+      <p><em>How to check:</em> Comes from the study design — random sampling or random assignment ensures independence. Watch for time-series data where consecutive measurements may be correlated.</p>
+    </div>
+
+    <div class="definition">
+      <strong>N — Normal Errors</strong>
+      <p>For each value of $x$, the response values $y$ are normally distributed around the true line. Equivalently, the residuals are approximately normally distributed.</p>
+      <p><em>How to check:</em> A Normal probability plot of residuals should be roughly linear. Or: with large $n$, the CLT makes this less critical.</p>
+    </div>
+
+    <div class="definition">
+      <strong>E — Equal (Constant) Variance</strong>
+      <p>The standard deviation of $y$ (and the spread of errors) is the same for all values of $x$. This is also called <strong>homoscedasticity</strong>.</p>
+      <p><em>How to check:</em> In the residual plot, the vertical spread of residuals should be roughly constant across all values of $x$ (no funnel shape).</p>
+    </div>
+
+    <div class="tip">
+      <strong>Residual plots are key:</strong> On the AP exam, you will often be shown a residual plot and asked to check regression conditions. The three things to look for: (1) no curved pattern [Linear condition], (2) no funnel shape [Equal Variance], (3) no obvious outliers [can affect all conditions].
+    </div>
+
+    <div class="warning">
+      <strong>The "Random" condition:</strong> Many teachers include "Random" as a fifth condition (making it LINER). The data must come from a random sample or randomized experiment — otherwise inference is not valid. Always address this.
+    </div>
+
+    <h2>3. The Sampling Distribution of the Slope $b$</h2>
+    <p>If all LINE conditions are met, the sampling distribution of the slope estimator $b$ has these properties:</p>
+
+    <div class="formula-box">
+      <strong>Sampling Distribution of $b$</strong>
+      <ul>
+        <li><strong>Center:</strong> The mean of $b$ is $\beta$ — the sample slope is an unbiased estimator of the true slope.</li>
+        <li><strong>Spread:</strong> The standard deviation of $b$ is $\sigma_b = \frac{\sigma}{\sqrt{\sum(x_i - \bar{x})^2}}$ where $\sigma$ is the standard deviation of the errors.</li>
+        <li><strong>Shape:</strong> $b$ is normally distributed (when conditions hold).</li>
+      </ul>
+      <p>In practice, we estimate $\sigma$ with $s = \sqrt{\frac{\sum e_i^2}{n-2}}$ (the residual standard deviation), giving the <strong>standard error of the slope</strong>:</p>
+      $$SE_b = \frac{s}{\sqrt{\sum(x_i - \bar{x})^2}}$$
+    </div>
+
+    <div class="definition">
+      <strong>Interpretation of $SE_b$</strong>
+      <p>The standard error of the slope $SE_b$ measures how much the sample slope $b$ typically varies from the true slope $\beta$ due to sampling variability. Smaller $SE_b$ means $b$ is a more precise estimator of $\beta$.</p>
+    </div>
+
+    <div class="example">
+      <strong>What affects $SE_b$?</strong>
+      <ul>
+        <li><strong>Larger $n$:</strong> More data → smaller $SE_b$ → more precise slope estimate</li>
+        <li><strong>Greater spread in $x$ ($\sum(x_i-\bar{x})^2$ is larger):</strong> More variation in $x$ → smaller $SE_b$. This is why designed experiments that deliberately spread $x$ values give more precise slope estimates.</li>
+        <li><strong>Smaller error variance $\sigma^2$:</strong> Less scatter around the line → smaller $SE_b$</li>
+      </ul>
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Why df = n-2 for Regression, Not n-1</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>For one-sample t-procedures, df $= n - 1$ because we estimate one parameter ($\mu$) from the data when computing the standard deviation. For simple linear regression, we estimate <em>two</em> parameters: the intercept $\alpha$ and the slope $\beta$. Each estimated parameter "uses up" one degree of freedom, leaving df $= n - 2$.</p>
+        <p>This shows up in the residual standard deviation: $s = \sqrt{\sum e_i^2/(n-2)}$. Dividing by $n - 2$ instead of $n$ (or $n-1$) gives an unbiased estimate of $\sigma$.</p>
+        <p>For multiple regression with $k$ predictor variables, df $= n - (k+1) = n - k - 1$, because we estimate $k + 1$ parameters ($k$ slopes plus one intercept).</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <p><strong>1.</strong> A researcher fits a regression line to a sample of $n = 25$ data points and gets $\hat{y} = 3.2 + 1.8x$. A different random sample of 25 from the same population gives $\hat{y} = 3.5 + 1.6x$. Which statement best explains why the slopes differ?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. One of the regression lines was computed incorrectly.</button>
+          <button class="choice-btn" data-choice="B">B. The true slope $\beta$ must be between 1.6 and 1.8.</button>
+          <button class="choice-btn" data-choice="C">C. Sampling variability — different samples produce different values of the sample slope $b$, just as different samples produce different $\hat{p}$ values.</button>
+          <button class="choice-btn" data-choice="D">D. The LINE conditions must be violated in one of the samples.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The sample slope $b$ is a statistic, and like all statistics, it varies from sample to sample. The sampling distribution of $b$ centers at the true slope $\beta$, but individual sample slopes vary around $\beta$. Both values (1.6 and 1.8) are plausible estimates of the same true slope — their difference is due to random sampling, not an error. Choice B incorrectly assumes $\beta$ must lie between the two observed slopes.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <p><strong>2.</strong> A residual plot for a regression of house price on square footage shows a clear funnel shape — residuals are small and tightly scattered for small houses but large and spread out for large houses. Which regression inference condition is violated?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Linear (L) — the relationship is not linear</button>
+          <button class="choice-btn" data-choice="B">B. Equal variance (E) — the variance of errors is not constant across $x$</button>
+          <button class="choice-btn" data-choice="C">C. Normal (N) — the errors are not normally distributed</button>
+          <button class="choice-btn" data-choice="D">D. Independent (I) — the observations are correlated</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> A funnel shape in the residual plot is the classic indicator of non-constant variance (heteroscedasticity) — the spread of residuals increases as $x$ increases. This violates the Equal Variance (E) condition. It does not indicate non-linearity (no curve pattern), non-normality, or dependence. In this case, larger houses have more variable prices (some luxurious, some not), which is a real phenomenon that violates the regression inference assumption.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> Under the conditions for regression inference, the slope $b$ has a sampling distribution. Which of the following correctly describes this distribution?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $b$ is normally distributed with mean 0 and standard deviation $SE_b$</button>
+          <button class="choice-btn" data-choice="B">B. $b$ is normally distributed with mean $b$ and standard deviation $SE_b$</button>
+          <button class="choice-btn" data-choice="C">C. $b$ is skewed right with mean $\beta$</button>
+          <button class="choice-btn" data-choice="D">D. $b$ is approximately normally distributed with mean $\beta$ and standard deviation $SE_b$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div name="solution" class="solution">
+          <p><strong>Answer: D.</strong> When the LINE conditions hold, $b$ is an unbiased estimator of $\beta$ (so the mean is $\beta$, not 0 or $b$ itself). Its spread is characterized by $SE_b$. The distribution is approximately normal. Choice A puts the mean at 0 (which would only be correct if $\beta = 0$). Choice B uses $b$ as the center — $b$ is a statistic, not a parameter; the sampling distribution is centered at the true value $\beta$.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="9-1">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="index.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Unit 9 Overview</span></span>
+      </a>
+      <a href="9-2-ci-slope.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Confidence Interval for Slope</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

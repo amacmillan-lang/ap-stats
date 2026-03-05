@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>5-4: Central Limit Theorem – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="5-4">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 5</a>
+        <span>›</span>
+        <span>Central Limit Theorem</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 5 · Lesson 4</div>
+      <h1>The Central Limit Theorem</h1>
+      <p>The Central Limit Theorem (CLT) is one of the most remarkable and practically important results in all of statistics. It tells us that, regardless of the shape of the population distribution, the sampling distribution of $\bar{x}$ approaches normality as $n$ increases — making normal-based inference possible in an enormous range of situations.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>State the Central Limit Theorem precisely</li>
+        <li>Explain what "large enough" means ($n \geq 30$) and when larger samples may be needed</li>
+        <li>Describe the sampling distribution of $\bar{x}$: shape, center ($\mu_{\bar{x}} = \mu$), and spread ($\sigma_{\bar{x}} = \sigma/\sqrt{n}$)</li>
+        <li>Identify and check conditions for the sampling distribution of $\bar{x}$</li>
+        <li>Use the CLT to compute probabilities for $\bar{x}$</li>
+      </ul>
+    </div>
+
+    <h2>Review: Sampling Distribution of $\bar{x}$</h2>
+
+    <div class="definition">
+      <strong>Sample Mean $\bar{x}$:</strong> For a random sample of size $n$ from a population with mean $\mu$ and standard deviation $\sigma$:
+      <ul>
+        <li><strong>Mean:</strong> $\mu_{\bar{x}} = \mu$ ($\bar{x}$ is an unbiased estimator of $\mu$)</li>
+        <li><strong>Standard Deviation (Standard Error):</strong> $\sigma_{\bar{x}} = \dfrac{\sigma}{\sqrt{n}}$</li>
+      </ul>
+      These results hold for <em>any</em> population distribution, regardless of shape.
+    </div>
+
+    <div class="tip">
+      The standard error $\sigma/\sqrt{n}$ decreases as $n$ increases. Larger samples give more precise estimates of $\mu$. To cut the standard error in half, you must quadruple the sample size (because $\sqrt{4n} = 2\sqrt{n}$).
+    </div>
+
+    <h2>The Central Limit Theorem</h2>
+
+    <div class="definition">
+      <strong>Central Limit Theorem (CLT):</strong> If a random sample of size $n$ is taken from <em>any</em> population with mean $\mu$ and finite standard deviation $\sigma$, then as $n$ increases, the sampling distribution of $\bar{x}$ approaches a Normal distribution:
+      $$\bar{x} \approx N\!\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
+      regardless of the shape of the population distribution.
+    </div>
+
+    <div class="warning">
+      <strong>Two ways the sampling distribution of $\bar{x}$ can be Normal:</strong>
+      <ol>
+        <li><strong>Population is Normal:</strong> If the population itself is normally distributed, then $\bar{x}$ is exactly normally distributed for <em>any</em> sample size $n$, no matter how small.</li>
+        <li><strong>Large Sample (CLT):</strong> If the population is NOT normal (it may be skewed, bimodal, etc.), the CLT guarantees that $\bar{x}$ is approximately normal for large $n$ — typically $n \geq 30$.</li>
+      </ol>
+    </div>
+
+    <h2>What Does "Large Enough" Mean?</h2>
+
+    <div class="definition">
+      <strong>The $n \geq 30$ Rule of Thumb:</strong> For most practical purposes, if the sample size is $n \geq 30$, the sampling distribution of $\bar{x}$ is approximately normal regardless of the population shape.
+      <ul>
+        <li>For <strong>mildly skewed</strong> populations, $n \geq 30$ is usually sufficient.</li>
+        <li>For <strong>heavily skewed or multi-modal</strong> populations, a larger sample ($n \geq 50$ or even $n \geq 100$) may be needed for the normal approximation to be reliable.</li>
+        <li>For <strong>normal populations</strong>, any $n$ works — even $n = 2$.</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <strong>Example: Effect of Sample Size on Shape</strong>
+      <p>Consider a population with a strongly right-skewed distribution (like household income).</p>
+      <ul>
+        <li>$n = 2$: The sampling distribution of $\bar{x}$ is still right-skewed, though less so than the population.</li>
+        <li>$n = 10$: Sampling distribution is noticeably less skewed, more bell-shaped.</li>
+        <li>$n = 30$: Sampling distribution looks approximately normal for most practical purposes.</li>
+        <li>$n = 100$: Sampling distribution is very nearly normal even for strongly skewed populations.</li>
+      </ul>
+      <p>The CLT is the reason we can use normal-based methods (z-tests, confidence intervals) even when we don't know the shape of the population.</p>
+    </div>
+
+    <h2>Conditions for Inference Using $\bar{x}$</h2>
+
+    <div class="definition">
+      <strong>Random:</strong> The sample must be a random sample (SRS or randomized experiment). This ensures $\bar{x}$ is unbiased.
+    </div>
+    <div class="definition">
+      <strong>Independence (10% Condition):</strong> If sampling without replacement, $n \leq 0.10N$.
+    </div>
+    <div class="definition">
+      <strong>Normal/Large Sample Condition:</strong> Either:
+      <ul>
+        <li>The population distribution is Normal, OR</li>
+        <li>The sample size is large ($n \geq 30$)</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>Interactive Visualization:</strong> Use the Sampling Distribution Simulator in the course tools to see the CLT in action. Choose a skewed or bimodal population, then watch the sampling distribution of $\bar{x}$ become more normal as you increase $n$ from 2 to 100. The visual is compelling and helps build intuition for why the CLT works.
+    </div>
+
+    <h2>Using the CLT to Calculate Probabilities</h2>
+
+    <div class="formula-box">
+      <strong>Standardizing $\bar{x}$</strong>
+      $$z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Full Worked Problem</strong>
+      <p>The distribution of individual weekly exercise times for adults in a city is skewed right with mean $\mu = 3.5$ hours and standard deviation $\sigma = 2.2$ hours. A random sample of 50 adults is selected.</p>
+      <p><strong>(a) What is the sampling distribution of $\bar{x}$?</strong></p>
+      <p>Check conditions:</p>
+      <ul>
+        <li>Random: stated (random sample). ✓</li>
+        <li>10% condition: 50 ≪ all adults in the city. ✓</li>
+        <li>Normal/Large Sample: Population is skewed, but $n = 50 \geq 30$. By CLT, the sampling distribution of $\bar{x}$ is approximately normal. ✓</li>
+      </ul>
+      $$\mu_{\bar{x}} = 3.5 \text{ hours}, \quad \sigma_{\bar{x}} = \frac{2.2}{\sqrt{50}} = \frac{2.2}{7.07} \approx 0.311 \text{ hours}$$
+      <p>$\bar{x} \approx N(3.5, 0.311)$</p>
+
+      <p><strong>(b) What is the probability that the sample mean exercise time exceeds 4 hours?</strong></p>
+      $$z = \frac{4.0 - 3.5}{0.311} = \frac{0.5}{0.311} \approx 1.61$$
+      $$P(\bar{x} > 4.0) = P(Z > 1.61) \approx 1 - 0.9463 = 0.0537$$
+      <p>There is approximately a 5.4% probability that a random sample of 50 adults has a mean exercise time exceeding 4 hours per week.</p>
+    </div>
+
+    <!-- Deep Dive: Why Does the CLT Work? -->
+    <div class="deep-dive">
+      <div class="dd-hdr" onclick="toggleDeepDive(this)">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Why Does the Central Limit Theorem Work?</span>
+        <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <div class="dd-body">
+        <p>The formal proof of the CLT uses characteristic functions (moment-generating functions) from advanced probability theory and is beyond AP Statistics. But here is the intuition:</p>
+
+        <p><strong>1. Averaging smooths out individual variation.</strong> Extreme values in a sample (both high and low) tend to average out. When you take many values and average them, the extreme values in different directions cancel each other out, and the distribution of averages concentrates near the center.</p>
+
+        <p><strong>2. The sum of many independent effects tends toward normal.</strong> The sample mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^n X_i$ — it is the sum of $n$ independent random variables divided by $n$. It turns out that sums (and averages) of independent random variables always approach a normal distribution as more terms are added, regardless of the individual distributions. This is because the normal distribution is the "attractor" under addition of independent random variables.</p>
+
+        <p><strong>3. Characteristic functions argument (sketch).</strong> The moment-generating function (or characteristic function) of $\bar{x}$ can be expressed in terms of the MGF of a single $X_i$. As $n \to \infty$, this converges to the MGF of a normal distribution — which uniquely identifies the limiting distribution as normal. The key mathematical requirement is that $\sigma^2$ (the variance of each $X_i$) is finite.</p>
+
+        <p><strong>Why doesn't it work for all distributions?</strong> If $\sigma = \infty$ (the variance is infinite, as in some heavy-tailed distributions like the Cauchy distribution), the CLT fails. The average of Cauchy random variables is still Cauchy, regardless of sample size. This is a mathematically important exception but rarely encountered in practical statistics.</p>
+
+        <p><strong>Takeaway:</strong> The CLT works because averaging is a smoothing operation that always pushes distributions toward normality as long as the individual values have finite variance.</p>
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 1.</strong> The lengths of songs on a streaming platform are right-skewed with mean $\mu = 3.8$ minutes and standard deviation $\sigma = 1.2$ minutes. A random sample of 64 songs is selected. What is the probability that the sample mean song length is between 3.6 and 4.0 minutes?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. About 0.092</button>
+          <button class="choice-btn" data-choice="B">B. About 0.500</button>
+          <button class="choice-btn" data-choice="C">C. About 0.817</button>
+          <button class="choice-btn" data-choice="D">D. About 0.129</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p><strong>Check conditions:</strong> Random (stated), 10% condition (64 ≪ all songs), Normal/Large sample: $n = 64 \geq 30$, CLT applies. ✓</p>
+          <p><strong>Sampling distribution:</strong> $\mu_{\bar{x}} = 3.8$, $\sigma_{\bar{x}} = 1.2/\sqrt{64} = 1.2/8 = 0.15$</p>
+          <p><strong>Standardize both bounds:</strong></p>
+          $$z_1 = \frac{3.6 - 3.8}{0.15} = \frac{-0.2}{0.15} \approx -1.33$$
+          $$z_2 = \frac{4.0 - 3.8}{0.15} = \frac{0.2}{0.15} \approx 1.33$$
+          $$P(3.6 < \bar{x} < 4.0) = P(-1.33 < Z < 1.33) = \Phi(1.33) - \Phi(-1.33) \approx 0.9082 - 0.0918 = 0.8164 \approx 0.817$$
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 2.</strong> A population of waiting times at a coffee shop is uniformly distributed between 0 and 10 minutes ($\mu = 5$ minutes, $\sigma \approx 2.89$ minutes). Which of the following describes the sampling distribution of $\bar{x}$ for a random sample of $n = 40$ customers?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Approximately Normal with mean 5 and standard deviation $\approx 0.457$</button>
+          <button class="choice-btn" data-choice="B">B. Uniformly distributed between 0 and 10 with mean 5</button>
+          <button class="choice-btn" data-choice="C">C. Approximately Normal with mean 5 and standard deviation $\approx 2.89$</button>
+          <button class="choice-btn" data-choice="D">D. Cannot be determined because the population is not normal</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          <p>By the CLT, since $n = 40 \geq 30$ and the population has finite variance, the sampling distribution of $\bar{x}$ is approximately normal.</p>
+          <p>$\mu_{\bar{x}} = \mu = 5$ minutes</p>
+          $$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}} = \frac{2.89}{\sqrt{40}} \approx \frac{2.89}{6.32} \approx 0.457 \text{ minutes}$$
+          <p>Choice B is wrong because the CLT ensures the <em>sampling distribution</em> is approximately normal, not the same shape as the population. Choice C uses $\sigma$ instead of $\sigma/\sqrt{n}$. Choice D is wrong — the CLT applies regardless of the population shape when $n \geq 30$.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> A researcher wants to estimate the mean blood pressure in a population with $\sigma = 15$ mmHg. She wants the standard error of $\bar{x}$ to be no more than 1.5 mmHg. What is the minimum sample size she needs?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $n = 10$</button>
+          <button class="choice-btn" data-choice="B">B. $n = 50$</button>
+          <button class="choice-btn" data-choice="C">C. $n = 75$</button>
+          <button class="choice-btn" data-choice="D">D. $n = 100$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>We need $\sigma_{\bar{x}} = \sigma/\sqrt{n} \leq 1.5$:</p>
+          $$\frac{15}{\sqrt{n}} \leq 1.5$$
+          $$\sqrt{n} \geq \frac{15}{1.5} = 10$$
+          $$n \geq 100$$
+          <p>The minimum sample size is $n = 100$. This also satisfies $n \geq 30$, so the CLT applies even if the population is not normal.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="5-4">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="5-3-mean-dist.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Sampling Distribution of Sample Mean</span></span>
+      </a>
+      <a href="../unit6/index.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Unit 6: Inference for Proportions</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-3 Chi-Square Test for Independence | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="8-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 8 &mdash; Chi-Square Tests</span>
+      <h1>Lesson 8-3: Chi-Square Test for Independence</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>State the hypotheses for a chi-square test for independence.</li>
+        <li>Calculate expected counts and the chi-square statistic.</li>
+        <li>Determine degrees of freedom for an independence test.</li>
+        <li>State conclusions in context.</li>
+        <li>Distinguish the test for independence from the test for homogeneity.</li>
+      </ul>
+    </div>
+
+    <h2>Setting</h2>
+    <p>The chi-square test for independence is used when we have <strong>one sample</strong> from a single population, and we measure <strong>two categorical variables</strong> on each individual. We want to determine whether the two variables are related (associated) or independent.</p>
+
+    <div class="example">
+      <strong>Example scenario:</strong> A random sample of 300 adults is surveyed. For each person, we record their Education Level (High School, College, Graduate) and their Preferred News Source (TV, Online, Print). Are education level and preferred news source associated?
+    </div>
+
+    <h2>Hypotheses</h2>
+
+    <div class="definition">
+      <strong>$H_0$:</strong> The two categorical variables are independent (no association) in the population.<br>
+      <strong>$H_a$:</strong> The two categorical variables are not independent (there is an association) in the population.
+    </div>
+
+    <p>In the example: $H_0$: Education level and news source preference are independent. $H_a$: Education level and news source preference are not independent (they are associated).</p>
+
+    <h2>Expected Counts</h2>
+
+    <div class="formula-box">
+      The expected count for each cell, assuming $H_0$ is true (independence):
+      $$E_{ij} = \frac{(\text{row } i \text{ total}) \times (\text{column } j \text{ total})}{\text{grand total}}$$
+    </div>
+
+    <p>Under independence, the joint probability is the product of marginal probabilities, so the expected frequency in each cell equals (row total × column total) / grand total.</p>
+
+    <h2>The Chi-Square Statistic</h2>
+
+    <div class="formula-box">
+      $$\chi^2 = \sum_{\text{all cells}} \frac{(O - E)^2}{E}$$
+      where $O$ is the observed count and $E$ is the expected count in each cell.
+    </div>
+
+    <p>Large values of $\chi^2$ indicate that the observed counts differ substantially from what we'd expect under independence, providing evidence against $H_0$. Small values suggest the data are consistent with independence.</p>
+
+    <h2>Degrees of Freedom</h2>
+
+    <div class="formula-box">
+      $$df = (\text{number of rows} - 1) \times (\text{number of columns} - 1)$$
+      $$df = (r-1)(c-1)$$
+    </div>
+
+    <div class="example">
+      <strong>Example calculation:</strong> For the education/news source example (3 rows × 3 columns): $df = (3-1)(3-1) = 4$.
+    </div>
+
+    <h2>Conditions for the Chi-Square Test</h2>
+    <ul>
+      <li><strong>Random:</strong> The data come from a random sample from the population.</li>
+      <li><strong>Independence:</strong> Individual observations are independent. If sampling without replacement, use the 10% condition.</li>
+      <li><strong>Large Expected Counts:</strong> All expected cell counts must be at least 5. (If this fails, combine categories or use a different test.)</li>
+    </ul>
+
+    <h2>Full Worked Example</h2>
+
+    <div class="example">
+      <strong>Example:</strong> A random sample of 200 adults was asked their age group and whether they exercise regularly. Test whether age group and exercise frequency are independent at $\alpha = 0.05$.
+
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 12px;"></th><th style="border:1px solid #ccc;padding:6px 12px;">Exercises Regularly</th><th style="border:1px solid #ccc;padding:6px 12px;">Does Not Exercise</th><th style="border:1px solid #ccc;padding:6px 12px;"><strong>Total</strong></th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>18–35</strong></td><td style="border:1px solid #ccc;padding:6px 12px;">45</td><td style="border:1px solid #ccc;padding:6px 12px;">35</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>80</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>36–55</strong></td><td style="border:1px solid #ccc;padding:6px 12px;">30</td><td style="border:1px solid #ccc;padding:6px 12px;">50</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>80</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>56+</strong></td><td style="border:1px solid #ccc;padding:6px 12px;">15</td><td style="border:1px solid #ccc;padding:6px 12px;">25</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>40</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Total</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>90</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>110</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>200</strong></td></tr>
+      </table>
+
+      <strong>Expected counts:</strong>
+      $E_{18-35, \text{Ex}} = \frac{80 \times 90}{200} = 36$, $E_{18-35, \text{No}} = \frac{80 \times 110}{200} = 44$<br>
+      $E_{36-55, \text{Ex}} = \frac{80 \times 90}{200} = 36$, $E_{36-55, \text{No}} = \frac{80 \times 110}{200} = 44$<br>
+      $E_{56+, \text{Ex}} = \frac{40 \times 90}{200} = 18$, $E_{56+, \text{No}} = \frac{40 \times 110}{200} = 22$<br>
+
+      All expected counts $\geq 5$ ✓ (smallest is 18 and 22).
+
+      $$\chi^2 = \frac{(45-36)^2}{36} + \frac{(35-44)^2}{44} + \frac{(30-36)^2}{36} + \frac{(50-44)^2}{44} + \frac{(15-18)^2}{18} + \frac{(25-22)^2}{22}$$
+      $$= \frac{81}{36} + \frac{81}{44} + \frac{36}{36} + \frac{36}{44} + \frac{9}{18} + \frac{9}{22}$$
+      $$= 2.25 + 1.841 + 1.00 + 0.818 + 0.50 + 0.409 = 6.818$$
+
+      $df = (3-1)(2-1) = 2$
+
+      $p\text{-value} = P(\chi^2_2 > 6.818) \approx 0.033$
+
+      <strong>Conclusion:</strong> Since $p\text{-value} \approx 0.033 < 0.05 = \alpha$, we reject $H_0$. There is convincing evidence of an association between age group and exercise frequency in the population.
+    </div>
+
+    <h2>Chi-Square Test for Independence vs. Homogeneity</h2>
+
+    <div class="warning">
+      <strong>Key distinction — one of the most tested AP topics:</strong>
+      <table style="border-collapse:collapse;width:100%;margin-top:0.6rem;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Feature</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Independence</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Homogeneity</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Number of samples</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>One</strong> sample</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Two or more</strong> separate samples</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Variables measured</td><td style="border:1px solid #ccc;padding:6px 12px;">Two categorical variables per individual</td><td style="border:1px solid #ccc;padding:6px 12px;">One categorical variable in each of several populations</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">$H_0$ states...</td><td style="border:1px solid #ccc;padding:6px 12px;">The two variables are independent</td><td style="border:1px solid #ccc;padding:6px 12px;">The distribution of the variable is the same across populations</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Formula for $\chi^2$</td><td style="border:1px solid #ccc;padding:6px 12px;">Identical: $\sum(O-E)^2/E$</td><td style="border:1px solid #ccc;padding:6px 12px;">Identical: $\sum(O-E)^2/E$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">$df$</td><td style="border:1px solid #ccc;padding:6px 12px;">$(r-1)(c-1)$</td><td style="border:1px solid #ccc;padding:6px 12px;">$(r-1)(c-1)$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Expected counts</td><td style="border:1px solid #ccc;padding:6px 12px;">Same formula</td><td style="border:1px solid #ccc;padding:6px 12px;">Same formula</td></tr>
+      </table>
+      The computation is identical — the distinction is conceptual: how was the data collected and what question is being asked?
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>What Does Independence Mean in Chi-Square?</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>When $H_0$ says the two variables are "independent," this means that knowing the value of one variable gives you no information about the likely value of the other variable in the population. Formally, for row variable $R$ and column variable $C$:</p>
+        $$P(R = i \text{ and } C = j) = P(R = i) \times P(C = j) \quad \text{for all } i, j$$
+        <p>If this holds for all cells, expected counts equal observed counts exactly, and $\chi^2 = 0$. Any deviation from this increases $\chi^2$.</p>
+        <p><strong>Interpreting significance:</strong> Rejecting $H_0$ tells you there is an association, but NOT the nature of that association. The $\chi^2$ test is omnibus — it detects any departure from independence, but doesn't tell you which cells are driving the result. To understand the pattern, examine the standardized residuals $(O-E)/\sqrt{E}$ for each cell. Cells with large residuals (in absolute value, typically $> 2$) contribute most to the significant result.</p>
+        <p><strong>Effect size:</strong> For a $2 \times 2$ table, Cramér's $V = \sqrt{\chi^2 / (n \cdot \min(r-1, c-1))}$ measures the strength of association, ranging from 0 (no association) to 1 (perfect association). For larger tables, $V$ works similarly. A significant chi-square does not necessarily mean a strong association — with large $n$, even very weak associations can be detected.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A random sample of 400 voters is surveyed. For each voter, their political party (Democrat, Republican, Independent) and their stance on a ballot measure (Support, Oppose) are recorded. The two-way table has 3 rows and 2 columns. What are the degrees of freedom for the chi-square test of independence?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 5</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 2</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 6</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 3</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$df = (r-1)(c-1) = (3-1)(2-1) = (2)(1) = 2$. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          In a chi-square test for independence, the expected count for a cell is computed as (row total × column total) / grand total. For a cell with row total = 120, column total = 80, and grand total = 400, what is the expected count? Does this satisfy the large expected counts condition?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Expected count = 3.8; does not satisfy the condition.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Expected count = 200; satisfies the condition.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Expected count = 24; satisfies the condition.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Expected count = 4.8; does not satisfy the condition.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$E = \frac{120 \times 80}{400} = \frac{9600}{400} = 24$. Since $24 \geq 5$, the large expected counts condition is satisfied for this cell. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A student collects data from three different high schools (School A, B, C), randomly sampling 100 students from each school and asking whether they prefer Math, English, or Science. The student wants to test whether the distribution of subject preference is the same across all three schools. Which chi-square test should be used?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Chi-square test for independence, because two categorical variables are measured.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Chi-square goodness-of-fit test, because we are comparing to an expected distribution.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Chi-square test for independence, because the sample is large.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Chi-square test for homogeneity, because three separate samples are drawn and compared on one categorical variable.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Three separate random samples (one from each school) are drawn, and the distribution of one categorical variable (subject preference) is compared across them. This is the definition of a test for homogeneity — we are asking whether the distributions are the same ("homogeneous") across populations. A test for independence uses one sample and measures two variables on each individual. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="8-2-homo.html" class="nav-btn prev-btn">&larr; Previous: Chi-Square Test for Homogeneity</a>
+      <a href="../unit9/index.html" class="nav-btn next-btn">Next: Unit 9 &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

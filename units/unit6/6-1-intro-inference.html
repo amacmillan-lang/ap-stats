@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-1: Introduction to Inference – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 · Lesson 1</span>
+      <h1>Introduction to Inference</h1>
+      <p class="lesson-subtitle">Building intuition for the two fundamental tools of statistics: confidence intervals and hypothesis tests.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Distinguish between parameters and statistics</li>
+        <li>Explain what a point estimate is and why it is uncertain</li>
+        <li>Describe conceptually what a confidence interval captures</li>
+        <li>State the null and alternative hypotheses for a simple claim</li>
+        <li>Interpret a p-value informally</li>
+        <li>Explain what "statistically significant" means</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1 -->
+    <h2>1. The Big Question: What Do We Really Want to Know?</h2>
+    <p>Every statistical study begins with a question about a <strong>population</strong> — some large group we care about. But we almost never have access to the entire population. Instead, we collect a <strong>sample</strong> and use it to make educated guesses about the population.</p>
+
+    <div class="example">
+      <strong>Example — TV Streaming:</strong> Netflix wants to know what fraction of all U.S. adults stream video content daily. There are about 260 million U.S. adults, so surveying every one is impossible. Instead, Netflix surveys 1,500 randomly selected adults and finds that 63% of them stream daily. That 63% is computed from a sample — but what they really want to know is the true percentage for <em>all</em> U.S. adults.
+    </div>
+
+    <p>This is the fundamental problem of statistics: we observe a <em>sample</em> to make conclusions about a <em>population</em>. The branch of statistics that deals with this is called <strong>statistical inference</strong>.</p>
+
+    <div class="definition">
+      <strong>Statistical Inference</strong>
+      <p>Statistical inference is the process of using sample data to draw conclusions about unknown population characteristics. It always comes with a measure of uncertainty, because different samples from the same population produce different results.</p>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2>2. Parameters and Statistics</h2>
+    <p>To be precise, we need clear language for "population things" vs. "sample things."</p>
+
+    <div class="definition">
+      <strong>Parameter</strong>
+      <p>A <strong>parameter</strong> is a number that describes a characteristic of a <em>population</em>. Parameters are usually unknown. We typically denote them with Greek letters.</p>
+      <ul>
+        <li>$p$ = population proportion (fraction of the population with some characteristic)</li>
+        <li>$\mu$ = population mean</li>
+        <li>$\sigma$ = population standard deviation</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Statistic</strong>
+      <p>A <strong>statistic</strong> is a number computed from <em>sample</em> data. Statistics are known — we calculate them. We use Roman letters (or hats).</p>
+      <ul>
+        <li>$\hat{p}$ = sample proportion (read "p-hat")</li>
+        <li>$\bar{x}$ = sample mean (read "x-bar")</li>
+        <li>$s$ = sample standard deviation</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>Memory trick:</strong> "P" for Parameter and Population; "S" for Statistic and Sample. Parameters describe Populations; Statistics describe Samples.
+    </div>
+
+    <div class="example">
+      <strong>Example — Identifying Parameters and Statistics:</strong>
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.5em;text-align:left;border:1px solid #ddd;">Statement</th>
+            <th style="padding:0.5em;text-align:left;border:1px solid #ddd;">Parameter or Statistic?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">In a poll of 800 voters, 54% favor Candidate A.</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Statistic ($\hat{p} = 0.54$)</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">The true proportion of all voters who favor Candidate A is $p$.</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Parameter ($p$ — unknown)</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">The average height of all NBA players this season is 6 ft 6 in.</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Parameter (if this is the entire roster)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2>3. Point Estimates: Our Best Single Guess</h2>
+    <p>When we use a single statistic as our best guess for a parameter, that statistic is called a <strong>point estimate</strong>.</p>
+
+    <div class="definition">
+      <strong>Point Estimate</strong>
+      <p>A <strong>point estimate</strong> is a single value (a statistic) used to estimate an unknown parameter. For example, the sample proportion $\hat{p}$ is a point estimate of the population proportion $p$.</p>
+    </div>
+
+    <p>Point estimates are useful, but they come with an important caveat: <strong>sampling variability</strong>. If Netflix took a different sample of 1,500 adults, they would get a slightly different $\hat{p}$. The sample proportion varies from sample to sample. This variability is unavoidable — it is the price of not surveying everyone.</p>
+
+    <div class="example">
+      <strong>Simulation Intuition:</strong> Imagine a coin that lands heads 60% of the time ($p = 0.60$). If you flip it 20 times, you might get 11 heads ($\hat{p} = 0.55$). Flip it 20 more times, maybe 13 heads ($\hat{p} = 0.65$). Neither is exactly 0.60, but both are close. With more flips — say 200 — your estimate will typically be closer to the truth.
+    </div>
+
+    <!-- SECTION 4 -->
+    <h2>4. Confidence Intervals: Building a Range of Plausible Values</h2>
+    <p>Because a point estimate is almost never exactly right, statisticians often report a <strong>confidence interval</strong> — a range of plausible values for the parameter.</p>
+
+    <div class="definition">
+      <strong>Confidence Interval</strong>
+      <p>A <strong>confidence interval</strong> is an interval of values computed from sample data that is intended to capture the true population parameter. It has the form:</p>
+      $$\text{point estimate} \pm \text{margin of error}$$
+    </div>
+
+    <p>For example, a poll might report: "54% of voters favor Candidate A, with a margin of error of ±3 percentage points." This means the confidence interval is (51%, 57%). The researchers are saying they believe the true population proportion is somewhere between 51% and 57%.</p>
+
+    <div class="definition">
+      <strong>Confidence Level</strong>
+      <p>The <strong>confidence level</strong> (e.g., 90%, 95%, 99%) describes the long-run success rate of the method. A 95% confidence interval means: if we were to take many, many samples and compute a confidence interval from each one, about 95% of those intervals would capture the true parameter.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Key insight:</strong> The confidence level is NOT the probability that THIS specific interval contains the parameter. Once an interval is computed, the true parameter either is or is not in it. The 95% refers to the reliability of the <em>method</em>, not any individual interval.
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2>5. Hypothesis Testing: Evaluating a Claim</h2>
+    <p>Sometimes we do not want to estimate a parameter — we want to evaluate a specific <em>claim</em> about it. This is done with a <strong>hypothesis test</strong>.</p>
+
+    <div class="definition">
+      <strong>Null Hypothesis ($H_0$)</strong>
+      <p>The <strong>null hypothesis</strong> is the default assumption — the "nothing interesting is happening" claim. It specifies an exact value for the parameter. We assume it is true and see if data provide evidence against it.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Alternative Hypothesis ($H_a$)</strong>
+      <p>The <strong>alternative hypothesis</strong> is what we are trying to find evidence <em>for</em>. It contradicts the null hypothesis. It can be one-sided (e.g., $p > 0.5$) or two-sided (e.g., $p \neq 0.5$).</p>
+    </div>
+
+    <div class="example">
+      <strong>Example — Setting Up Hypotheses:</strong>
+      <p>A school claims that 80% of its graduates are employed within 6 months. A watchdog group suspects the true rate is lower. We set up:</p>
+      <ul>
+        <li>$H_0$: $p = 0.80$ (the school's claim is correct)</li>
+        <li>$H_a$: $p < 0.80$ (the true proportion is less than 80%)</li>
+      </ul>
+      <p>We would then take a sample of graduates and see whether the data are consistent with $H_0$ or provide convincing evidence for $H_a$.</p>
+    </div>
+
+    <div class="definition">
+      <strong>P-value</strong>
+      <p>The <strong>p-value</strong> is the probability of observing data at least as extreme as what we got, <em>assuming the null hypothesis is true</em>. A small p-value means the data would be very unusual under $H_0$ — providing evidence against it. A large p-value means the data are consistent with $H_0$.</p>
+    </div>
+
+    <p>Imagine $H_0$ says the coin is fair ($p = 0.5$). You flip it 20 times and get 17 heads. If the coin were truly fair, getting 17 or more heads out of 20 has probability about 0.001. That tiny p-value says: "This outcome would be extremely rare by chance alone — something is probably going on."</p>
+
+    <!-- SECTION 6 -->
+    <h2>6. Statistical Significance</h2>
+    <p>We decide in advance what counts as "convincing evidence" against $H_0$ by choosing a <strong>significance level</strong> $\alpha$ (alpha). Typical values are $\alpha = 0.05$ or $\alpha = 0.01$.</p>
+
+    <div class="definition">
+      <strong>Statistical Significance</strong>
+      <p>A result is <strong>statistically significant</strong> at level $\alpha$ if the p-value is less than $\alpha$. This means the observed data would occur less than $\alpha \times 100\%$ of the time by chance alone if $H_0$ were true.</p>
+    </div>
+
+    <div class="warning">
+      <strong>Statistical significance is NOT the same as practical significance.</strong> A very large sample can make even a tiny, unimportant difference statistically significant. Always ask: "Does this result matter in the real world?" A drug that lowers blood pressure by 0.3 mmHg might be statistically significant with $n = 100{,}000$, but it has no practical medical benefit.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Why Does Inference Work? The Role of Randomness</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>Statistical inference works because of one crucial requirement: <strong>random sampling</strong>. When a sample is chosen randomly, each member of the population has a known chance of being selected. This means the sample is representative of the population (on average), and more importantly, we can mathematically describe the distribution of all possible sample statistics — called the <strong>sampling distribution</strong>.</p>
+        <p>The sampling distribution tells us how much $\hat{p}$ typically varies from sample to sample. Without randomness, we cannot quantify uncertainty, and inference breaks down completely. This is why "convenience samples" — grabbing whoever is nearby — produce statistics we cannot trust to represent anything beyond the sample itself.</p>
+        <p>The <strong>Central Limit Theorem</strong> guarantees that for large enough samples, the sampling distribution of $\hat{p}$ is approximately normal, regardless of the shape of the population distribution. This is what makes the normal-distribution-based formulas for confidence intervals and hypothesis tests valid.</p>
+      </div>
+    </div>
+
+    <!-- PRACTICE -->
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> A researcher surveys 500 randomly selected college students and finds that 72% of them report getting fewer than 7 hours of sleep per night. Which of the following correctly identifies $p$ and $\hat{p}$ in this context?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $p = 0.72$ is the parameter; $\hat{p}$ is the unknown population proportion</button>
+          <button class="choice-btn" data-choice="B">B. $\hat{p} = 0.72$ is the sample statistic; $p$ is the unknown proportion of all college students who get fewer than 7 hours</button>
+          <button class="choice-btn" data-choice="C">C. $p = 0.72$ because the sample is large enough to equal the parameter</button>
+          <button class="choice-btn" data-choice="D">D. $\hat{p} = 0.72$ is the parameter and $p$ is the statistic computed from the sample</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The sample proportion $\hat{p} = 0.72$ is computed from the 500 students surveyed — it is a statistic. The parameter $p$ is the true (unknown) proportion of all college students who get fewer than 7 hours of sleep. No matter how large the sample, a statistic remains a statistic — it estimates, but does not equal, the parameter.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A 95% confidence interval for the proportion of voters who support a ballot measure is (0.48, 0.56). Which interpretation is correct?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. There is a 95% probability that the true proportion is between 0.48 and 0.56.</button>
+          <button class="choice-btn" data-choice="B">B. 95% of voters support the measure at a level between 0.48 and 0.56.</button>
+          <button class="choice-btn" data-choice="C">C. We are 95% confident that the true proportion of all voters who support the measure is between 0.48 and 0.56.</button>
+          <button class="choice-btn" data-choice="D">D. If we took another sample, 95% of the new values of $\hat{p}$ would fall between 0.48 and 0.56.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The correct interpretation of a confidence interval is about the true population parameter, not about future sample statistics or about probability once the interval is computed. Choice A is tempting but wrong — the true proportion is fixed; it is not random. The "95% confidence" refers to the long-run reliability of the method: 95% of all confidence intervals constructed this way will contain the true parameter.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> A pharmaceutical company claims that 40% of patients who take their new medication experience relief from symptoms. A researcher suspects the true proportion is higher. After studying 120 patients, the researcher gets a p-value of 0.03 when testing $H_0: p = 0.40$ vs. $H_a: p > 0.40$. Using $\alpha = 0.05$, which conclusion is correct?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Fail to reject $H_0$; there is not convincing evidence that the proportion is higher than 40%.</button>
+          <button class="choice-btn" data-choice="B">B. Reject $H_0$; there is proof that more than 40% of patients experience relief.</button>
+          <button class="choice-btn" data-choice="C">C. Reject $H_0$; the probability that the null hypothesis is true is 0.03.</button>
+          <button class="choice-btn" data-choice="D">D. Reject $H_0$; there is convincing evidence at the $\alpha = 0.05$ level that the true proportion of patients experiencing relief is greater than 0.40.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> Since p-value $= 0.03 < \alpha = 0.05$, we reject $H_0$. The conclusion must be stated in context and must be careful with language: we have "convincing evidence" but not "proof." Statistics never proves anything with certainty. Choice C misinterprets the p-value — a p-value is NOT the probability the null hypothesis is true; it is the probability of observing data at least this extreme <em>assuming</em> $H_0$ is true.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="6-1">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../unit5/index.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Unit 5 Overview</span></span>
+      </a>
+      <a href="6-2-ci-proportions.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Confidence Intervals for Proportions</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

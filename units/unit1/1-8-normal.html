@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.8 Normal Distribution & Z-Scores | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body data-lesson="1-8">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.8 Normal Distribution &amp; Z-Scores</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 8</div>
+        <h1>Normal Distribution &amp; Z-Scores</h1>
+        <div class="lesson-meta"><span>30 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Describe the properties of the normal distribution</li>
+          <li>Apply the Empirical Rule (68-95-99.7 rule)</li>
+          <li>Calculate and interpret z-scores</li>
+          <li>Use z-scores to find probabilities and percentiles with a table or calculator</li>
+          <li>Determine whether data is approximately normal</li>
+        </ul>
+      </div>
+
+      <h2>The Normal Distribution</h2>
+      <p>The <strong>normal distribution</strong> is a symmetric, bell-shaped distribution that appears naturally in many real-world phenomena. It is completely described by two parameters: the mean (μ) and standard deviation (σ).</p>
+
+      <p>Properties of every normal distribution:</p>
+      <ul>
+        <li>Symmetric about the mean</li>
+        <li>Bell-shaped: unimodal with the peak at μ</li>
+        <li>Mean = Median = Mode (all equal μ)</li>
+        <li>The curve approaches but never touches the x-axis (asymptotic)</li>
+        <li>Total area under the curve = 1</li>
+      </ul>
+
+      <div class="definition">
+        <div class="def-label">Notation</div>
+        <div class="def-term">N(μ, σ)</div>
+        <p>We write X ~ N(μ, σ) to mean "X follows a normal distribution with mean μ and standard deviation σ."</p>
+      </div>
+
+      <!-- INTERACTIVE NORMAL CURVE -->
+      <div class="interactive">
+        <div class="interactive-hdr">⬡ Interactive: Normal Distribution Explorer</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Adjust μ and σ to see how the curve changes. Shaded regions show ±1σ, ±2σ, and ±3σ.</p>
+        <canvas id="normal-canvas" height="220"></canvas>
+        <div class="controls">
+          <div class="ctrl">
+            <label>Mean (μ)</label>
+            <input type="range" id="mu-slider" min="-5" max="5" step="0.5" value="0">
+            <div class="val" id="mu-val">0</div>
+          </div>
+          <div class="ctrl">
+            <label>Standard Deviation (σ)</label>
+            <input type="range" id="sigma-slider" min="0.5" max="3" step="0.1" value="1">
+            <div class="val" id="sigma-val">1</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>The Empirical Rule (68-95-99.7 Rule)</h2>
+      <p>For any normal distribution:</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Empirical Rule</div>
+        <div class="formula" style="font-size:1.05rem;line-height:2">
+          68% of data falls within <strong>μ ± 1σ</strong><br>
+          95% of data falls within <strong>μ ± 2σ</strong><br>
+          99.7% of data falls within <strong>μ ± 3σ</strong>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example — Empirical Rule</div>
+        <p>Heights of adult women follow N(65, 2.5) — mean 65 inches, SD 2.5 inches.</p>
+        <ul>
+          <li>68% are between 62.5 and 67.5 inches (65 ± 2.5)</li>
+          <li>95% are between 60 and 70 inches (65 ± 5)</li>
+          <li>99.7% are between 57.5 and 72.5 inches (65 ± 7.5)</li>
+        </ul>
+        <p>What % are taller than 70 inches? 100% − 95% = 5% outside ±2σ, and by symmetry, 2.5% are above 70".</p>
+      </div>
+
+      <h2>Z-Scores (Standardized Scores)</h2>
+      <p>A <strong>z-score</strong> measures how many standard deviations a value is from the mean. It standardizes values from any normal distribution onto the <strong>standard normal distribution</strong> N(0, 1).</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Z-Score Formula</div>
+        <div class="formula">
+          $$z = \frac{x - \mu}{\sigma}$$
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example — Calculating z-scores</div>
+        <p>SAT scores ~ N(1060, 195). Find the z-score for a score of 1300.</p>
+        <p>$$z = \frac{1300 - 1060}{195} = \frac{240}{195} \approx 1.23$$</p>
+        <p>A score of 1300 is <strong>1.23 standard deviations above the mean</strong>.</p>
+      </div>
+
+      <h3>Interpreting Z-Scores</h3>
+      <ul>
+        <li>z = 0 means the value equals the mean</li>
+        <li>z > 0 means the value is above the mean</li>
+        <li>z < 0 means the value is below the mean</li>
+        <li>|z| > 2 suggests an unusual value; |z| > 3 suggests a very unusual value</li>
+        <li>Z-scores allow comparison across different distributions</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">Example — Comparing z-scores across tests</div>
+        <p>Maria scored 85 on a math test (class: μ=78, σ=6) and 72 on an English test (class: μ=65, σ=9).</p>
+        <p>Math z-score: z = (85−78)/6 = <strong>1.17</strong></p>
+        <p>English z-score: z = (72−65)/9 = <strong>0.78</strong></p>
+        <p>Maria performed better relative to her class on the math test.</p>
+      </div>
+
+      <h2>Finding Probabilities (Using Table A or Calculator)</h2>
+      <p>The <strong>standard normal table (Table A)</strong> gives P(Z &lt; z) — the area to the left of a z-score.</p>
+
+      <div class="example">
+        <div class="example-label">Example — Using Table A</div>
+        <p>Find P(Z &lt; 1.23).</p>
+        <p>Look up z = 1.23 in Table A → P(Z &lt; 1.23) ≈ 0.8907</p>
+        <p>About 89.1% of values fall below a z-score of 1.23.</p>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example — Right-tail probability</div>
+        <p>Find P(Z > 1.23) = 1 − P(Z &lt; 1.23) = 1 − 0.8907 = <strong>0.1093</strong></p>
+        <p>About 10.9% of values are above z = 1.23.</p>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example — Between two values</div>
+        <p>Find P(−1 &lt; Z &lt; 1.5)</p>
+        <p>= P(Z &lt; 1.5) − P(Z &lt; −1) = 0.9332 − 0.1587 = <strong>0.7745</strong></p>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Calculator shortcuts:</strong> On the TI-84, use normalcdf(lower, upper, μ, σ) for areas and invNorm(area, μ, σ) for reverse lookups (finding x from a percentile).</div>
+      </div>
+
+      <h2>Assessing Normality</h2>
+      <p>How do you know if data is approximately normal? Two approaches:</p>
+      <ol>
+        <li><strong>Histogram/dotplot:</strong> Does it look roughly bell-shaped and symmetric?</li>
+        <li><strong>Normal probability plot (Normal Q-Q plot):</strong> If the data follows a straight diagonal line, it is approximately normal. Curves suggest skew; S-shapes suggest heavy tails.</li>
+      </ol>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>The Standard Normal Distribution N(0,1)</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>The standard normal distribution N(0,1) has mean 0 and standard deviation 1. When we standardize with a z-score, we're converting any normal distribution to the standard one.</p>
+          <p>The PDF (probability density function) of the standard normal is: $$f(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$$</p>
+          <p>You never need to integrate this directly on the AP exam — that's what Table A and the calculator are for. But it's elegant to know the formula.</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Finding Percentiles (Inverse Normal)</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>To find the value at a given percentile:</p>
+          <ol>
+            <li>Find the z-score corresponding to that percentile (use Table A backwards or invNorm)</li>
+            <li>Unstandardize: $x = \mu + z\sigma$</li>
+          </ol>
+          <p>Example: SAT ~ N(1060, 195). What score is at the 90th percentile?<br>
+          invNorm(0.90) ≈ 1.282<br>
+          x = 1060 + 1.282(195) ≈ 1310</p>
+          <p>The 90th percentile is approximately 1310.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">A normal distribution has mean 50 and standard deviation 8. Using the Empirical Rule, approximately what percent of values fall between 34 and 66?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 68%</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 95%</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 99.7%</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 50%</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B — 95%.</strong> μ − 2σ = 50 − 16 = 34 and μ + 2σ = 50 + 16 = 66. So [34, 66] is μ ± 2σ, which by the Empirical Rule contains 95% of values.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">Heights of men follow N(70, 3) inches. What is the z-score for a height of 64 inches?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 2</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> −3</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> −2</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.47</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — −2.</strong> z = (64 − 70)/3 = −6/3 = −2. A height of 64 inches is 2 standard deviations below the mean.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">The area to the left of z = −1.5 under the standard normal curve is approximately 0.0668. What is P(Z > −1.5)?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.9332</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.0668</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.5</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.4332</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A — 0.9332.</strong> P(Z > −1.5) = 1 − P(Z &lt; −1.5) = 1 − 0.0668 = 0.9332. About 93.3% of standard normal values are above −1.5.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="D">
+          <div class="problem-num">Problem 4</div>
+          <div class="problem-text">On a standardized test, scores follow N(500, 100). Approximately what percentage of students score between 400 and 600?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 50%</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 95%</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 99.7%</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 68%</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>D — 68%.</strong> 400 = 500 − 100 = μ − σ and 600 = 500 + 100 = μ + σ. By the Empirical Rule, 68% of values fall within μ ± 1σ.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-7-boxplots.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Boxplots and Outliers</span></span>
+        </a>
+        <a href="../unit2/index.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next Unit</span><span class="lnav-title">Unit 2: Two-Variable Data</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script src="../../js/visualizations.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    normalExplorer('normal-canvas','mu-slider','sigma-slider','mu-val','sigma-val');
+  });
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

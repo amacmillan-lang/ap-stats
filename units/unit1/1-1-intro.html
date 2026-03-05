@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1 Introduction to Statistics | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body data-lesson="1-1">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.1 Introduction to Statistics</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 1</div>
+        <h1>Introduction to Statistics</h1>
+        <div class="lesson-meta"><span>15 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Explain what statistics is and why it matters</li>
+          <li>Distinguish between a population and a sample</li>
+          <li>Identify categorical vs. quantitative variables</li>
+          <li>Distinguish between a parameter and a statistic</li>
+        </ul>
+      </div>
+
+      <h2>What is Statistics?</h2>
+      <p><strong>Statistics</strong> is the science of collecting, organizing, analyzing, and drawing conclusions from data. It lets us make sense of a world full of variability and uncertainty.</p>
+
+      <p>There are two main branches:</p>
+      <ul>
+        <li><strong>Descriptive statistics</strong> — summarizing and displaying data you have (graphs, averages, etc.)</li>
+        <li><strong>Inferential statistics</strong> — using a sample to draw conclusions about a larger population</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>A company surveys 500 customers about their satisfaction. Computing the average rating of those 500 people is <em>descriptive</em>. Using that average to estimate what <em>all</em> customers think is <em>inferential</em>.</p>
+      </div>
+
+      <h2>Population vs. Sample</h2>
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Population</div>
+        <p>The entire group you want to learn about.</p>
+      </div>
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Sample</div>
+        <p>A subset of the population that is actually studied.</p>
+      </div>
+
+      <p>Studying an entire population is usually impossible or too expensive, so we use a sample. The key is that a good sample must be <strong>representative</strong> of the population.</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>You want to know the average GPA of all students at your school (population = all students). Randomly selecting 100 students and measuring their GPA gives you a sample.</p>
+      </div>
+
+      <h2>Parameters vs. Statistics</h2>
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Parameter</div>
+        <p>A number that describes the <em>population</em>. Usually unknown. Written with Greek letters (μ, σ, p).</p>
+      </div>
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Statistic</div>
+        <p>A number that describes a <em>sample</em>. Known from data. Written with Roman letters (x̄, s, p̂).</p>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Memory trick:</strong> "P" for Population/Parameter, "S" for Sample/Statistic.</div>
+      </div>
+
+      <h2>Types of Variables</h2>
+      <p>A <strong>variable</strong> is any characteristic measured on each individual. All variables are either:</p>
+
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Categorical Variable</div>
+        <p>Places each individual into a group or category. Answers a "what type?" question.</p>
+      </div>
+      <div class="definition">
+        <div class="def-label">Definition</div>
+        <div class="def-term">Quantitative Variable</div>
+        <p>Takes numerical values where arithmetic makes sense. Answers a "how much?" or "how many?" question.</p>
+      </div>
+
+      <table>
+        <thead><tr><th>Variable</th><th>Type</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Favorite color</td><td>Categorical</td><td>Groups individuals by color preference</td></tr>
+          <tr><td>Height (cm)</td><td>Quantitative</td><td>Arithmetic on heights makes sense</td></tr>
+          <tr><td>Letter grade (A, B, C…)</td><td>Categorical</td><td>Groups into categories</td></tr>
+          <tr><td>Number of siblings</td><td>Quantitative</td><td>Counting/adding makes sense</td></tr>
+          <tr><td>Zip code</td><td>Categorical</td><td>Just a label — math on zip codes is meaningless</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warning">
+        <span class="warn-icon">⚠️</span>
+        <div><strong>Watch out:</strong> A variable that uses numbers as labels (zip code, jersey number, Social Security number) is still <em>categorical</em> — arithmetic on those numbers has no meaning.</div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Discrete vs. Continuous Quantitative Variables</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>Quantitative variables can be further split:</p>
+          <ul>
+            <li><strong>Discrete</strong> — countable values with gaps between them (number of students, number of cars). You can list possible values: 0, 1, 2, …</li>
+            <li><strong>Continuous</strong> — can take any value in an interval, including decimals (height, time, temperature). There are infinitely many possible values.</li>
+          </ul>
+          <p>This distinction matters later when we study probability distributions (Unit 4).</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Individuals vs. Variables</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>An <strong>individual</strong> (or "case") is the object described by data — could be a person, animal, place, or thing. Each row in a data table is an individual.</p>
+          <p>A <strong>variable</strong> describes one characteristic of each individual. Each column in a data table is a variable.</p>
+          <p>A <strong>dataset</strong> is a collection of data for multiple individuals, usually arranged in a table where rows = individuals and columns = variables.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">A researcher records the following for each student at a high school: age, grade level, favorite subject, and SAT score. Which of these is a <em>categorical</em> variable?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Age</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Favorite subject</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> SAT score</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Age and SAT score</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B — Favorite subject.</strong> Favorite subject groups students into categories (Math, English, etc.) — arithmetic on subjects is meaningless. Age and SAT score are quantitative because you can compute meaningful averages.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">The mean height of all NBA players is an example of a:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Statistic, because it describes a sample</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Statistic, because it uses Roman letters</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Parameter, because it describes the entire population of NBA players</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Parameter, because it cannot be computed</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — Parameter.</strong> The population here is "all NBA players." If we have data on every NBA player (we do — rosters are public), then the mean is a <em>parameter</em> describing the population, denoted μ.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">A survey is sent to 1,000 randomly selected registered voters in a state to estimate support for a ballot measure. The <em>population</em> is best described as:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> All registered voters in the state</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The 1,000 voters who received the survey</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> All citizens of the state</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The voters who responded to the survey</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A — All registered voters in the state.</strong> The researchers want to estimate support among <em>registered voters</em> (the population). The 1,000 surveyed are the sample.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MARK DONE + NAV -->
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <span></span>
+        <a href="1-2-categorical-data.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Representing Categorical Data</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

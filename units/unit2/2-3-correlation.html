@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2-3: Correlation – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="2-3">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 2</a>
+        <span>›</span>
+        <span>Correlation</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 2 · Lesson 3</div>
+      <h1>Correlation</h1>
+      <p>Correlation gives us a numerical measure of the strength and direction of a linear association between two quantitative variables. Understanding both what $r$ tells us and what it does <em>not</em> tell us is essential for AP Statistics.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define the correlation coefficient $r$ and understand its formula</li>
+        <li>State and apply the key properties of $r$</li>
+        <li>Interpret the value of $r$ in context</li>
+        <li>Explain why correlation does not imply causation</li>
+        <li>Recognize situations where $r$ is not an appropriate measure</li>
+      </ul>
+    </div>
+
+    <h2>What Is Correlation?</h2>
+
+    <div class="definition">
+      <strong>Correlation Coefficient ($r$):</strong> A numerical measure of the strength and direction of the <em>linear</em> association between two quantitative variables. Also called the Pearson correlation coefficient.
+    </div>
+
+    <div class="formula-box">
+      <strong>Formula for the Correlation Coefficient</strong>
+      $$r = \frac{1}{n-1}\sum_{i=1}^{n}\left(\frac{x_i - \bar{x}}{s_x}\right)\left(\frac{y_i - \bar{y}}{s_y}\right)$$
+      <p>where $\bar{x}$ and $\bar{y}$ are the sample means, $s_x$ and $s_y$ are the sample standard deviations, and $n$ is the number of data pairs.</p>
+      <p>Each term $\left(\frac{x_i - \bar{x}}{s_x}\right)\left(\frac{y_i - \bar{y}}{s_y}\right)$ is the product of the standardized (z-score) values of $x_i$ and $y_i$. When above-average x pairs with above-average y (or below-average with below-average), these products are positive — building toward a positive $r$.</p>
+    </div>
+
+    <h2>Properties of $r$</h2>
+
+    <div class="definition">
+      <strong>Property 1: Range.</strong> The correlation coefficient always satisfies $-1 \leq r \leq 1$.
+      <ul>
+        <li>$r = 1$: perfect positive linear association</li>
+        <li>$r = -1$: perfect negative linear association</li>
+        <li>$r = 0$: no linear association</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Property 2: Direction.</strong> The sign of $r$ matches the direction of the linear association.
+      <ul>
+        <li>Positive $r$ → positive association (variables tend to increase together)</li>
+        <li>Negative $r$ → negative association (as one increases, the other decreases)</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Property 3: No Units.</strong> $r$ has no units. Because both variables are standardized in the formula (divided by their standard deviations), the units cancel. This means $r$ is the same whether height is measured in inches or centimeters.
+    </div>
+
+    <div class="definition">
+      <strong>Property 4: Symmetry.</strong> $r$ is symmetric: the correlation between $x$ and $y$ is the same as the correlation between $y$ and $x$. Swapping which variable is explanatory does not change $r$.
+    </div>
+
+    <div class="definition">
+      <strong>Property 5: Not Resistant to Outliers.</strong> Like the mean and standard deviation, $r$ is <em>not resistant</em> to outliers. A single extreme observation can dramatically change the value of $r$ — making a weak association appear strong or changing its sign entirely.
+    </div>
+
+    <div class="definition">
+      <strong>Property 6: Linear Associations Only.</strong> $r$ measures only the strength of <em>linear</em> association. If the relationship is nonlinear (e.g., curved), $r$ may be close to 0 even if there is a very strong pattern. Always look at the scatterplot first!
+    </div>
+
+    <div class="tip">
+      <strong>Memorize this checklist for $r$:</strong>
+      <ul>
+        <li>Only for <strong>quantitative</strong> variables (not categorical)</li>
+        <li>Only measures <strong>linear</strong> association</li>
+        <li>Always between <strong>-1 and 1</strong></li>
+        <li><strong>No units</strong></li>
+        <li><strong>Not resistant</strong> to outliers</li>
+        <li>Same regardless of which variable you call x or y</li>
+      </ul>
+    </div>
+
+    <h2>Interpreting the Strength of $r$</h2>
+    <p>As a rough guide (these are approximate, not hard rules):</p>
+    <div class="example">
+      <table style="width:100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background:#f0f0f0;">
+            <th style="padding:8px; border:1px solid #ccc;">|r| value</th>
+            <th style="padding:8px; border:1px solid #ccc;">Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;">0.00 – 0.30</td>
+            <td style="padding:8px; border:1px solid #ccc;">Weak linear association</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;">0.30 – 0.70</td>
+            <td style="padding:8px; border:1px solid #ccc;">Moderate linear association</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;">0.70 – 1.00</td>
+            <td style="padding:8px; border:1px solid #ccc;">Strong linear association</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example">
+      <strong>Example: Interpreting $r$ in Context</strong>
+      <p>A study of 50 high school students finds a correlation of $r = -0.82$ between the number of hours per week spent on social media and GPA.</p>
+      <p><strong>Interpretation:</strong> "There is a strong, negative linear association between hours spent on social media per week and GPA. Students who spend more hours on social media tend to have lower GPAs."</p>
+      <p>Note: always interpret $r$ in context — mention both variables and the direction.</p>
+    </div>
+
+    <h2>Correlation Does NOT Imply Causation</h2>
+
+    <div class="warning">
+      <strong>Critical Concept:</strong> Even a very strong correlation ($r$ close to $\pm 1$) does <strong>not</strong> mean that one variable <em>causes</em> changes in the other. Correlation is an observational measure; establishing causation requires a carefully designed experiment with random assignment.
+    </div>
+
+    <div class="example">
+      <strong>Example: Lurking Variables</strong>
+      <p>Research shows a positive correlation between the number of firefighters sent to a fire and the amount of fire damage. Does sending more firefighters <em>cause</em> more damage?</p>
+      <p><strong>No.</strong> A <em>lurking variable</em> — the size of the fire — explains both: bigger fires require more firefighters AND cause more damage. The association between firefighters and damage is spurious (not causal).</p>
+    </div>
+
+    <div class="definition">
+      <strong>Lurking Variable:</strong> A variable that is not included in the study but that influences both the explanatory and response variables, creating a misleading appearance of a direct relationship.
+    </div>
+
+    <div class="tip">
+      Other famous spurious correlations: ice cream sales and drowning rates (lurking variable: hot weather); shoe size and reading ability in children (lurking variable: age). Always ask "what else could explain this association?"
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 1.</strong> A researcher reports a correlation of $r = 0.92$ between shoe size and vocabulary score in a sample of children ages 5 through 14. She concludes that having larger feet causes children to have a larger vocabulary. Which of the following is the strongest objection to her conclusion?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The value of $r = 0.92$ is too close to 1 to be believable.</button>
+          <button class="choice-btn" data-choice="B">B. Correlation must be negative for causation to exist.</button>
+          <button class="choice-btn" data-choice="C">C. You cannot compute correlation for categorical variables.</button>
+          <button class="choice-btn" data-choice="D">D. Age is a lurking variable — older children have larger feet and larger vocabularies.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>Age is a classic lurking variable here. Older children naturally have larger feet and have had more time to learn words. The correlation between shoe size and vocabulary is real, but it is not a causal relationship — both are driven by age. This is why correlation does not imply causation. A strong correlation ($r = 0.92$) is entirely plausible for this data range. Choices A, B, and C are all incorrect statements about correlation.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> Which of the following statements about the correlation coefficient $r$ is <strong>FALSE</strong>?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $r$ has no units.</button>
+          <button class="choice-btn" data-choice="B">B. $r$ is not resistant to outliers.</button>
+          <button class="choice-btn" data-choice="C">C. $r = 0.6$ means that 60% of the variation in $y$ is explained by $x$.</button>
+          <button class="choice-btn" data-choice="D">D. $r$ only measures the strength of linear associations.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>The statement in C describes $r^2$, not $r$. The proportion of variation in $y$ explained by the linear relationship with $x$ is $r^2$ (the coefficient of determination). If $r = 0.6$, then $r^2 = 0.36$, meaning 36% of the variation is explained — not 60%.</p>
+          <p>Choices A, B, and D are all true properties of $r$.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 3.</strong> A scatterplot of two quantitative variables shows a clear U-shaped (quadratic) pattern with very little scatter. The correlation coefficient would most likely be:</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Close to 1 because the association is very strong</button>
+          <button class="choice-btn" data-choice="B">B. Close to 0 because $r$ measures only linear association</button>
+          <button class="choice-btn" data-choice="C">C. Between $-0.9$ and $-0.7$ because the pattern curves downward</button>
+          <button class="choice-btn" data-choice="D">D. Equal to exactly 0 because the pattern is symmetric</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>$r$ only measures linear association. A symmetric U-shape (parabola) has equal positive and negative components that cancel out, so $r$ would be close to 0 even though the association is very strong and predictable. This is why <strong>you must always look at the scatterplot</strong> — $r \approx 0$ does not mean "no association," only "no linear association."</p>
+          <p>Choice D is partially correct reasoning (a perfectly symmetric U-shape gives $r$ exactly 0) but misses the key reason (that $r$ only measures linear association, not all associations). However, Choice B gives the correct interpretation and reason.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="2-3">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="2-2-scatterplots.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Scatterplots</span></span>
+      </a>
+      <a href="2-4-lsrl.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Least-Squares Regression Line</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

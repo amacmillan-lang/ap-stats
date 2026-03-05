@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-3: One-Sample t Test – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7 · Lesson 3</span>
+      <h1>One-Sample t Test</h1>
+      <p class="lesson-subtitle">Testing a claim about a population mean when $\sigma$ is unknown.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>State hypotheses for a one-sample t-test in symbols and context</li>
+        <li>Check conditions for the one-sample t-test</li>
+        <li>Compute the test statistic $t = (\bar{x} - \mu_0)/(s/\sqrt{n})$</li>
+        <li>Find the p-value using the t-distribution with df $= n - 1$</li>
+        <li>Write a complete conclusion in context</li>
+        <li>Execute all four steps of a full hypothesis test</li>
+      </ul>
+    </section>
+
+    <h2>1. Hypotheses for a One-Sample t-Test</h2>
+    <p>We test a claim about a population mean $\mu$ when the population standard deviation $\sigma$ is unknown.</p>
+
+    <div class="formula-box">
+      <strong>Hypotheses</strong>
+      <ul>
+        <li>$H_0: \mu = \mu_0$ (the population mean equals the claimed value)</li>
+        <li>$H_a: \mu < \mu_0$, or $H_a: \mu > \mu_0$, or $H_a: \mu \neq \mu_0$</li>
+      </ul>
+      <p>The null value $\mu_0$ is the specific number claimed in the problem.</p>
+    </div>
+
+    <h2>2. Conditions</h2>
+    <p>The same three conditions as the t-confidence interval: Random, Normal, Independent.</p>
+
+    <h2>3. The Test Statistic</h2>
+    <div class="formula-box">
+      <strong>One-Sample t Test Statistic</strong>
+      $$t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}$$
+      <p>Degrees of freedom: df $= n - 1$</p>
+      <p>This measures how many standard errors $\bar{x}$ falls from the hypothesized mean $\mu_0$. Large $|t|$ values provide evidence against $H_0$.</p>
+    </div>
+
+    <h2>4. P-value</h2>
+    <p>Use the t-distribution with df $= n - 1$:</p>
+    <ul>
+      <li>$H_a: \mu < \mu_0$: P-value = $P(T \leq t)$</li>
+      <li>$H_a: \mu > \mu_0$: P-value = $P(T \geq t)$</li>
+      <li>$H_a: \mu \neq \mu_0$: P-value = $2 \cdot P(T \geq |t|)$</li>
+    </ul>
+    <p>On the AP exam, if you cannot compute an exact p-value, state whether p-value is approximately some value, or bound it using the t-table (e.g., "p-value is between 0.02 and 0.05").</p>
+
+    <h2>5. Full Step-by-Step Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> The label on a brand of orange juice claims each 8 oz serving contains 120 calories. A consumer advocacy group suspects the actual calorie count is higher than labeled. They randomly select 20 bottles and measure the calories per serving. The results give $\bar{x} = 124.3$ calories and $s = 7.8$ calories. Is there convincing evidence at $\alpha = 0.05$ that the true mean calorie count exceeds 120?
+      <br><br>
+      <strong>Step 1 — State:</strong>
+      <ul>
+        <li>Parameter: $\mu$ = true mean calories per 8 oz serving of this juice</li>
+        <li>$H_0: \mu = 120$ (the label is accurate)</li>
+        <li>$H_a: \mu > 120$ (the true mean exceeds the label)</li>
+        <li>$\alpha = 0.05$</li>
+      </ul>
+      <strong>Step 2 — Plan:</strong> One-sample t-test for $\mu$.
+      <ul>
+        <li><em>Random:</em> "Randomly select 20 bottles" — condition met ✓</li>
+        <li><em>Normal:</em> $n = 20 < 30$. We assume the calorie distribution for this brand is approximately normal (no strong skewness or outliers expected for a manufactured product). ✓</li>
+        <li><em>Independent:</em> 20 bottles is far less than 10% of all bottles produced ✓</li>
+      </ul>
+      All conditions met.<br><br>
+      <strong>Step 3 — Do:</strong>
+      $$t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} = \frac{124.3 - 120}{7.8/\sqrt{20}} = \frac{4.3}{7.8/4.472} = \frac{4.3}{1.744} \approx 2.466$$
+      df $= 20 - 1 = 19$<br>
+      P-value = $P(T_{19} \geq 2.466)$<br>
+      From the t-table: $t^*(19) = 2.093$ at $\alpha = 0.025$ (one-tail) and $t^* = 2.539$ at $\alpha = 0.01$ (one-tail).<br>
+      Since $2.093 < 2.466 < 2.539$, we have $0.01 < \text{p-value} < 0.025$.<br>
+      More precisely, p-value $\approx 0.012$.<br><br>
+      <strong>Step 4 — Conclude:</strong><br>
+      Since p-value $\approx 0.012 < \alpha = 0.05$, we <strong>reject $H_0$</strong>. There is convincing evidence at the 5% significance level that the true mean calorie count per serving of this orange juice exceeds 120 calories.
+    </div>
+
+    <div class="tip">
+      <strong>AP Exam Tip:</strong> When finding the p-value from a t-table without technology, you can bound the p-value between two table values. Say "the p-value is between [lower] and [upper]" and then compare both to $\alpha$ to make your decision. If both bounds are less than $\alpha$, reject $H_0$. If both are greater, fail to reject.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Connection Between t-Tests and t-Confidence Intervals</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>There is a deep connection between confidence intervals and two-sided hypothesis tests. A 95% confidence interval and a two-sided test at $\alpha = 0.05$ will always give consistent answers:</p>
+        <ul>
+          <li>If the null value $\mu_0$ falls <em>outside</em> the 95% CI, then the test will reject $H_0$ at $\alpha = 0.05$.</li>
+          <li>If $\mu_0$ falls <em>inside</em> the 95% CI, then the test will fail to reject $H_0$ at $\alpha = 0.05$.</li>
+        </ul>
+        <p>In the orange juice example, the 95% CI is $(124.3 - 2.093 \times 1.744,\ 124.3 + 2.093 \times 1.744) = (120.7,\ 127.9)$. The null value $\mu_0 = 120$ falls <em>just outside</em> this interval, consistent with rejecting $H_0$ at $\alpha = 0.05$.</p>
+        <p>This relationship is useful: when interpreting results, a confidence interval gives <em>more information</em> than a hypothesis test — it tells you not only whether to reject $H_0$ but also provides an estimate of the true parameter.</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <p><strong>1.</strong> A teacher claims the average score on her midterm is 75 points. A student suspects the mean is different from 75 and surveys 16 randomly selected classmates, finding $\bar{x} = 71.5$ and $s = 9.2$. What is the test statistic for testing $H_0: \mu = 75$ vs. $H_a: \mu \neq 75$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $t = \frac{75 - 71.5}{9.2/\sqrt{16}} = 1.52$</button>
+          <button class="choice-btn" data-choice="B">B. $t = \frac{71.5 - 75}{9.2/\sqrt{15}} = -1.47$</button>
+          <button class="choice-btn" data-choice="C">C. $t = \frac{71.5 - 75}{9.2/\sqrt{16}} = -1.52$</button>
+          <button class="choice-btn" data-choice="D">D. $z = \frac{71.5 - 75}{9.2/\sqrt{16}} = -1.52$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The test statistic is $t = (\bar{x} - \mu_0)/(s/\sqrt{n}) = (71.5 - 75)/(9.2/\sqrt{16}) = -3.5/2.3 = -1.52$. The negative sign indicates $\bar{x}$ is below $\mu_0$. Choice A has the numerator reversed. Choice B divides by $\sqrt{15}$ instead of $\sqrt{16}$. Choice D labels this as z — we must use t since $\sigma$ is unknown.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <p><strong>2.</strong> For the test in Problem 1 ($t = -1.52$, df $= 15$, $H_a: \mu \neq 75$), using the t-table where $t^*(15) = 1.341$ for two-tail area 0.20 and $t^*(15) = 1.753$ for two-tail area 0.10, which statement about the p-value is correct?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. p-value $= 0.149$ because $|t| = 1.52$ and the test is two-sided</button>
+          <button class="choice-btn" data-choice="B">B. p-value is between 0.10 and 0.20 because $1.341 < |t| = 1.52 < 1.753$</button>
+          <button class="choice-btn" data-choice="C">C. p-value is between 0.05 and 0.10 because $|t| = 1.52$ is close to 2</button>
+          <button class="choice-btn" data-choice="D">D. p-value $= P(Z \leq -1.52) \approx 0.064$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> For a two-sided test, the p-value = $2P(T_{15} \geq 1.52)$. The table gives two-tail areas: the area is 0.20 when $|t| = 1.341$ and 0.10 when $|t| = 1.753$. Since $1.341 < 1.52 < 1.753$, the p-value is between 0.10 and 0.20. Since both bounds exceed $\alpha = 0.05$, we would fail to reject $H_0$ — there is not convincing evidence that the mean differs from 75.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> A company claims their batteries last an average of 500 hours. A test of 36 randomly selected batteries yields $\bar{x} = 487$ hours and $s = 48$ hours. Testing $H_0: \mu = 500$ vs. $H_a: \mu < 500$ gives $t \approx -1.625$ and p-value $\approx 0.057$. At $\alpha = 0.05$, which is the best conclusion?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Reject $H_0$; the batteries last less than 500 hours on average.</button>
+          <button class="choice-btn" data-choice="B">B. Fail to reject $H_0$; the batteries definitely last 500 hours.</button>
+          <button class="choice-btn" data-choice="C">C. Reject $H_0$; p-value $= 0.057$ is very small.</button>
+          <button class="choice-btn" data-choice="D">D. Fail to reject $H_0$; there is not convincing evidence at $\alpha = 0.05$ that the true mean battery life is less than 500 hours.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> Since p-value $= 0.057 > \alpha = 0.05$, we fail to reject $H_0$. The result is not statistically significant at the 5% level. Note this is a borderline case — if $\alpha = 0.10$, we would reject. Choice A incorrectly rejects $H_0$. Choice B commits the error of accepting $H_0$ — we do not have proof the batteries last exactly 500 hours. Choice C incorrectly says 0.057 is "very small" — compared to $\alpha = 0.05$, it is slightly larger.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="7-3">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="7-2-t-interval.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">One-Sample t Confidence Interval</span></span>
+      </a>
+      <a href="7-4-two-sample-t.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Two-Sample t Procedures</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

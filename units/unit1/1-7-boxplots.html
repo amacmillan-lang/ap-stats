@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.7 Boxplots and Outliers | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="1-7">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.7 Boxplots and Outliers</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 7</div>
+        <h1>Boxplots and Outliers</h1>
+        <div class="lesson-meta"><span>20 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Construct and interpret a boxplot (box-and-whisker plot)</li>
+          <li>Apply the 1.5 × IQR rule to identify outliers</li>
+          <li>Compare distributions using side-by-side boxplots</li>
+        </ul>
+      </div>
+
+      <h2>Constructing a Boxplot</h2>
+      <p>A <strong>boxplot</strong> (box-and-whisker plot) displays the five-number summary graphically. It's especially useful for comparing multiple distributions side by side.</p>
+
+      <p><strong>Steps to construct a boxplot:</strong></p>
+      <ol>
+        <li>Find the five-number summary: Min, Q1, Median, Q3, Max</li>
+        <li>Draw a box from Q1 to Q3 (the box spans the IQR)</li>
+        <li>Draw a vertical line inside the box at the Median</li>
+        <li>Apply the 1.5 × IQR rule to find outlier fences</li>
+        <li>Draw whiskers from the box to the last data value <em>within the fences</em></li>
+        <li>Plot any outliers individually as dots or asterisks</li>
+      </ol>
+
+      <h2>The 1.5 × IQR Rule for Outliers</h2>
+      <div class="formula-box">
+        <div class="formula-label">Outlier Fences</div>
+        <div class="formula">
+          Lower fence = Q1 − 1.5 × IQR<br>
+          Upper fence = Q3 + 1.5 × IQR
+        </div>
+      </div>
+      <p>Any data value <em>below the lower fence</em> or <em>above the upper fence</em> is classified as an outlier.</p>
+
+      <div class="example">
+        <div class="example-label">Example — Finding outliers</div>
+        <p>Data (sorted): 5, 8, 10, 12, 15, 18, 20, 22, 50</p>
+        <p>Q1 = (8+10)/2 = 9 &nbsp;&nbsp; Median = 15 &nbsp;&nbsp; Q3 = (20+22)/2 = 21</p>
+        <p>IQR = 21 − 9 = 12</p>
+        <p>Lower fence = 9 − 1.5(12) = 9 − 18 = <strong>−9</strong></p>
+        <p>Upper fence = 21 + 1.5(12) = 21 + 18 = <strong>39</strong></p>
+        <p>The value 50 is above 39, so it is an <strong>outlier</strong>. All other values are within the fences.</p>
+        <p>Whiskers extend from 5 (lower) to 22 (upper, the highest value ≤ 39).</p>
+      </div>
+
+      <div class="warning">
+        <span class="warn-icon">⚠️</span>
+        <div><strong>Important:</strong> Whiskers extend to the <em>last data value within the fence</em>, not to the fence itself. If there are no outliers, the whisker reaches the min and max.</div>
+      </div>
+
+      <!-- INTERACTIVE BOXPLOT -->
+      <div class="interactive">
+        <div class="interactive-hdr">⬡ Interactive: Boxplot Builder</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Enter data to see an automatic boxplot with outliers identified.</p>
+        <canvas id="box-canvas" height="140"></canvas>
+        <div class="controls" style="margin-top:12px">
+          <div style="flex:1">
+            <label style="font-size:.72rem;color:var(--muted);font-weight:500;display:block;margin-bottom:4px">Data values</label>
+            <input id="box-input" type="text"
+              value="5 8 10 12 15 18 20 22 50"
+              style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--font-mono);font-size:.82rem;background:var(--surface)">
+          </div>
+        </div>
+        <div class="sim-output" id="box-output" style="margin-top:10px"></div>
+      </div>
+
+      <h2>Reading a Boxplot</h2>
+      <p>From a boxplot you can read:</p>
+      <ul>
+        <li><strong>Center:</strong> the median (line inside the box)</li>
+        <li><strong>Spread:</strong> the IQR (box width) and overall range (whisker ends)</li>
+        <li><strong>Skew:</strong> if the median is closer to Q1, the distribution is right-skewed; if closer to Q3, left-skewed; if centered, roughly symmetric</li>
+        <li><strong>Outliers:</strong> individual dots beyond the whiskers</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">Reading skew from a boxplot</div>
+        <ul>
+          <li>Longer right whisker and median closer to Q1 → <strong>right-skewed</strong></li>
+          <li>Longer left whisker and median closer to Q3 → <strong>left-skewed</strong></li>
+          <li>Median centered in the box, whiskers about equal → <strong>roughly symmetric</strong></li>
+        </ul>
+      </div>
+
+      <h2>Comparing Distributions with Boxplots</h2>
+      <p>Side-by-side boxplots placed on the same number line axis make it easy to compare:</p>
+      <ul>
+        <li>Centers (medians)</li>
+        <li>Spreads (IQRs and ranges)</li>
+        <li>Skew and symmetry</li>
+        <li>Outliers</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>On the AP exam</strong>, you'll often be asked to compare two distributions shown in boxplots. Use SOCS and always write in context.</div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Modified vs. Standard Boxplots</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>The boxplot described here (with whiskers to last non-outlier and individual dots for outliers) is called a <strong>modified boxplot</strong>. It's what AP Statistics uses.</p>
+          <p>A <strong>standard boxplot</strong> simply extends whiskers to the min and max (no outlier identification). The modified version is more informative.</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>What counts as an outlier?</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>The 1.5 × IQR rule is a <em>guideline</em>, not a law. A flagged outlier might be:</p>
+          <ul>
+            <li>A genuine extreme value (real and meaningful)</li>
+            <li>A data entry error (should be corrected)</li>
+            <li>A measurement error (should be investigated)</li>
+          </ul>
+          <p>Statisticians investigate outliers before deciding whether to remove them. Never remove an outlier just because it's inconvenient — always justify removal with context.</p>
+          <p>Other outlier definitions exist: z-scores > 3 (Lesson 1.8) or Grubbs' test. The 1.5×IQR rule is preferred for AP Stats because it doesn't assume normality.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">A dataset has Q1 = 30, Q3 = 50, and IQR = 20. Using the 1.5 × IQR rule, which value would be classified as an outlier?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 15</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 75</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 85</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 5</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — 85.</strong> Lower fence = 30 − 1.5(20) = 30 − 30 = 0. Upper fence = 50 + 1.5(20) = 50 + 30 = 80. Values outside [0, 80] are outliers. 85 > 80, so 85 is an outlier. 75 is within [0, 80] (not an outlier). 15 is within the fence. 5 is within the fence (5 > 0).</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">A boxplot shows: the median is much closer to Q1 than to Q3, and the right whisker is much longer than the left. This distribution is:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Right-skewed</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Left-skewed</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Symmetric</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Bimodal</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A — Right-skewed.</strong> A longer right whisker and median closer to Q1 (bottom of box) both indicate right skew. The data has more spread on the high end.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">Data set A has IQR = 10 and data set B has IQR = 25. Which statement best describes the difference?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Set A has more outliers than Set B</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The middle 50% of Set B is more spread out than the middle 50% of Set A</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Set B has a higher median than Set A</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Set A is skewed and Set B is symmetric</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B.</strong> IQR measures the spread of the middle 50% of the data. Set B's IQR is larger, meaning the middle half of Set B spans a wider range of values. We can't conclude anything about outliers, medians, or skew from IQR alone.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-6-spread.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Measures of Spread</span></span>
+        </a>
+        <a href="1-8-normal.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Normal Distribution &amp; Z-Scores</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script src="../../js/visualizations.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    boxplotViz('box-canvas','box-input');
+    // update output with stats
+    const inp = document.getElementById('box-input');
+    function updateOutput() {
+      const data = inp.value.split(/[\s,;]+/).map(Number).filter(n=>!isNaN(n));
+      if (data.length < 4) return;
+      const sorted = [...data].sort((a,b)=>a-b);
+      function q(arr,p){ const pos=(arr.length-1)*p; const lo=Math.floor(pos),hi=Math.ceil(pos); return arr[lo]+(pos-lo)*(arr[hi]-arr[lo]); }
+      const q1=q(sorted,.25), med=q(sorted,.5), q3=q(sorted,.75), iqr=q3-q1;
+      const lo=q1-1.5*iqr, hi=q3+1.5*iqr;
+      const outliers=sorted.filter(v=>v<lo||v>hi);
+      document.getElementById('box-output').innerHTML =
+        `<strong>Five-number summary:</strong> ${sorted[0]}, ${q1.toFixed(1)}, ${med.toFixed(1)}, ${q3.toFixed(1)}, ${sorted[sorted.length-1]} &nbsp;|&nbsp;
+         <strong>IQR:</strong> ${iqr.toFixed(1)} &nbsp;|&nbsp;
+         <strong>Fences:</strong> [${lo.toFixed(1)}, ${hi.toFixed(1)}] &nbsp;|&nbsp;
+         <strong>Outliers:</strong> ${outliers.length ? outliers.join(', ') : 'None'}`;
+    }
+    inp.addEventListener('input', updateOutput);
+    updateOutput();
+  });
+</script>
+</body>
+</html>

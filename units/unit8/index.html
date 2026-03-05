@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 8: Chi-Square Tests – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="8-0">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 8</span>
+      <h1>Chi-Square Tests</h1>
+      <p class="unit-description">Chi-square tests allow us to analyze categorical data with more than two categories. We use them to test whether an observed distribution matches a claimed one, whether two populations have the same distribution, and whether two categorical variables are related.</p>
+    </div>
+
+    <section class="unit-overview">
+      <h2>What You Will Learn</h2>
+      <p>All chi-square tests share a common test statistic: $\chi^2 = \sum \frac{(O-E)^2}{E}$, where $O$ is the observed count and $E$ is the expected count. The three tests differ in their setup and degrees of freedom. By the end of this unit you will:</p>
+      <ul>
+        <li>Understand when to use each type of chi-square test</li>
+        <li>Compute expected counts and the chi-square test statistic</li>
+        <li>Find p-values using the chi-square distribution</li>
+        <li>Write complete conclusions in context</li>
+        <li>Identify cells that contribute most to a chi-square statistic</li>
+      </ul>
+    </section>
+
+    <section class="lesson-list">
+      <h2>Lessons</h2>
+
+      <a href="8-1-gof.html" class="lesson-item" data-lesson="8-1">
+        <div class="lesson-item-num" data-n="1">1</div>
+        <div class="lesson-item-title">Chi-Square Goodness of Fit</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+
+      <a href="8-2-homo.html" class="lesson-item" data-lesson="8-2">
+        <div class="lesson-item-num" data-n="2">2</div>
+        <div class="lesson-item-title">Chi-Square Test for Homogeneity</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+
+      <a href="8-3-indep.html" class="lesson-item" data-lesson="8-3">
+        <div class="lesson-item-num" data-n="3">3</div>
+        <div class="lesson-item-title">Chi-Square Test for Independence</div>
+        <span class="lesson-item-tag" data-time="30 min">30 min</span>
+      </a>
+    </section>
+
+    <section class="unit-big-ideas">
+      <h2>Big Ideas in Unit 8</h2>
+      <div class="definition">
+        <strong>The Chi-Square Statistic</strong>
+        <p>$$\chi^2 = \sum \frac{(O - E)^2}{E}$$
+        Each cell contributes to the total. Large contributions indicate where the observed data most strongly disagree with the null hypothesis.</p>
+      </div>
+      <div class="definition">
+        <strong>Expected Counts</strong>
+        <p>For goodness of fit: $E_i = n \cdot p_i$ where $p_i$ is the claimed probability for category $i$. For two-way tables: $E = \frac{(\text{row total})(\text{column total})}{\text{grand total}}$. All expected counts must be at least 5.</p>
+      </div>
+      <div class="definition">
+        <strong>Three Chi-Square Tests</strong>
+        <ul>
+          <li><strong>Goodness of Fit:</strong> One categorical variable, one sample, comparing to a claimed distribution</li>
+          <li><strong>Homogeneity:</strong> One categorical variable, two or more populations, asking if distributions are the same</li>
+          <li><strong>Independence:</strong> Two categorical variables, one sample, asking if variables are related</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="unit-exam-tips">
+      <h2>AP Exam Tips for Unit 8</h2>
+      <div class="tip">
+        <strong>State the correct test name.</strong> The AP exam requires you to explicitly identify which chi-square test you are using (Goodness of Fit, Homogeneity, or Independence). The hypotheses differ for each.
+      </div>
+      <div class="tip">
+        <strong>Check the expected counts condition.</strong> All expected counts must be at least 5. Compute and show the expected counts — don't just assert the condition is met.
+      </div>
+      <div class="tip">
+        <strong>Chi-square tests are always right-tailed.</strong> The test statistic $\chi^2 \geq 0$, and large values provide evidence against $H_0$. There are no left-tailed or two-tailed chi-square tests.
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

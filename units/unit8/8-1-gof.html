@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-1: Chi-Square Goodness of Fit – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="8-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 8 · Lesson 1</span>
+      <h1>Chi-Square Goodness of Fit Test</h1>
+      <p class="lesson-subtitle">Testing whether observed data match a claimed or theoretical distribution.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Identify situations that call for a goodness of fit test</li>
+        <li>State hypotheses for a goodness of fit test</li>
+        <li>Check the conditions (all expected counts $\geq 5$)</li>
+        <li>Calculate expected counts using $E_i = n \cdot p_i$</li>
+        <li>Compute the chi-square statistic $\chi^2 = \sum (O-E)^2/E$</li>
+        <li>Find the p-value using df $= k - 1$</li>
+        <li>Write a conclusion in context</li>
+      </ul>
+    </section>
+
+    <h2>1. When to Use Goodness of Fit</h2>
+    <p>The chi-square goodness of fit test is used when:</p>
+    <ul>
+      <li>We have <strong>one categorical variable</strong></li>
+      <li>We have <strong>one sample</strong> from one population</li>
+      <li>We want to test whether the distribution of the variable <strong>matches a claimed (or theoretical) distribution</strong></li>
+    </ul>
+
+    <div class="example">
+      <strong>Typical scenarios:</strong>
+      <ul>
+        <li>A die is rolled 120 times. Is it fair? (Each face should appear $1/6$ of the time.)</li>
+        <li>A bag of M&amp;Ms claims 20% brown, 20% yellow, 20% red, 10% orange, 10% green, 10% blue, 10% tan. Is the actual distribution consistent with this claim?</li>
+        <li>A genetics model predicts a 9:3:3:1 ratio. Does the observed data fit?</li>
+      </ul>
+    </div>
+
+    <h2>2. Hypotheses</h2>
+    <div class="definition">
+      <strong>Hypotheses for Goodness of Fit</strong>
+      <ul>
+        <li>$H_0$: The distribution of [variable] follows the claimed distribution. (i.e., $p_1 = p_{01}$, $p_2 = p_{02}$, ..., $p_k = p_{0k}$)</li>
+        <li>$H_a$: The distribution of [variable] does not follow the claimed distribution. (i.e., at least one $p_i \neq p_{0i}$)</li>
+      </ul>
+    </div>
+
+    <h2>3. Conditions</h2>
+    <div class="definition">
+      <strong>Conditions for Chi-Square GOF Test</strong>
+      <ol>
+        <li><strong>Random:</strong> The data come from a random sample from the population of interest.</li>
+        <li><strong>Large Counts:</strong> All expected counts are at least 5: $E_i = np_i \geq 5$ for all categories $i$.</li>
+        <li><strong>Independence:</strong> Individual observations are independent (10% condition: $n \leq N/10$).</li>
+      </ol>
+    </div>
+
+    <div class="warning">
+      <strong>The condition is on EXPECTED counts, not observed.</strong> Check all $E_i = np_i \geq 5$ using the null hypothesis proportions. Some categories might need to be combined if expected counts are too small.
+    </div>
+
+    <h2>4. Expected Counts</h2>
+    <div class="formula-box">
+      <strong>Expected Counts for GOF</strong>
+      $$E_i = n \cdot p_i$$
+      <p>where $n$ is the total sample size and $p_i$ is the claimed probability for category $i$ under $H_0$.</p>
+    </div>
+
+    <h2>5. The Chi-Square Test Statistic</h2>
+    <div class="formula-box">
+      <strong>Chi-Square Test Statistic</strong>
+      $$\chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}$$
+      <p>where $O_i$ = observed count for category $i$, $E_i$ = expected count for category $i$, $k$ = number of categories.</p>
+      <p><strong>Degrees of freedom:</strong> df $= k - 1$</p>
+      <p>The chi-square statistic is always $\geq 0$. Large values provide evidence against $H_0$. The p-value is always the area to the RIGHT of the computed $\chi^2$.</p>
+    </div>
+
+    <h2>6. Full Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> A biology teacher claims that eye color in her school follows this distribution: 45% brown, 35% blue, 15% hazel, 5% green. She surveys a random sample of 200 students. The results are: Brown = 84, Blue = 78, Hazel = 25, Green = 13. Is there convincing evidence that the actual distribution differs from her claim? Use $\alpha = 0.05$.
+      <br><br>
+      <strong>Step 1 — State:</strong>
+      <ul>
+        <li>$H_0$: The distribution of eye colors in this school is 45% brown, 35% blue, 15% hazel, 5% green.</li>
+        <li>$H_a$: The distribution of eye colors is not as claimed (at least one proportion differs).</li>
+        <li>$\alpha = 0.05$</li>
+      </ul>
+      <strong>Step 2 — Plan:</strong> Chi-square goodness of fit test.
+      <br>
+      Expected counts: $E_\text{brown} = 200(0.45) = 90$, $E_\text{blue} = 200(0.35) = 70$, $E_\text{hazel} = 200(0.15) = 30$, $E_\text{green} = 200(0.05) = 10$.
+      <ul>
+        <li>Random: "random sample of 200 students" ✓</li>
+        <li>Large Counts: All expected counts (90, 70, 30, 10) are $\geq 5$ ✓</li>
+        <li>Independence: 200 students is $\leq$ 10% of all students ✓</li>
+      </ul>
+      <strong>Step 3 — Do:</strong>
+      <table style="width:100%;border-collapse:collapse;margin:0.5em 0;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.4em;border:1px solid #ddd;">Category</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">$O$</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">$E$</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">$(O-E)^2/E$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Brown</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">84</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">90</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$(-6)^2/90 = 0.400$</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Blue</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">78</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">70</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$(8)^2/70 = 0.914$</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Hazel</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">25</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">30</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$(-5)^2/30 = 0.833$</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Green</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">13</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">10</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$(3)^2/10 = 0.900$</td></tr>
+          <tr style="font-weight:600;"><td style="padding:0.4em;border:1px solid #ddd;">Total</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">200</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">200</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$\chi^2 = 3.047$</td></tr>
+        </tbody>
+      </table>
+      df $= k - 1 = 4 - 1 = 3$<br>
+      P-value = $P(\chi^2_3 \geq 3.047)$<br>
+      From chi-square table: $\chi^2(3) = 2.366$ at $p = 0.50$ and $\chi^2(3) = 6.251$ at $p = 0.10$. Since $3.047 > 2.366$, p-value $< 0.50$; since $3.047 < 6.251$, p-value $> 0.10$. More precisely, p-value $\approx 0.384$.
+      <br><br>
+      <strong>Step 4 — Conclude:</strong> Since p-value $\approx 0.384 > \alpha = 0.05$, we fail to reject $H_0$. There is not convincing evidence that the distribution of eye colors in this school differs from the teacher's claimed distribution.
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <p><strong>1.</strong> A six-sided die is rolled 60 times to test fairness. The observed counts are: 1→8, 2→12, 3→9, 4→11, 5→10, 6→10. What are the expected counts for each face, and what are the degrees of freedom?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Expected = 10 for each face; df $= 6$</button>
+          <button class="choice-btn" data-choice="B">B. Expected = varies; df $= 5$</button>
+          <button class="choice-btn" data-choice="C">C. Expected = 10 for each face; df $= 5$</button>
+          <button class="choice-btn" data-choice="D">D. Expected = 12 for each face; df $= 6$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> Under $H_0$ (fair die), each face has probability $1/6$. Expected count for each face: $E_i = 60 \times (1/6) = 10$. Since $k = 6$ categories, df $= k - 1 = 5$. Choice A uses df $= k = 6$ instead of $k - 1$. Choice D has the wrong expected count (would require $6 \times 12 = 72$ total rolls).</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <p><strong>2.</strong> In the die-rolling problem above (60 rolls, expected = 10 each), the chi-square statistic computes to $\chi^2 = 1.60$. With df $= 5$ and knowing that $P(\chi^2_5 \geq 1.145) = 0.95$ and $P(\chi^2_5 \geq 9.236) = 0.10$, which conclusion is correct at $\alpha = 0.05$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Reject $H_0$; $\chi^2 = 1.60$ is greater than 1.145</button>
+          <button class="choice-btn" data-choice="B">B. Fail to reject $H_0$; the p-value exceeds 0.10, which is greater than $\alpha = 0.05$</button>
+          <button class="choice-btn" data-choice="C">C. Reject $H_0$; the observed counts differ from expected</button>
+          <button class="choice-btn" data-choice="D">D. Fail to reject $H_0$; the chi-square statistic equals the expected count</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The p-value is $P(\chi^2_5 \geq 1.60)$. Since $1.60 < 9.236$, we know the p-value $> 0.10 > \alpha = 0.05$. We fail to reject $H_0$. There is not convincing evidence that the die is unfair. Choice A confuses the direction: a LARGER $\chi^2$ gives evidence against $H_0$, not a smaller one. Just because $\chi^2$ exceeds the 5th percentile doesn't mean we reject.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> A Mendelian genetics model predicts that flower colors appear in a 9:3:3:1 ratio (red:pink:white:yellow). In a sample of 160 flowers, the observed counts are: red = 90, pink = 32, white = 28, yellow = 10. What are the expected counts under the null hypothesis?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Red = 90, Pink = 30, White = 30, Yellow = 10</button>
+          <button class="choice-btn" data-choice="B">B. Red = 40, Pink = 40, White = 40, Yellow = 40</button>
+          <button class="choice-btn" data-choice="C">C. Red = 80, Pink = 27, White = 27, Yellow = 26</button>
+          <button class="choice-btn" data-choice="D">D. Red = 92, Pink = 30, White = 28, Yellow = 10</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> A 9:3:3:1 ratio means the total parts $= 9 + 3 + 3 + 1 = 16$. The probabilities are: $p_\text{red} = 9/16$, $p_\text{pink} = 3/16$, $p_\text{white} = 3/16$, $p_\text{yellow} = 1/16$.</p>
+          <p>Expected counts with $n = 160$: Red $= 160 \times 9/16 = 90$, Pink $= 160 \times 3/16 = 30$, White $= 160 \times 3/16 = 30$, Yellow $= 160 \times 1/16 = 10$.</p>
+          <p>All expected counts are $\geq 5$, so the Large Counts condition is satisfied. The chi-square statistic would be $\chi^2 = 0 + 4/30 + 4/30 + 0 \approx 0.267$, which would give a very large p-value — the data fit the Mendelian model well.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="8-1">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="index.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Unit 8 Overview</span></span>
+      </a>
+      <a href="8-2-homo.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Chi-Square Test for Homogeneity</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

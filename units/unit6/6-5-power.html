@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-5 Power of a Test | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-5">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 &mdash; Inference for Proportions</span>
+      <h1>Lesson 6-5: Power of a Test</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define power as the probability of correctly rejecting a false null hypothesis.</li>
+        <li>Explain the relationship between power and Type II error probability ($\beta$).</li>
+        <li>List and explain the four factors that increase the power of a test.</li>
+        <li>Interpret power in context.</li>
+        <li>Describe the trade-off between $\alpha$ (Type I error) and $\beta$ (Type II error).</li>
+      </ul>
+    </div>
+
+    <h2>Review: Types of Errors</h2>
+    <p>In hypothesis testing, there are two types of errors:</p>
+
+    <div class="definition">
+      <strong>Type I Error ($\alpha$):</strong> Rejecting $H_0$ when $H_0$ is actually true (a "false positive"). The significance level $\alpha$ is the probability of making a Type I error when $H_0$ is true.
+    </div>
+
+    <div class="definition">
+      <strong>Type II Error ($\beta$):</strong> Failing to reject $H_0$ when $H_0$ is actually false (a "false negative"). $\beta = P(\text{fail to reject } H_0 \mid H_0 \text{ is false})$.
+    </div>
+
+    <div class="formula-box">
+      <table style="border-collapse:collapse;width:100%;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;"></th><th style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$H_0$ is True</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$H_0$ is False</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Reject $H_0$</strong></td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;background:#ffe5e5;">Type I Error ($\alpha$)</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;background:#e5ffe5;">Correct! (Power = $1-\beta$)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Fail to Reject $H_0$</strong></td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;background:#e5ffe5;">Correct! ($1-\alpha$)</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;background:#ffe5e5;">Type II Error ($\beta$)</td></tr>
+      </table>
+    </div>
+
+    <h2>Power of a Test</h2>
+
+    <div class="definition">
+      <strong>Power:</strong> The probability that a test correctly rejects the null hypothesis when the null hypothesis is actually false.
+      $$\text{Power} = P(\text{reject } H_0 \mid H_0 \text{ is false}) = 1 - \beta$$
+    </div>
+
+    <p>Power is a probability between 0 and 1. A test with power 0.80 will correctly detect a real effect 80% of the time. We generally want power to be high (ideally $\geq 0.80$).</p>
+
+    <div class="tip">
+      <strong>Interpretation template:</strong> "If the true proportion [or mean] is [specific value], there is a [power]% chance that the test will correctly reject the null hypothesis."
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A researcher tests $H_0: p = 0.50$ vs $H_a: p > 0.50$ at $\alpha = 0.05$ with $n = 100$. The true proportion is $p = 0.60$. The power of this test is the probability of getting a test statistic large enough to reject $H_0$ when $p$ is really 0.60.
+      <br><br>
+      If power $= 0.72$, we say: "If the true proportion is 0.60, there is a 72% chance that this test will correctly reject the null hypothesis that $p = 0.50$."
+    </div>
+
+    <h2>What Increases Power?</h2>
+
+    <p>Four main factors increase the power of a test:</p>
+
+    <div class="definition">
+      <strong>1. Larger significance level $\alpha$:</strong> A larger $\alpha$ (e.g., 0.10 instead of 0.01) shifts the rejection region to make it easier to reject $H_0$. This increases power but also increases the risk of a Type I error. There is an unavoidable trade-off: lowering $\alpha$ reduces Type I errors but also reduces power (increases $\beta$).
+    </div>
+
+    <div class="definition">
+      <strong>2. Larger sample size $n$:</strong> Increasing $n$ reduces the standard error, making it easier to detect a real effect. The test becomes more sensitive. This is the most common way to increase power without increasing Type I error risk.
+    </div>
+
+    <div class="definition">
+      <strong>3. Larger true effect (effect size):</strong> If the true parameter is farther from $H_0$'s claimed value, the effect is easier to detect. Power depends on the distance between the true parameter and the null value — larger distance means greater power. This factor is not controlled by the researcher (it's a property of the true world), but it explains why detecting small effects requires larger samples.
+    </div>
+
+    <div class="definition">
+      <strong>4. Smaller population standard deviation $\sigma$:</strong> Less variability in the data makes it easier to detect a real difference. A smaller $\sigma$ shrinks the standard error, increasing the signal-to-noise ratio.
+    </div>
+
+    <div class="formula-box">
+      <strong>Summary — what increases power:</strong>
+      <ul>
+        <li>Increase $\alpha$ (at the cost of more Type I errors)</li>
+        <li>Increase $n$ (best approach — reduces standard error)</li>
+        <li>Larger true effect size $|p_{\text{true}} - p_0|$ (or $|\mu_{\text{true}} - \mu_0|$)</li>
+        <li>Smaller population standard deviation $\sigma$</li>
+      </ul>
+    </div>
+
+    <h2>The $\alpha$–$\beta$ Trade-off</h2>
+    <p>For a fixed sample size and effect size, there is a fundamental trade-off between $\alpha$ and $\beta$:</p>
+    <ul>
+      <li>Making the test more conservative (decreasing $\alpha$) moves the rejection boundary, reducing false positives but increasing false negatives ($\beta$ goes up, power goes down).</li>
+      <li>Making the test more liberal (increasing $\alpha$) makes rejection easier, reducing false negatives but increasing false positives.</li>
+    </ul>
+
+    <p>You cannot simultaneously minimize both $\alpha$ and $\beta$ for a fixed $n$. The way to reduce both is to increase $n$.</p>
+
+    <div class="warning">
+      <strong>Common AP exam mistake:</strong> Students often say "increasing $\alpha$ decreases $\beta$ and increases power." This is correct, but the AP exam also frequently asks you to note the cost — increasing $\alpha$ means accepting a higher Type I error rate. Always mention both sides of the trade-off.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Calculating Power for a One-Proportion z-Test</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>To actually calculate power, you need to know the true parameter value (or hypothesize one). Here's the procedure for a one-sided test $H_0: p = p_0$ vs $H_a: p > p_0$ at level $\alpha$:</p>
+        <ol>
+          <li><strong>Find the rejection region</strong> under $H_0$: Reject $H_0$ when $\hat{p} > p_0 + z^* \sqrt{\frac{p_0(1-p_0)}{n}}$, where $z^*$ is the critical value for level $\alpha$.</li>
+          <li><strong>Compute the critical value of $\hat{p}$</strong>: $\hat{p}^* = p_0 + z^* \sqrt{\frac{p_0(1-p_0)}{n}}$.</li>
+          <li><strong>Find the power</strong> under the true value $p_{\text{true}}$: Power $= P\!\left(\hat{p} > \hat{p}^* \mid p = p_{\text{true}}\right)$, which requires standardizing under the true distribution of $\hat{p}$.</li>
+        </ol>
+        <p><strong>Example:</strong> $H_0: p=0.5$, $H_a: p>0.5$, $\alpha=0.05$, $n=100$, true $p=0.6$.</p>
+        <p>Step 1: Critical value $z^* = 1.645$.</p>
+        <p>Step 2: $\hat{p}^* = 0.5 + 1.645\sqrt{\frac{0.5 \times 0.5}{100}} = 0.5 + 1.645(0.05) = 0.5 + 0.08225 = 0.582$.</p>
+        <p>Step 3: Under $p=0.6$: $SE = \sqrt{\frac{0.6(0.4)}{100}} = \sqrt{0.0024} \approx 0.049$.</p>
+        $$z = \frac{0.582 - 0.6}{0.049} = \frac{-0.018}{0.049} \approx -0.37$$
+        $$\text{Power} = P(\hat{p} > 0.582 \mid p=0.6) = P(z > -0.37) = 0.644$$
+        <p>This test has only about 64% power to detect a true proportion of 0.60. Increasing $n$ or $\alpha$ would increase power.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A researcher conducts a hypothesis test and the power is 0.72. Which of the following is the correct interpretation?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> There is a 72% chance that $H_0$ is false.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> There is a 28% chance of rejecting $H_0$ when it is true.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> If the true parameter equals the specific alternative value considered, there is a 72% probability that the test will reject $H_0$.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The probability of a Type I error is 0.72.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Power = $P(\text{reject } H_0 \mid H_0 \text{ is false})$. It is the probability of correctly detecting a real effect, given that the true parameter equals a specific alternative value. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          A statistics teacher wants to increase the power of her test without changing the significance level $\alpha$. Which action should she take?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Use a two-sided alternative hypothesis instead of one-sided.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Increase the sample size.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Decrease the significance level $\alpha$.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Use a smaller effect size.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The only way to increase power without increasing $\alpha$ is to increase the sample size $n$. A two-sided test actually has less power than a one-sided test (for the same $\alpha$ and sample size). Decreasing $\alpha$ reduces power. A smaller effect size is harder to detect, so power decreases. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A researcher decreases the significance level from $\alpha = 0.05$ to $\alpha = 0.01$. What happens to the probability of a Type II error and the power of the test?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Type II error probability decreases; power increases.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Type II error probability decreases; power decreases.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Type II error probability stays the same; power stays the same.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Type II error probability increases; power decreases.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Decreasing $\alpha$ makes the rejection region harder to enter (more evidence required to reject). This means we'll fail to reject $H_0$ more often even when it is false — so Type II error ($\beta$) increases and power ($= 1-\beta$) decreases. The $\alpha$-$\beta$ trade-off is unavoidable for fixed $n$. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="6-4-errors.html" class="nav-btn prev-btn">&larr; Previous: Type I &amp; II Errors</a>
+      <a href="6-6-two-prop.html" class="nav-btn next-btn">Next: Two-Proportion Inference &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

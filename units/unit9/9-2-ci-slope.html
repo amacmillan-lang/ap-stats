@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-2: Confidence Interval for Slope – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="9-2">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 9 · Lesson 2</span>
+      <h1>Confidence Interval for Slope</h1>
+      <p class="lesson-subtitle">Estimating the true slope $\beta$ of the population regression line using sample data and computer output.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Construct a confidence interval for the true slope using $b \pm t^* \cdot SE_b$</li>
+        <li>Identify the correct degrees of freedom df $= n - 2$</li>
+        <li>Interpret a confidence interval for slope in context</li>
+        <li>Read computer regression output to identify $b$, $SE_b$, $t$, and p-value</li>
+        <li>Explain what slope = 0 would mean in context</li>
+      </ul>
+    </section>
+
+    <h2>1. The Confidence Interval Formula</h2>
+    <div class="formula-box">
+      <strong>Confidence Interval for True Slope $\beta$</strong>
+      $$b \pm t^* \cdot SE_b$$
+      <p>Where:</p>
+      <ul>
+        <li>$b$ = sample slope (from least-squares regression)</li>
+        <li>$t^*$ = critical value from $t(n-2)$ distribution</li>
+        <li>$SE_b$ = standard error of the slope</li>
+        <li>df $= n - 2$</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>Why n-2?</strong> Two parameters are estimated ($\alpha$ and $\beta$), using up two degrees of freedom. This is the key difference from one-sample t-procedures where df $= n-1$.
+    </div>
+
+    <h2>2. Reading Computer Output</h2>
+    <p>In practice, regression calculations are always done with software. The AP exam often presents computer output and asks you to extract values. Here is a standard format:</p>
+
+    <div class="formula-box">
+      <strong>Standard Regression Output Format</strong>
+      <pre style="font-family:monospace;font-size:0.9em;background:var(--color-surface-2,#f3f4f6);padding:1em;border-radius:6px;overflow-x:auto;">
+Regression of Score on Hours_Studied
+
+           Coef    SE Coef     T      P
+Constant  42.31     3.84    11.02  0.000
+Hours      4.87     0.63     7.73  0.000
+
+s = 6.42    R-sq = 78.4%    n = 20
+      </pre>
+      <ul>
+        <li><strong>Coef</strong>: The estimated coefficients ($a = 42.31$, $b = 4.87$)</li>
+        <li><strong>SE Coef</strong>: Standard errors ($SE_a = 3.84$, $SE_b = 0.63$)</li>
+        <li><strong>T</strong>: Test statistics ($t = b/SE_b = 4.87/0.63 = 7.73$)</li>
+        <li><strong>P</strong>: P-values for the two-sided test $H_0: \text{coef} = 0$</li>
+        <li><strong>s</strong>: Residual standard deviation ($s = 6.42$)</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>For inference about slope:</strong> Focus on the row for the explanatory variable ($x$). The row for "Constant" refers to the intercept, which we rarely need for inference.
+    </div>
+
+    <h2>3. Worked Example — Using Computer Output</h2>
+    <div class="example">
+      <strong>Example:</strong> A researcher studies the relationship between the number of hours spent studying per week ($x$) and the score on a cumulative exam ($y$) for a random sample of 20 students. The computer output is shown above.
+      <br><br>
+      Construct a 95% confidence interval for the true slope relating study hours to exam score.
+      <br><br>
+      <strong>Step 1 — Check Conditions:</strong>
+      <ul>
+        <li>Random: "random sample of 20 students" ✓</li>
+        <li>Linear: Assume residual plot shows no curved pattern ✓</li>
+        <li>Normal: $n = 20$; assume Normal probability plot of residuals is roughly linear ✓</li>
+        <li>Equal Variance: Assume residual plot shows constant spread ✓</li>
+        <li>Independent: 20 students is less than 10% of all students ✓</li>
+      </ul>
+      <strong>Step 2 — Extract values from output:</strong>
+      $b = 4.87$, $SE_b = 0.63$, $n = 20$, df $= n - 2 = 18$
+      <br><br>
+      <strong>Step 3 — Find $t^*$:</strong> For 95% confidence with df $= 18$: $t^*(18) = 2.101$
+      <br><br>
+      <strong>Step 4 — Compute:</strong>
+      $$b \pm t^* \cdot SE_b = 4.87 \pm 2.101 \times 0.63 = 4.87 \pm 1.324 = (3.546,\ 6.194)$$
+      <br>
+      <strong>Step 5 — Interpret:</strong> We are 95% confident that the true slope of the regression of exam score on hours studied is between 3.546 and 6.194 points per hour. That is, for each additional hour of studying per week, the true mean exam score increases by between 3.5 and 6.2 points.
+    </div>
+
+    <h2>4. What Does Slope = 0 Mean?</h2>
+    <p>If $\beta = 0$, the true regression line is horizontal — there is <em>no linear relationship</em> between $x$ and $y$ in the population. A confidence interval that does not contain 0 provides evidence that a linear relationship exists.</p>
+
+    <div class="example">
+      <strong>Does our interval contain 0?</strong> The interval $(3.546,\ 6.194)$ does not contain 0 — all values are positive. This provides evidence that studying more hours is genuinely associated with higher exam scores in the population. If the interval contained 0, we could not rule out the possibility that there is no real linear relationship.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Interpreting Slope vs. Interpreting Correlation in Context</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>The correlation $r$ and the slope $b$ both measure linear association, but they have different interpretations:</p>
+        <ul>
+          <li>The correlation $r$ is unitless and always between $-1$ and $1$. It tells you the <em>strength</em> and <em>direction</em> of the linear relationship.</li>
+          <li>The slope $b$ has units (units of $y$ per unit of $x$) and tells you the <em>predicted change</em> in $y$ for each 1-unit increase in $x$.</li>
+        </ul>
+        <p>In the context of regression inference, we care about $\beta$ (the true slope) rather than the true correlation $\rho$, because the slope gives a more actionable and interpretable measure. A CI for $\beta$ tells us by how much the mean response changes per unit of the predictor — which is the key policy-relevant quantity.</p>
+        <p>There is a mathematical connection: the test $H_0: \beta = 0$ is equivalent to $H_0: \rho = 0$ (no linear relationship). The t-test for the slope and the t-test for correlation give the same test statistic.</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> Computer output for a regression of weight (lbs) on height (inches) using a sample of 32 adults shows: slope coefficient $b = 4.23$, $SE_b = 1.15$, $n = 32$. For a 95% CI using df $= 30$, $t^*(30) = 2.042$. Which is the correct 95% CI for the true slope?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $4.23 \pm 1.960 \times 1.15 = (1.98,\ 6.48)$</button>
+          <button class="choice-btn" data-choice="B">B. $4.23 \pm 2.042 \times 1.15 = (1.88,\ 6.58)$</button>
+          <button class="choice-btn" data-choice="C">C. $4.23 \pm 2.042 \times 1.15/\sqrt{32} = (3.82,\ 4.64)$</button>
+          <button class="choice-btn" data-choice="D">D. $4.23 \pm 2.040 \times 1.15 = (1.88,\ 6.58)$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The CI for slope is $b \pm t^* \cdot SE_b = 4.23 \pm 2.042 \times 1.15 = 4.23 \pm 2.348 = (1.882,\ 6.578)$. Choice A uses $z^* = 1.960$ instead of the t-critical value. Choice C incorrectly divides by $\sqrt{n}$ — the $SE_b$ already incorporates sample size; we do not divide again. Choice D uses 2.040 instead of the correct 2.042 for df $= 30$.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A 95% confidence interval for the true slope of a regression of fuel efficiency (mpg) on vehicle weight (hundreds of lbs) is $(-2.84,\ -1.16)$. What can be concluded?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. We cannot draw any conclusion because the interval is negative.</button>
+          <button class="choice-btn" data-choice="B">B. There is not convincing evidence that vehicle weight affects fuel efficiency, since the interval is wide.</button>
+          <button class="choice-btn" data-choice="C">C. We are 95% confident that the true slope is negative; heavier vehicles get fewer miles per gallon on average. The interval does not contain 0, providing evidence of a real negative linear relationship.</button>
+          <button class="choice-btn" data-choice="D">D. We are 95% confident that all vehicles weigh between 1.16 and 2.84 hundred pounds more than the mean.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The interval $(-2.84,\ -1.16)$ does not contain 0 and is entirely negative. This means we are 95% confident the true slope is negative — heavier vehicles have lower fuel efficiency on average. Specifically, for each additional 100 lbs of weight, the mean fuel efficiency decreases by between 1.16 and 2.84 mpg. The interval not containing 0 is evidence of a real linear relationship.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> Computer output shows the regression of systolic blood pressure on age for 40 adults: $b = 0.62$, $SE_b = 0.31$. Which is the correct degrees of freedom for a t-CI for the slope, and why?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. df $= 38$, because df $= n - 2 = 40 - 2$ for simple linear regression</button>
+          <button class="choice-btn" data-choice="B">B. df $= 39$, because df $= n - 1 = 40 - 1$ as with all t-procedures</button>
+          <button class="choice-btn" data-choice="C">C. df $= 40$, because we use $n$ directly</button>
+          <button class="choice-btn" data-choice="D">D. df $= 37$, because we estimate 3 parameters in regression</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> For simple linear regression (one predictor), df $= n - 2 = 40 - 2 = 38$. We lose 2 degrees of freedom because we estimate two parameters: the intercept $\alpha$ and the slope $\beta$. This is unique to regression — unlike one-sample t where df $= n - 1$ (only one parameter estimated). With df $= 38$, $t^*(38) \approx 2.024$ for 95% confidence, giving CI: $0.62 \pm 2.024(0.31) = 0.62 \pm 0.627 = (-0.007,\ 1.247)$. Note this interval nearly contains 0, suggesting borderline evidence of a real relationship.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="9-2">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="9-1-slope-dist.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Sampling Distribution of the Slope</span></span>
+      </a>
+      <a href="9-3-test-slope.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Significance Test for Slope</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

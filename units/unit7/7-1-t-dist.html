@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-1: The t-Distribution – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7 · Lesson 1</span>
+      <h1>The t-Distribution</h1>
+      <p class="lesson-subtitle">When we don't know the population standard deviation, the t-distribution gives us the right tool for inference about means.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Explain why we use the t-distribution instead of z when $\sigma$ is unknown</li>
+        <li>Describe the shape of the t-distribution and how it compares to the normal</li>
+        <li>Define and calculate degrees of freedom for one-sample problems</li>
+        <li>Read critical values $t^*$ from a t-table for given df and confidence level</li>
+        <li>Describe how the t-distribution changes as df increases</li>
+      </ul>
+    </section>
+
+    <h2>1. The Problem with Unknown $\sigma$</h2>
+    <p>In Unit 6, we worked with proportions. The standard error of $\hat{p}$ is $\sqrt{p(1-p)/n}$. When conducting inference, we estimated $p$ with $\hat{p}$ in the standard error, and the z-distribution worked fine.</p>
+    <p>For means, the standard deviation of $\bar{x}$ is $\sigma/\sqrt{n}$ — the true population standard deviation divided by $\sqrt{n}$. But in practice, <strong>we almost never know $\sigma$</strong>. So we substitute the sample standard deviation $s$, giving a standard error of $s/\sqrt{n}$.</p>
+    <p>The problem: $s$ varies from sample to sample. Plugging in $s$ instead of $\sigma$ introduces extra variability that the z-distribution does not account for. The result is a different distribution — the <strong>t-distribution</strong>.</p>
+
+    <div class="definition">
+      <strong>When to Use t vs. z</strong>
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.6em;border:1px solid #ddd;">Situation</th>
+            <th style="padding:0.6em;border:1px solid #ddd;">Distribution to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Inference for proportion $p$ (categorical data)</td><td style="padding:0.5em;border:1px solid #ddd;">z-distribution</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Inference for mean $\mu$, $\sigma$ known (rare)</td><td style="padding:0.5em;border:1px solid #ddd;">z-distribution</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Inference for mean $\mu$, $\sigma$ unknown (typical)</td><td style="padding:0.5em;border:1px solid #ddd;"><strong>t-distribution</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Shape of the t-Distribution</h2>
+    <p>The t-distribution is bell-shaped and symmetric around 0, just like the standard normal. However, it has <strong>heavier tails</strong> — more area in the extremes. This reflects the extra uncertainty from estimating $\sigma$ with $s$.</p>
+
+    <div class="definition">
+      <strong>Properties of the t-Distribution</strong>
+      <ul>
+        <li>Symmetric and bell-shaped, centered at 0</li>
+        <li>Heavier tails than the standard normal (more extreme values are more likely)</li>
+        <li>Defined by one parameter: <strong>degrees of freedom (df)</strong></li>
+        <li>As df increases, the t-distribution approaches the standard normal distribution</li>
+        <li>For df $\geq 30$, the t and z distributions are quite similar</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>Practical implication:</strong> Because t-distributions have heavier tails, t-critical values $t^*$ are always larger (in absolute value) than the corresponding z-critical value for the same confidence level. This means t-confidence intervals are wider than z-intervals — appropriately reflecting the extra uncertainty from not knowing $\sigma$.
+    </div>
+
+    <h2>3. Degrees of Freedom</h2>
+    <div class="definition">
+      <strong>Degrees of Freedom (df)</strong>
+      <p>Degrees of freedom represent the number of independent pieces of information available to estimate a quantity. For a one-sample t-procedure with sample size $n$:</p>
+      $$df = n - 1$$
+      <p>Why $n - 1$? When we compute $s$, we use $\bar{x}$ as an estimate of $\mu$. This uses up one degree of freedom, leaving $n - 1$ independent deviations.</p>
+    </div>
+
+    <div class="example">
+      <strong>Examples:</strong>
+      <ul>
+        <li>Sample of $n = 15$ students: df $= 14$, use the $t(14)$ distribution</li>
+        <li>Sample of $n = 30$ measurements: df $= 29$, use the $t(29)$ distribution</li>
+        <li>Sample of $n = 100$ observations: df $= 99$, use the $t(99)$ distribution</li>
+      </ul>
+    </div>
+
+    <h2>4. Reading the t-Table</h2>
+    <p>A t-table gives critical values $t^*$ for common confidence levels and degrees of freedom. To find $t^*$:</p>
+    <ol>
+      <li>Identify the degrees of freedom (row)</li>
+      <li>Identify the confidence level (column)</li>
+      <li>Read the value at the intersection</li>
+    </ol>
+
+    <div class="formula-box">
+      <strong>Selected t* Critical Values</strong>
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.5em;border:1px solid #ddd;">df</th>
+            <th style="padding:0.5em;border:1px solid #ddd;text-align:center;">90% CI ($t^*$)</th>
+            <th style="padding:0.5em;border:1px solid #ddd;text-align:center;">95% CI ($t^*$)</th>
+            <th style="padding:0.5em;border:1px solid #ddd;text-align:center;">99% CI ($t^*$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">5</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.015</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.571</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">4.032</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">10</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.812</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.228</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">3.169</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">20</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.725</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.086</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.845</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">30</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.697</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.042</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.750</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">50</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.676</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.009</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.678</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">100</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.660</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.984</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.626</td></tr>
+          <tr style="font-weight:600;background:var(--color-surface-2,#f3f4f6);"><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$\infty$ (z)</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.645</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">1.960</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">2.576</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.5em;font-size:0.9em;">Notice how the t* values approach the z* values as df increases.</p>
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Student's t: The Story of William Gosset and Guinness</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>The t-distribution was developed by <strong>William Sealy Gosset</strong> (1876–1937), a chemist and statistician who worked for the Guinness Brewery in Dublin, Ireland. Gosset's job involved monitoring the quality of barley, hops, and the brewing process itself — all with small samples (large-scale experiments were too expensive).</p>
+        <p>Gosset derived the t-distribution in 1908 to describe how $\bar{x}$ varies when $\sigma$ is unknown and the sample is small. However, Guinness had a policy prohibiting employees from publishing research (to protect trade secrets). Gosset published his groundbreaking work under the pseudonym <strong>"Student"</strong> — which is why the distribution is called <em>Student's t-distribution</em> to this day.</p>
+        <p>Gosset's work went largely unnoticed at first, until the statistician Ronald Fisher recognized its profound importance. Fisher championed and extended Gosset's work, and the t-distribution became one of the most widely used tools in all of statistics. The next time you use a t-test, you are using a technique invented by someone trying to brew better beer.</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> A researcher takes a random sample of 18 measurements from a population with unknown standard deviation. What are the degrees of freedom, and which distribution should be used to find the critical value for a 95% confidence interval for $\mu$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. df $= 18$; use $t(18)$ with $t^* \approx 2.101$</button>
+          <button class="choice-btn" data-choice="B">B. df $= 17$; use $t(17)$ with $t^* \approx 2.110$</button>
+          <button class="choice-btn" data-choice="C">C. df $= 17$; use $z$ with $z^* = 1.960$ because the sample is large enough</button>
+          <button class="choice-btn" data-choice="D">D. df $= 18$; use $z$ with $z^* = 1.645$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> For a one-sample t-procedure, df $= n - 1 = 18 - 1 = 17$. We use the t-distribution (not z) because $\sigma$ is unknown. With df $= 17$, the 95% critical value is $t^* \approx 2.110$. Note that the t-critical value is larger than the z-critical value of 1.960, reflecting the extra uncertainty from estimating $\sigma$. With only $n = 18$, it is not appropriate to switch to z.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> Compare $t^*(df=10)$ and $z^*$ for 95% confidence. Which statement is correct?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $t^* < z^* = 1.960$ because t-distributions have less area in the tails</button>
+          <button class="choice-btn" data-choice="B">B. $t^* = z^* = 1.960$ because both are for 95% confidence</button>
+          <button class="choice-btn" data-choice="C">C. $t^*(df=10) = 2.228 > z^* = 1.960$ because the t-distribution has heavier tails</button>
+          <button class="choice-btn" data-choice="D">D. $t^*(df=10) = 1.812 < z^* = 1.960$ because small samples need smaller critical values</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The t-distribution has heavier tails than the standard normal. To capture the central 95%, the critical value must extend further out into the heavier tails, giving $t^*(df=10) = 2.228 > z^* = 1.960$. As df increases toward infinity, $t^*$ approaches $z^*$. Choice D (1.812) is actually the 90% critical value for df $= 10$.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> As the degrees of freedom of a t-distribution increase, the distribution:</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Becomes more skewed and less symmetric</button>
+          <button class="choice-btn" data-choice="B">B. Shifts its center to the right</button>
+          <button class="choice-btn" data-choice="C">C. Gets wider with heavier tails</button>
+          <button class="choice-btn" data-choice="D">D. Approaches the standard normal distribution with thinner tails</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> As df increases (larger samples), the sample standard deviation $s$ becomes a more reliable estimate of $\sigma$, so the extra uncertainty decreases. The t-distribution becomes narrower and its tails get lighter, approaching the standard normal distribution $N(0, 1)$. The t-distribution is always symmetric and centered at 0 (choices A and B are wrong). It becomes narrower, not wider (choice C is wrong).</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="7-1">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../unit6/6-4-errors.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Type I &amp; Type II Errors</span></span>
+      </a>
+      <a href="7-2-t-interval.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">One-Sample t Confidence Interval</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

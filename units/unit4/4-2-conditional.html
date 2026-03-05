@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4-2: Conditional Probability – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="4-2">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 4</a>
+        <span>›</span>
+        <span>Conditional Probability</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 4 · Lesson 2</div>
+      <h1>Conditional Probability</h1>
+      <p>Conditional probability answers the question: "Given that we know event B has occurred, what is the probability of event A?" It is one of the most practically important concepts in all of statistics.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define and compute conditional probability $P(A \mid B)$</li>
+        <li>Apply the General Multiplication Rule $P(A \cap B) = P(A \mid B) \cdot P(B)$</li>
+        <li>Use tree diagrams to organize and compute probabilities in multi-stage problems</li>
+        <li>Use two-way tables to compute conditional probabilities</li>
+      </ul>
+    </div>
+
+    <h2>Conditional Probability</h2>
+
+    <div class="definition">
+      <strong>Conditional Probability $P(A \mid B)$:</strong> The probability that event $A$ occurs given that event $B$ has already occurred (or is known to be true). Read as "P of A given B."
+    </div>
+
+    <div class="formula-box">
+      <strong>Conditional Probability Formula</strong>
+      $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad \text{provided } P(B) > 0$$
+      <p>Intuitively: knowing that $B$ occurred restricts the sample space to $B$, so we find the proportion of $B$ that is also in $A$.</p>
+    </div>
+
+    <div class="example">
+      <strong>Example: Conditional Probability from a Table</strong>
+      <p>Using the class survey table from Lesson 4-1:</p>
+      <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+        <thead>
+          <tr style="background:#f0f4ff;">
+            <th style="padding:8px; border:1px solid #ccc;"></th>
+            <th style="padding:8px; border:1px solid #ccc;">Morning</th>
+            <th style="padding:8px; border:1px solid #ccc;">Evening</th>
+            <th style="padding:8px; border:1px solid #ccc;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Male</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">55</td>
+            <td style="padding:8px; border:1px solid #ccc;">45</td>
+            <td style="padding:8px; border:1px solid #ccc;">100</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Female</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">70</td>
+            <td style="padding:8px; border:1px solid #ccc;">30</td>
+            <td style="padding:8px; border:1px solid #ccc;">100</td>
+          </tr>
+          <tr style="background:#f0f4ff;">
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Total</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">125</td>
+            <td style="padding:8px; border:1px solid #ccc;">75</td>
+            <td style="padding:8px; border:1px solid #ccc;">200</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.75rem;"><strong>Question:</strong> Given that a randomly selected student prefers morning classes, what is the probability the student is female?</p>
+      $$P(\text{Female} \mid \text{Morning}) = \frac{P(\text{Female and Morning})}{P(\text{Morning})} = \frac{70/200}{125/200} = \frac{70}{125} = 0.56$$
+      <p>Tip: When using a table, you can work directly with counts: look only at the Morning column (125 students), and find how many are Female (70). $70/125 = 0.56$.</p>
+    </div>
+
+    <h2>General Multiplication Rule</h2>
+
+    <div class="formula-box">
+      <strong>General Multiplication Rule</strong>
+      $$P(A \cap B) = P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A)$$
+      <p>This follows directly from the definition of conditional probability, rearranged. It gives us a way to compute the probability that both events occur.</p>
+    </div>
+
+    <div class="example">
+      <strong>Example: Using the Multiplication Rule</strong>
+      <p>A bag contains 3 red and 7 blue marbles. Two marbles are drawn without replacement.</p>
+      <p>What is the probability both marbles are red?</p>
+      $$P(\text{1st red}) = \frac{3}{10}$$
+      $$P(\text{2nd red} \mid \text{1st red}) = \frac{2}{9} \quad \text{(only 9 marbles remain, 2 red)}$$
+      $$P(\text{both red}) = P(\text{1st red}) \cdot P(\text{2nd red} \mid \text{1st red}) = \frac{3}{10} \cdot \frac{2}{9} = \frac{6}{90} = \frac{1}{15}$$
+    </div>
+
+    <h2>Tree Diagrams</h2>
+    <p>Tree diagrams organize multi-stage probability problems. Each branch shows a possible outcome and its probability. Multiply along branches to get joint probabilities; add across branches for totals.</p>
+
+    <div class="example">
+      <strong>Example: Tree Diagram for Medical Test</strong>
+      <p>A disease affects 1% of the population. A test for the disease is 95% accurate for those who have the disease (sensitivity) and 90% accurate for those who don't (specificity). What is the probability that a randomly selected person has the disease AND tests positive?</p>
+
+      <div style="font-family: monospace; background: #f8f8f8; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; overflow-x: auto;">
+        <pre>
+Start
+ ├── Disease (0.01)
+ │    ├── Test + (0.95)  → P(Disease AND +) = 0.01 × 0.95 = 0.0095
+ │    └── Test − (0.05)  → P(Disease AND −) = 0.01 × 0.05 = 0.0005
+ │
+ └── No Disease (0.99)
+      ├── Test + (0.10)  → P(No Disease AND +) = 0.99 × 0.10 = 0.099
+      └── Test − (0.90)  → P(No Disease AND −) = 0.99 × 0.90 = 0.891
+        </pre>
+      </div>
+      <p>$P(\text{Disease and Positive}) = 0.0095$</p>
+      <p>$P(\text{Positive}) = 0.0095 + 0.099 = 0.1085$ (any positive test)</p>
+    </div>
+
+    <!-- Deep Dive: Bayes' Theorem -->
+    <div class="deep-dive">
+      <div class="dd-hdr" onclick="toggleDeepDive(this)">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Bayes' Theorem</span>
+        <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <div class="dd-body">
+        <p>Bayes' Theorem lets us "reverse" conditional probabilities — computing $P(A \mid B)$ when we know $P(B \mid A)$. This is especially useful in diagnostic testing, machine learning, and Bayesian statistics.</p>
+
+        <div class="formula-box" style="margin:0;">
+          <strong>Bayes' Theorem (two events)</strong>
+          $$P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B)}$$
+          <p>Using the total probability formula for the denominator:</p>
+          $$P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B \mid A) \cdot P(A) + P(B \mid A^c) \cdot P(A^c)}$$
+        </div>
+
+        <p><strong>Application: What is the probability a person who tests positive actually has the disease?</strong></p>
+        <p>From the tree above:</p>
+        $$P(\text{Disease} \mid \text{Positive}) = \frac{P(\text{Positive} \mid \text{Disease}) \cdot P(\text{Disease})}{P(\text{Positive})}$$
+        $$= \frac{0.95 \times 0.01}{0.1085} = \frac{0.0095}{0.1085} \approx 0.0876$$
+        <p>Only about 8.8% of people who test positive actually have the disease! This counterintuitive result (called the base rate fallacy) occurs because the disease is rare (1% prevalence) — most positive tests are false positives among the large healthy population.</p>
+        <p>This is why Bayes' Theorem is critical in public health and medicine: a test with high accuracy can still have a low positive predictive value when the disease is rare.</p>
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> At a university, 40% of students are science majors and 60% are non-science majors. Among science majors, 70% use the library weekly. Among non-science majors, 30% use the library weekly. What is the probability that a randomly selected student uses the library weekly?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. 0.46</button>
+          <button class="choice-btn" data-choice="B">B. 0.46</button>
+          <button class="choice-btn" data-choice="C">C. 0.50</button>
+          <button class="choice-btn" data-choice="D">D. 0.70</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B (0.46)</strong></p>
+          <p>Using the law of total probability:</p>
+          $$P(\text{library}) = P(\text{library} \mid \text{science}) \cdot P(\text{science}) + P(\text{library} \mid \text{non-science}) \cdot P(\text{non-science})$$
+          $$= 0.70 \times 0.40 + 0.30 \times 0.60 = 0.28 + 0.18 = 0.46$$
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> A deck of 52 cards is shuffled. Two cards are drawn without replacement. What is the probability that both cards are aces?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\dfrac{4}{52} \times \dfrac{4}{52} = \dfrac{16}{2704}$</button>
+          <button class="choice-btn" data-choice="B">B. $\dfrac{4}{52} \times \dfrac{3}{52} = \dfrac{12}{2704}$</button>
+          <button class="choice-btn" data-choice="C">C. $\dfrac{4}{52} \times \dfrac{3}{51} = \dfrac{12}{2652}$</button>
+          <button class="choice-btn" data-choice="D">D. $\dfrac{4}{52} \times \dfrac{4}{51} = \dfrac{16}{2652}$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          $$P(\text{both aces}) = P(\text{1st ace}) \times P(\text{2nd ace} \mid \text{1st ace}) = \frac{4}{52} \times \frac{3}{51} = \frac{12}{2652} \approx 0.00452$$
+          <p>The key is the conditional probability: after drawing the first ace, only 3 aces remain out of 51 cards. Choices A and B use 52 for the second draw (forgetting the first card was removed). Choice D uses 4 aces for the second draw instead of 3.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 3.</strong> In the table below, students are classified by year and whether they own a car:</p>
+        <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+          <thead>
+            <tr style="background:#f0f4ff;">
+              <th style="padding:8px; border:1px solid #ccc;"></th>
+              <th style="padding:8px; border:1px solid #ccc;">Owns Car</th>
+              <th style="padding:8px; border:1px solid #ccc;">No Car</th>
+              <th style="padding:8px; border:1px solid #ccc;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:8px; border:1px solid #ccc;"><strong>Undergrad</strong></td>
+              <td style="padding:8px; border:1px solid #ccc;">80</td>
+              <td style="padding:8px; border:1px solid #ccc;">120</td>
+              <td style="padding:8px; border:1px solid #ccc;">200</td>
+            </tr>
+            <tr>
+              <td style="padding:8px; border:1px solid #ccc;"><strong>Graduate</strong></td>
+              <td style="padding:8px; border:1px solid #ccc;">60</td>
+              <td style="padding:8px; border:1px solid #ccc;">40</td>
+              <td style="padding:8px; border:1px solid #ccc;">100</td>
+            </tr>
+            <tr style="background:#f0f4ff;">
+              <td style="padding:8px; border:1px solid #ccc;"><strong>Total</strong></td>
+              <td style="padding:8px; border:1px solid #ccc;">140</td>
+              <td style="padding:8px; border:1px solid #ccc;">160</td>
+              <td style="padding:8px; border:1px solid #ccc;">300</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin-top:0.75rem;">Given that a student owns a car, what is the probability they are a graduate student?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\dfrac{60}{140} \approx 0.429$</button>
+          <button class="choice-btn" data-choice="B">B. $\dfrac{60}{300} = 0.200$</button>
+          <button class="choice-btn" data-choice="C">C. $\dfrac{60}{100} = 0.600$</button>
+          <button class="choice-btn" data-choice="D">D. $\dfrac{140}{300} \approx 0.467$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          $$P(\text{Graduate} \mid \text{Owns Car}) = \frac{P(\text{Graduate and Owns Car})}{P(\text{Owns Car})} = \frac{60/300}{140/300} = \frac{60}{140} \approx 0.429$$
+          <p>Equivalently: restrict your view to the "Owns Car" column only. There are 140 car owners total, of whom 60 are graduate students. $60/140 \approx 0.429$.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="4-2">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="4-1-probability.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Basic Probability Rules</span></span>
+      </a>
+      <a href="4-3-independence.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Independence</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-3 Sampling Distribution of the Sample Mean | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="5-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 5 &mdash; Sampling Distributions</span>
+      <h1>Lesson 5-3: Sampling Distribution of the Sample Mean</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Describe the shape, center, and spread of the sampling distribution of $\bar{x}$.</li>
+        <li>State and apply the formula for the standard error of the mean.</li>
+        <li>List the conditions required for Normal approximation.</li>
+        <li>Standardize $\bar{x}$ to compute probabilities using the Normal distribution.</li>
+      </ul>
+    </div>
+
+    <h2>The Sampling Distribution of $\bar{x}$</h2>
+
+    <p>When we take random samples of size $n$ from a population with mean $\mu$ and standard deviation $\sigma$, the sample mean $\bar{x}$ is a random variable with its own distribution — the <strong>sampling distribution of $\bar{x}$</strong>.</p>
+
+    <h2>Center of the Sampling Distribution</h2>
+
+    <div class="formula-box">
+      $$\mu_{\bar{x}} = \mu$$
+      The mean of the sampling distribution of $\bar{x}$ equals the population mean $\mu$.
+    </div>
+
+    <p>This means $\bar{x}$ is an <strong>unbiased estimator</strong> of $\mu$ — if we took all possible samples and averaged all the sample means, we'd get exactly $\mu$.</p>
+
+    <h2>Spread of the Sampling Distribution — Standard Error</h2>
+
+    <div class="formula-box">
+      $$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$$
+      The standard deviation of the sampling distribution of $\bar{x}$ (called the <strong>standard error of the mean</strong>) equals the population standard deviation divided by $\sqrt{n}$.
+    </div>
+
+    <p><strong>Key insights:</strong></p>
+    <ul>
+      <li>As $n$ increases, $\sigma_{\bar{x}}$ decreases — larger samples give more precise estimates.</li>
+      <li>To cut the standard error in half, you need 4 times as many observations ($\sqrt{4n} = 2\sqrt{n}$).</li>
+      <li>The standard error depends on $\sigma$ (population spread) — more variable populations produce less precise sample means.</li>
+    </ul>
+
+    <h2>Shape of the Sampling Distribution</h2>
+
+    <p>The shape depends on two things: the shape of the population and the sample size $n$.</p>
+
+    <div class="definition">
+      <strong>Case 1 — Normal Population:</strong> If the population is normally distributed, then the sampling distribution of $\bar{x}$ is <em>exactly</em> Normal for any sample size $n$:
+      $$\bar{x} \sim N\!\left(\mu,\; \frac{\sigma}{\sqrt{n}}\right)$$
+    </div>
+
+    <div class="definition">
+      <strong>Case 2 — Non-Normal Population (Central Limit Theorem):</strong> If the population is not normally distributed, the sampling distribution of $\bar{x}$ is <em>approximately</em> Normal for sufficiently large $n$. As a rule of thumb for AP Statistics: if $n \geq 30$, the Normal approximation is generally adequate regardless of the population's shape.
+    </div>
+
+    <div class="tip">
+      <strong>Rule of thumb for shape:</strong>
+      <ul>
+        <li>Population is Normal: any $n$ works.</li>
+        <li>Population is mildly skewed: $n \geq 15$ is usually sufficient.</li>
+        <li>Population is strongly skewed or has outliers: $n \geq 30$ (sometimes more).</li>
+      </ul>
+    </div>
+
+    <h2>Conditions for the Normal Approximation</h2>
+    <p>Before using the Normal sampling distribution of $\bar{x}$, check:</p>
+    <ul>
+      <li><strong>Random:</strong> The sample was obtained by random sampling.</li>
+      <li><strong>Independence:</strong> Individual observations are independent. If sampling without replacement, use the 10% condition: $n \leq 0.10 \times N$ (sample is no more than 10% of population).</li>
+      <li><strong>Normal/Large Sample:</strong> Population is Normal OR $n \geq 30$.</li>
+    </ul>
+
+    <h2>Standardizing $\bar{x}$</h2>
+
+    <div class="formula-box">
+      To find probabilities for $\bar{x}$, standardize using:
+      $$z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}} = \frac{\bar{x} - \mu_{\bar{x}}}{\sigma_{\bar{x}}}$$
+      Then use the standard Normal distribution (Table A or calculator) to find probabilities.
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A cereal manufacturer fills boxes where the weight is Normally distributed with $\mu = 16.2$ oz and $\sigma = 0.4$ oz. A random sample of $n = 16$ boxes is selected. What is the probability that the sample mean weight is less than 16 oz?
+
+      $$\sigma_{\bar{x}} = \frac{0.4}{\sqrt{16}} = \frac{0.4}{4} = 0.10 \text{ oz}$$
+      $$z = \frac{16.0 - 16.2}{0.10} = \frac{-0.2}{0.10} = -2.0$$
+      $$P(\bar{x} < 16) = P(z < -2.0) = 0.0228 \approx 2.3\%$$
+
+      The population is Normal, so we can use the Normal distribution for any $n$. There is only about a 2.3% chance of getting a sample mean below 16 oz.
+    </div>
+
+    <div class="example">
+      <strong>Example with CLT:</strong> Wait times at a call center are right-skewed with $\mu = 8$ minutes and $\sigma = 5$ minutes. A sample of $n = 40$ calls is taken. Find the probability that the mean wait time exceeds 9 minutes.
+
+      Check conditions: Random ✓, Independence (assuming call center is large) ✓, $n = 40 \geq 30$ so CLT applies ✓.
+
+      $$\sigma_{\bar{x}} = \frac{5}{\sqrt{40}} \approx 0.791 \text{ min}$$
+      $$z = \frac{9 - 8}{0.791} \approx 1.26$$
+      $$P(\bar{x} > 9) = P(z > 1.26) = 1 - 0.8962 = 0.1038 \approx 10.4\%$$
+    </div>
+
+    <div class="warning">
+      <strong>Common mistakes:</strong>
+      <ol>
+        <li>Using $\sigma$ instead of $\sigma/\sqrt{n}$ as the standard deviation. For individual values, use $\sigma$. For sample means, use $\sigma/\sqrt{n}$.</li>
+        <li>Forgetting to check conditions before using the Normal approximation.</li>
+        <li>Applying the CLT to small samples from heavily skewed populations.</li>
+      </ol>
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Why Does the Standard Error Equal $\sigma / \sqrt{n}$?</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>The derivation uses the combining random variables rules from Lesson 4-6. The sample mean of $n$ independent observations $X_1, X_2, \ldots, X_n$ (each with mean $\mu$ and variance $\sigma^2$) is:</p>
+        $$\bar{X} = \frac{X_1 + X_2 + \cdots + X_n}{n} = \frac{1}{n} \sum_{i=1}^n X_i$$
+        <p>Using the linear transformation rule for $Y = \frac{1}{n}(X_1 + \cdots + X_n)$:</p>
+        $$E(\bar{X}) = \frac{1}{n}(E(X_1) + \cdots + E(X_n)) = \frac{1}{n}(n\mu) = \mu \checkmark$$
+        $$\text{Var}(\bar{X}) = \frac{1}{n^2}\text{Var}(X_1 + \cdots + X_n) = \frac{1}{n^2}(n\sigma^2) = \frac{\sigma^2}{n}$$
+        $$\sigma_{\bar{X}} = \sqrt{\frac{\sigma^2}{n}} = \frac{\sigma}{\sqrt{n}} \checkmark$$
+        <p>The key step: since the $X_i$ are independent, their variances add. And the factor of $\frac{1}{n^2}$ comes from the $b^2$ variance rule, where $b = \frac{1}{n}$.</p>
+        <p>This proof also explains why the standard error decreases with $n$ but not proportionally — it decreases as $1/\sqrt{n}$, which is why going from $n=100$ to $n=400$ (four times as many) only halves the standard error.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          The heights of adult males are Normally distributed with mean $\mu = 70$ inches and $\sigma = 3$ inches. What is the standard deviation of the sampling distribution of $\bar{x}$ for samples of size $n = 36$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 3 inches</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.5 inches</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 18 inches</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $\sqrt{3}$ inches</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}} = \frac{3}{\sqrt{36}} = \frac{3}{6} = 0.5$ inches. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          Using the distribution from Problem 1 ($\mu=70$, $\sigma=3$, $n=36$), what is $P(\bar{x} > 70.5)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.4332</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.6915</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.1587</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.8413</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$z = \frac{70.5 - 70}{0.5} = \frac{0.5}{0.5} = 1.0$<br>
+          $P(\bar{x} > 70.5) = P(z > 1.0) = 1 - P(z \leq 1.0) = 1 - 0.8413 = 0.1587$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          Test scores at a large school are right-skewed with $\mu = 72$ and $\sigma = 15$. A random sample of $n = 9$ students is selected. Why is it NOT appropriate to use the Normal distribution to find $P(\bar{x} > 75)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The sample size is too small and the population is not Normal, so the CLT does not yet apply.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The standard error is too large for the Normal approximation.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The population mean is not 0, so the Normal distribution cannot be used.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The population is skewed, so no probability calculations are possible.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The CLT requires approximately $n \geq 30$ for strongly skewed distributions. With $n = 9$ from a right-skewed population, the sampling distribution of $\bar{x}$ will still be right-skewed (though less so). We cannot assume normality and use the Normal table. The Normal approximation is only reliable when conditions are met. Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="5-2-prop-dist.html" class="nav-btn prev-btn">&larr; Previous: Sampling Distribution of Proportion</a>
+      <a href="5-4-clt.html" class="nav-btn next-btn">Next: Central Limit Theorem &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

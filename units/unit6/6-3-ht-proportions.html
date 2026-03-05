@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-3: Hypothesis Tests for Proportions – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 · Lesson 3</span>
+      <h1>Hypothesis Tests for Proportions</h1>
+      <p class="lesson-subtitle">Using sample data to test claims about a population proportion.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>State null and alternative hypotheses for a proportion in symbols and words</li>
+        <li>Check conditions for a one-proportion z-test</li>
+        <li>Compute the test statistic $z = \frac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}$</li>
+        <li>Find and interpret the p-value for one-tailed and two-tailed tests</li>
+        <li>Write a complete conclusion in context</li>
+        <li>Distinguish statistical significance from practical significance</li>
+        <li>Explain what a p-value really means (and what it does not)</li>
+      </ul>
+    </section>
+
+    <h2>1. The Framework of Hypothesis Testing</h2>
+    <p>A hypothesis test is a formal procedure for evaluating a claim about a population parameter. It follows four steps every time:</p>
+    <ol>
+      <li><strong>State</strong> the hypotheses and significance level</li>
+      <li><strong>Plan</strong> — name the procedure and check conditions</li>
+      <li><strong>Do</strong> — compute the test statistic and p-value</li>
+      <li><strong>Conclude</strong> — make a decision and write a conclusion in context</li>
+    </ol>
+
+    <h2>2. Setting Up Hypotheses</h2>
+    <p>Every hypothesis test has two competing hypotheses about the population proportion $p$:</p>
+
+    <div class="definition">
+      <strong>Null Hypothesis $H_0$</strong>
+      <p>The null hypothesis always states a specific value for the parameter:</p>
+      $$H_0: p = p_0$$
+      <p>where $p_0$ is the claimed or "status quo" value. We assume this is true and look for evidence against it.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Alternative Hypothesis $H_a$</strong>
+      <p>The alternative hypothesis describes what we are trying to find evidence for. There are three types:</p>
+      <ul>
+        <li><strong>One-sided (left):</strong> $H_a: p < p_0$ — we suspect the true proportion is less than claimed</li>
+        <li><strong>One-sided (right):</strong> $H_a: p > p_0$ — we suspect the true proportion is greater than claimed</li>
+        <li><strong>Two-sided:</strong> $H_a: p \neq p_0$ — we suspect the true proportion differs from claimed (either direction)</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>How to choose sides:</strong> The direction of $H_a$ must be decided <em>before</em> looking at the data — it is based on the research question. If the question asks "Is the proportion different from 0.5?", use $\neq$. If it asks "Has the proportion increased?", use $>$. Choosing the side based on the data is called data snooping and invalidates the test.
+    </div>
+
+    <h2>3. Conditions for a One-Proportion z-Test</h2>
+    <p>The conditions are the same as for a confidence interval, with one key difference: for hypothesis tests, we use <strong>$p_0$</strong> (the null hypothesis value) to check the Normal condition, because we are assuming $H_0$ is true.</p>
+
+    <div class="definition">
+      <strong>Condition 1: Random</strong>
+      <p>The sample is a random sample from the population of interest.</p>
+    </div>
+    <div class="definition">
+      <strong>Condition 2: Normal (Large Counts) — Use $p_0$!</strong>
+      $$np_0 \geq 10 \quad \text{and} \quad n(1-p_0) \geq 10$$
+      <p>We check this using $p_0$ because under $H_0$, we assume $p = p_0$.</p>
+    </div>
+    <div class="definition">
+      <strong>Condition 3: Independent (10% Condition)</strong>
+      <p>$n \leq \frac{1}{10}N$ — the sample is at most 10% of the population.</p>
+    </div>
+
+    <h2>4. The Test Statistic</h2>
+    <div class="formula-box">
+      <strong>One-Proportion z-Test Statistic</strong>
+      $$z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0(1-p_0)}{n}}}$$
+      <p>This measures how many standard deviations the observed sample proportion $\hat{p}$ falls from the hypothesized value $p_0$.</p>
+      <ul>
+        <li>A large positive $z$ → $\hat{p}$ is much larger than $p_0$</li>
+        <li>A large negative $z$ → $\hat{p}$ is much smaller than $p_0$</li>
+        <li>A $z$ near 0 → $\hat{p}$ is close to $p_0$, consistent with $H_0$</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <strong>Key distinction from confidence intervals:</strong> For hypothesis tests, the standard error uses $p_0$, not $\hat{p}$. This is because we are computing probabilities under the assumption that $H_0$ is true.
+    </div>
+
+    <h2>5. Finding the P-value</h2>
+    <p>The p-value is the probability of observing a test statistic at least as extreme as the one we computed, <em>assuming $H_0$ is true</em>. "At least as extreme" depends on the direction of $H_a$:</p>
+
+    <div class="formula-box">
+      <strong>P-value Calculation</strong>
+      <ul>
+        <li>$H_a: p < p_0$: P-value = $P(Z \leq z)$ — left tail</li>
+        <li>$H_a: p > p_0$: P-value = $P(Z \geq z)$ — right tail</li>
+        <li>$H_a: p \neq p_0$: P-value = $2 \cdot P(Z \geq |z|)$ — both tails</li>
+      </ul>
+    </div>
+
+    <h2>6. Making a Conclusion</h2>
+    <p>Compare the p-value to the significance level $\alpha$ (typically 0.05 unless stated otherwise):</p>
+    <ul>
+      <li>If p-value $\leq \alpha$: <strong>Reject $H_0$</strong>. There is convincing evidence for $H_a$.</li>
+      <li>If p-value $> \alpha$: <strong>Fail to reject $H_0$</strong>. There is not convincing evidence for $H_a$.</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>Conclusion Template</strong>
+      <p>Since p-value = [value] [is/is not] less than $\alpha = $ [value], we [reject/fail to reject] $H_0$. There [is/is not] convincing evidence that [alternative hypothesis in context].</p>
+    </div>
+
+    <h2>7. Full Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> A national survey from 2019 found that 45% of high school students reported feeling "frequently stressed" about schoolwork. A school counselor suspects the proportion at her school is higher. She surveys a random sample of 180 students and finds 92 report frequent stress. Test her claim at $\alpha = 0.05$.
+      <br><br>
+      <strong>Step 1 — State:</strong>
+      <ul>
+        <li>$H_0: p = 0.45$ (the proportion at this school equals the national rate)</li>
+        <li>$H_a: p > 0.45$ (the proportion is higher than the national rate)</li>
+        <li>$\alpha = 0.05$</li>
+      </ul>
+      <strong>Step 2 — Plan:</strong> One-proportion z-test.
+      <ul>
+        <li><em>Random:</em> The counselor took a random sample ✓</li>
+        <li><em>Normal:</em> $np_0 = 180(0.45) = 81 \geq 10$ ✓ and $n(1-p_0) = 180(0.55) = 99 \geq 10$ ✓</li>
+        <li><em>Independent:</em> 180 students is well under 10% of all high school students ✓</li>
+      </ul>
+      All conditions met.<br><br>
+      <strong>Step 3 — Do:</strong>
+      $$\hat{p} = \frac{92}{180} \approx 0.511$$
+      $$z = \frac{0.511 - 0.45}{\sqrt{\frac{0.45(0.55)}{180}}} = \frac{0.061}{\sqrt{\frac{0.2475}{180}}} = \frac{0.061}{\sqrt{0.001375}} = \frac{0.061}{0.03708} \approx 1.65$$
+      P-value = $P(Z \geq 1.65) \approx 0.0505$<br><br>
+      <strong>Step 4 — Conclude:</strong> Since p-value $\approx 0.0505 > \alpha = 0.05$, we <strong>fail to reject $H_0$</strong>. There is not convincing evidence at the 0.05 significance level that the proportion of students at this school who frequently feel stressed about schoolwork is greater than 0.45.
+      <br><br>
+      <em>Note:</em> This is a close call. With $\alpha = 0.05$, we narrowly fail to reject. With $\alpha = 0.06$, we would reject. This illustrates why the choice of $\alpha$ matters.
+    </div>
+
+    <h2>8. Statistical vs. Practical Significance</h2>
+    <div class="warning">
+      <strong>Statistical significance ≠ Practical significance.</strong> A result can be statistically significant (small p-value) but practically unimportant if the effect is tiny. Conversely, a practically important effect might fail to reach statistical significance with a small sample. Always consider <em>effect size</em> alongside the p-value.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Why Do We "Fail to Reject" Instead of "Accept" $H_0$?</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>A high p-value means the data are consistent with $H_0$ — but consistent with $H_0$ does not mean $H_0$ is true. Many other values of $p$ near $p_0$ would also produce similar data.</p>
+        <p>Think of it this way: you come home and the house is quiet. This is consistent with "no one is home," but it is also consistent with "everyone is home but sleeping." You haven't proven no one is there — you've just failed to find evidence they are.</p>
+        <p>Formally, a hypothesis test is designed to find evidence <em>against</em> $H_0$. When we do not find it, we have simply not disproved the null hypothesis — we have not confirmed it. The absence of evidence is not evidence of absence.</p>
+        <p>On the AP exam: never write "we accept $H_0$" or "we have proven $H_0$ is true." Always write "we fail to reject $H_0$" or "there is not sufficient evidence to conclude $H_a$."</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> A candy company claims that exactly 20% of its M&amp;Ms are orange. A consumer group believes the true proportion is different from 20%. In a sample of 500 M&amp;Ms, 88 are orange. What is the test statistic for testing $H_0: p = 0.20$ vs. $H_a: p \neq 0.20$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $z = \frac{0.176 - 0.20}{\sqrt{0.176(0.824)/500}} \approx -1.35$</button>
+          <button class="choice-btn" data-choice="B">B. $z = \frac{0.176 - 0.20}{\sqrt{0.20(0.80)/500}} \approx -1.34$</button>
+          <button class="choice-btn" data-choice="C">C. $z = \frac{0.20 - 0.176}{\sqrt{0.176(0.824)/500}} \approx 1.35$</button>
+          <button class="choice-btn" data-choice="D">D. $z = \frac{88 - 100}{\sqrt{500(0.20)(0.80)}} \approx -1.34$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> $\hat{p} = 88/500 = 0.176$. For a hypothesis test, the standard error uses $p_0 = 0.20$, not $\hat{p}$. So:</p>
+          $$z = \frac{0.176 - 0.20}{\sqrt{\frac{0.20(0.80)}{500}}} = \frac{-0.024}{\sqrt{0.00032}} = \frac{-0.024}{0.01789} \approx -1.34$$
+          <p>Choice A incorrectly uses $\hat{p}$ in the standard error (which would be appropriate for a CI but not a test). Choice D uses counts rather than proportions.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A researcher tests $H_0: p = 0.50$ vs. $H_a: p > 0.50$ and computes $z = 2.10$. The p-value is approximately:</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. 0.036, because we find the area in both tails</button>
+          <button class="choice-btn" data-choice="B">B. 0.964, because the p-value is $P(Z \leq 2.10)$</button>
+          <button class="choice-btn" data-choice="C">C. 0.018, because for a right-tailed test, p-value = $P(Z \geq 2.10)$</button>
+          <button class="choice-btn" data-choice="D">D. 0.05, because that is the standard significance level</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> Since $H_a: p > p_0$ is a one-sided right-tailed test, the p-value is the area to the right of $z = 2.10$: $P(Z \geq 2.10) \approx 0.018$. Choice A gives $2 \times 0.018 = 0.036$, which would be for a two-sided test. Choice B gives $P(Z \leq 2.10) = 0.982$, which is the wrong tail. The p-value is never the significance level — that's set in advance.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> A city health department claims that 30% of residents are current smokers. An advocacy group samples 250 randomly selected residents and finds 60 smokers. They test $H_0: p = 0.30$ vs. $H_a: p < 0.30$ at $\alpha = 0.01$. The test gives $z \approx -1.83$ and p-value $\approx 0.034$. Which conclusion is correct?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Reject $H_0$; there is convincing evidence the proportion is less than 30%.</button>
+          <button class="choice-btn" data-choice="B">B. Reject $H_0$; the p-value of 0.034 proves the proportion is less than 30%.</button>
+          <button class="choice-btn" data-choice="C">C. Fail to reject $H_0$; the proportion is exactly 30%.</button>
+          <button class="choice-btn" data-choice="D">D. Fail to reject $H_0$; there is not convincing evidence at $\alpha = 0.01$ that the proportion of residents who smoke is less than 30%.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> Since p-value $= 0.034 > \alpha = 0.01$, we fail to reject $H_0$. The result is not significant at the 1% level (though it would be at the 5% level — another illustration of how $\alpha$ matters). Choice A would be correct if $\alpha = 0.05$ but not at $\alpha = 0.01$. Choice B misuses the word "proves" — statistical tests never prove anything. Choice C commits the error of accepting $H_0$ rather than failing to reject it.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="6-3">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="6-2-ci-proportions.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Confidence Intervals for Proportions</span></span>
+      </a>
+      <a href="6-4-errors.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Type I &amp; Type II Errors</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

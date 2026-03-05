@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-8 Geometric Distribution | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="4-8">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 4 &mdash; Probability</span>
+      <h1>Lesson 4-8: Geometric Distribution</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Identify the BITS conditions for a geometric setting.</li>
+        <li>Calculate $P(X = k)$ using the geometric probability formula.</li>
+        <li>Calculate the mean and variance of a geometric random variable.</li>
+        <li>Distinguish the geometric distribution from the binomial distribution.</li>
+      </ul>
+    </div>
+
+    <h2>The Geometric Setting — BITS</h2>
+
+    <p>A <strong>geometric setting</strong> arises when we count the number of trials needed to get the <em>first</em> success. The acronym <strong>BITS</strong> summarizes the four conditions:</p>
+
+    <div class="definition">
+      <strong>BITS Conditions for a Geometric Setting:</strong>
+      <ul>
+        <li><strong>B</strong>inary outcomes: Each trial has exactly two outcomes, which we call "success" and "failure."</li>
+        <li><strong>I</strong>ndependent trials: The outcome of one trial does not affect the outcomes of other trials.</li>
+        <li><strong>T</strong>rials until first success: We count the number of trials until we observe the first success. (There is no fixed number of trials.)</li>
+        <li><strong>S</strong>ame probability: The probability of success $p$ remains the same for every trial.</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Geometric Random Variable $X$:</strong> The number of trials needed to obtain the first success. $X$ can take the values $1, 2, 3, \ldots$ (any positive integer — the distribution has no upper bound).
+    </div>
+
+    <h2>Geometric Probability Formula</h2>
+
+    <div class="formula-box">
+      If $X$ is a geometric random variable with probability of success $p$, then:
+      $$P(X = k) = (1-p)^{k-1} \cdot p \quad \text{for } k = 1, 2, 3, \ldots$$
+      where $q = 1-p$ is the probability of failure.
+    </div>
+
+    <p><strong>Why this formula works:</strong> To get the first success on trial $k$, we must fail on the first $k-1$ trials and succeed on trial $k$. Independence means we multiply: $(1-p)^{k-1} \cdot p$.</p>
+
+    <div class="example">
+      <strong>Example:</strong> A basketball player has a 30% free-throw success rate. Let $X$ = the number of shots until she makes her first basket. Find $P(X = 4)$.
+      $$P(X = 4) = (0.70)^3 \cdot (0.30) = 0.343 \times 0.30 = 0.1029 \approx 10.3\%$$
+      There is about a 10.3% chance her first success occurs on the 4th shot.
+    </div>
+
+    <div class="example">
+      <strong>CDF / at least $k$ trials:</strong> $P(X > k) = (1-p)^k$ (probability of $k$ consecutive failures). This elegant formula says the probability of needing more than $k$ trials equals the probability of failing $k$ times in a row.
+      $$P(X \leq k) = 1 - (1-p)^k$$
+    </div>
+
+    <h2>Mean and Variance of the Geometric Distribution</h2>
+
+    <div class="formula-box">
+      Let $X \sim \text{Geometric}(p)$. Then:
+      $$E(X) = \mu_X = \frac{1}{p}$$
+      $$\text{Var}(X) = \sigma_X^2 = \frac{1-p}{p^2}$$
+      $$\text{SD}(X) = \sigma_X = \frac{\sqrt{1-p}}{p}$$
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> In the free-throw example ($p = 0.30$):
+      $$E(X) = \frac{1}{0.30} \approx 3.33 \text{ shots}$$
+      $$\text{Var}(X) = \frac{0.70}{(0.30)^2} = \frac{0.70}{0.09} \approx 7.78$$
+      $$\text{SD}(X) \approx 2.79 \text{ shots}$$
+      On average, she needs about 3.33 shots to make her first basket.
+    </div>
+
+    <div class="tip">
+      <strong>Intuition for $E(X) = 1/p$:</strong> If each trial has a 50% chance of success, you'd expect to need 2 trials on average. If each trial has a 10% chance, you'd expect about 10 trials. This makes intuitive sense — rare successes take more trials to achieve.
+    </div>
+
+    <h2>Geometric vs. Binomial</h2>
+    <p>Students often confuse these two distributions. Here is the key distinction:</p>
+
+    <div class="formula-box">
+      <table style="border-collapse:collapse;width:100%;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Feature</th><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Binomial</th><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Geometric</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">What is counted?</td><td style="border:1px solid #ccc;padding:6px 10px;">Number of successes in $n$ trials</td><td style="border:1px solid #ccc;padding:6px 10px;">Number of trials until 1st success</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Fixed number of trials?</td><td style="border:1px solid #ccc;padding:6px 10px;">Yes — exactly $n$ trials</td><td style="border:1px solid #ccc;padding:6px 10px;">No — trials continue until success</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Possible values</td><td style="border:1px solid #ccc;padding:6px 10px;">$0, 1, 2, \ldots, n$</td><td style="border:1px solid #ccc;padding:6px 10px;">$1, 2, 3, \ldots$ (no upper limit)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Mean</td><td style="border:1px solid #ccc;padding:6px 10px;">$np$</td><td style="border:1px solid #ccc;padding:6px 10px;">$1/p$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Variance</td><td style="border:1px solid #ccc;padding:6px 10px;">$np(1-p)$</td><td style="border:1px solid #ccc;padding:6px 10px;">$(1-p)/p^2$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Shared conditions</td><td style="border:1px solid #ccc;padding:6px 10px;font-style:italic;" colspan="2">Both require: Binary outcomes, Independent trials, Same probability $p$</td></tr>
+      </table>
+    </div>
+
+    <div class="warning">
+      <strong>AP Exam tip:</strong> The question "How many trials until the first success?" signals geometric. "How many successes in $n$ trials?" signals binomial. Read carefully!
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>The Memoryless Property</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>The geometric distribution has the remarkable <strong>memoryless property</strong>: the probability of needing $k$ more trials to get the first success is the same regardless of how many failures have already occurred.</p>
+        <p>Formally: $P(X > m + n \mid X > m) = P(X > n)$ for all $m, n \geq 0$.</p>
+        <p>In other words, if you've already failed 10 times, the next 5 trials look exactly the same as if you were starting fresh. The distribution "forgets" its past.</p>
+        <p><strong>Example:</strong> You are flipping a fair coin waiting for the first heads. You've gotten 5 tails in a row. The probability of getting the first heads on the very next flip is still $\frac{1}{2}$ — not higher because of the past failures. Many people fallaciously believe past failures make future success more likely (the gambler's fallacy), but independence rules this out.</p>
+        <p><strong>Contrast with the binomial:</strong> The binomial distribution is NOT memoryless. If you've observed 3 successes in the first 5 trials, the number of successes in the remaining trials depends on the total count constraint.</p>
+        <p>The geometric distribution is the only discrete distribution with the memoryless property (just as the exponential distribution is the only continuous distribution with this property — and the geometric is the discrete analog of the exponential).</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A quality control inspector samples items from an assembly line, where 5% of items are defective. Items are sampled one at a time, independently. Let $X$ = the number of items inspected until the first defective item is found. What is $P(X = 3)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $(0.95)^2 (0.05) \approx 0.0451$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $(0.05)^2 (0.95) \approx 0.0024$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $\binom{3}{1}(0.05)^1(0.95)^2 \approx 0.135$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $(0.95)^3 \approx 0.857$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Using $P(X=k) = (1-p)^{k-1} \cdot p$ with $k=3$ and $p=0.05$: $P(X=3) = (0.95)^2 (0.05) = (0.9025)(0.05) = 0.04513 \approx 0.0451$. The first two items must be non-defective (probability $0.95$ each) and the third must be defective (probability $0.05$). Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          For the quality control scenario above ($p = 0.05$), what is the expected number of items inspected until the first defective is found?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.05</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 5</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 20</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.95</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$E(X) = \frac{1}{p} = \frac{1}{0.05} = 20$. On average, the inspector must examine 20 items to find the first defective one. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A student is randomly guessing on 5-option multiple choice questions ($p = 0.20$ per question). Let $B$ = number of questions answered in a 10-question test until the student gets the first correct answer (geometric setting). Let $A$ = number of correct answers on the 10-question test (binomial setting). Which of the following is a correct statement?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $E(B) = 0.20$ and $E(A) = 2.0$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $E(B) = 5$ and $E(A) = 2.0$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $E(B) = 5$ and $E(A) = 10$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $E(B) = 2$ and $E(A) = 5$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>For the geometric variable $B$: $E(B) = \frac{1}{p} = \frac{1}{0.20} = 5$ questions until the first correct answer.<br>
+          For the binomial variable $A$ (10 questions, $p=0.20$): $E(A) = np = 10 \times 0.20 = 2.0$ correct answers on average. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="4-7-binomial.html" class="nav-btn prev-btn">&larr; Previous: Binomial Distribution</a>
+      <a href="../unit5/index.html" class="nav-btn next-btn">Next: Unit 5 &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

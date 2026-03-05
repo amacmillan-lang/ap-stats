@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-1 Introduction to Sampling Distributions | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="5-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 5 &mdash; Sampling Distributions</span>
+      <h1>Lesson 5-1: Introduction to Sampling Distributions</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define a sampling distribution and explain what it represents.</li>
+        <li>Distinguish a sampling distribution from a population distribution and a data distribution.</li>
+        <li>Describe how simulations can build sampling distributions.</li>
+        <li>Explain what drives the variability of a statistic.</li>
+        <li>Use correct notation to distinguish parameters from statistics.</li>
+      </ul>
+    </div>
+
+    <h2>Three Types of Distributions</h2>
+    <p>Before diving into sampling distributions, we must carefully distinguish three different types of distributions that often get confused:</p>
+
+    <div class="definition">
+      <strong>Population Distribution:</strong> The distribution of a variable across every individual in the population. It describes what values individuals have. Population parameters (like $\mu$ and $\sigma$) are fixed (though often unknown). <em>You rarely see this directly.</em>
+    </div>
+
+    <div class="definition">
+      <strong>Data Distribution (Sample Distribution):</strong> The distribution of the values observed in a single collected sample. It describes your actual data. It is summarized by statistics like $\bar{x}$ and $s$.
+    </div>
+
+    <div class="definition">
+      <strong>Sampling Distribution:</strong> The distribution of a <em>statistic</em> (e.g., $\bar{x}$ or $\hat{p}$) computed from all possible random samples of a given size $n$ from the population. It answers the question: "What values would the statistic take if we repeated the sampling process many many times?"
+    </div>
+
+    <div class="example">
+      <strong>Analogy:</strong> Think of flipping a fair coin 10 times and recording the proportion of heads $\hat{p}$.
+      <ul>
+        <li><em>Population distribution:</em> Each flip is Heads (p=0.5) or Tails (p=0.5). Fixed, known.</li>
+        <li><em>Data distribution:</em> In YOUR 10 flips, you got {H,T,H,H,T,T,H,T,H,H} — that's your sample data.</li>
+        <li><em>Sampling distribution of $\hat{p}$:</em> Imagine doing this experiment 10,000 times. Each time you get a $\hat{p}$. The distribution of all those $\hat{p}$ values is the sampling distribution.</li>
+      </ul>
+    </div>
+
+    <h2>Parameters vs. Statistics — Notation</h2>
+
+    <div class="formula-box">
+      <table style="border-collapse:collapse;width:100%;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Measure</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:center;">Parameter (Population)</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:center;">Statistic (Sample)</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Mean</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$\mu$</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$\bar{x}$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Proportion</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$p$</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$\hat{p}$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Standard Deviation</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$\sigma$</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$s$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Correlation</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$\rho$</td><td style="border:1px solid #ccc;padding:6px 12px;text-align:center;">$r$</td></tr>
+      </table>
+      Parameters are fixed (population); statistics vary from sample to sample.
+    </div>
+
+    <div class="tip">
+      <strong>Memory trick:</strong> Parameters go with Population (both start with P). Statistics go with Samples (both start with S). Use Greek letters for parameters, Roman letters for statistics.
+    </div>
+
+    <h2>What Is a Sampling Distribution?</h2>
+    <p>A <strong>sampling distribution</strong> is the probability distribution of a statistic. When we take a random sample and compute, say, the sample mean $\bar{x}$, that $\bar{x}$ is itself a random variable — it varies from sample to sample. The sampling distribution describes how.</p>
+
+    <p>For a statistic $T$ computed from samples of size $n$, the sampling distribution tells us:</p>
+    <ul>
+      <li><strong>Center:</strong> What value does $T$ cluster around on average?</li>
+      <li><strong>Spread:</strong> How much does $T$ vary from sample to sample?</li>
+      <li><strong>Shape:</strong> Is the distribution of $T$ approximately Normal? Skewed? Symmetric?</li>
+    </ul>
+
+    <h2>Simulation to Build a Sampling Distribution</h2>
+    <p>We can approximate a sampling distribution by simulation:</p>
+    <ol>
+      <li>Define the population (or assume a model for it).</li>
+      <li>Take a random sample of size $n$ from the population.</li>
+      <li>Compute the statistic of interest (e.g., $\bar{x}$, $\hat{p}$).</li>
+      <li>Record the result.</li>
+      <li>Repeat steps 2–4 many times (e.g., 10,000 times).</li>
+      <li>Display the distribution of all the recorded statistics.</li>
+    </ol>
+
+    <div class="example">
+      <strong>Simulation result:</strong> If the population has mean $\mu = 50$ and $\sigma = 10$, and we repeatedly take samples of $n = 25$, the simulated sampling distribution of $\bar{x}$ will:
+      <ul>
+        <li>Center around 50 (the population mean)</li>
+        <li>Have spread roughly $\frac{10}{\sqrt{25}} = 2$ (the standard error)</li>
+        <li>Appear approximately Normal in shape</li>
+      </ul>
+    </div>
+
+    <h2>Variability of Statistics</h2>
+    <p>What determines how variable a statistic is? Two main factors:</p>
+    <ul>
+      <li><strong>Sample size $n$:</strong> Larger samples produce less variable statistics. As $n$ increases, the sampling distribution becomes narrower — individual samples give us better estimates of the population parameter.</li>
+      <li><strong>Population variability ($\sigma$):</strong> More spread out populations lead to more variable statistics, all else equal.</li>
+    </ul>
+
+    <div class="definition">
+      <strong>Standard Error:</strong> The standard deviation of a sampling distribution. It measures how much the statistic typically varies from its mean across repeated samples. For $\bar{x}$, the standard error is $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$.
+    </div>
+
+    <div class="definition">
+      <strong>Bias:</strong> The sampling distribution is biased if its center is not equal to the true parameter value. A statistic is <em>unbiased</em> if its expected value equals the parameter: $E(\hat{\theta}) = \theta$. The sample mean $\bar{x}$ is an unbiased estimator of $\mu$; the sample proportion $\hat{p}$ is an unbiased estimator of $p$.
+    </div>
+
+    <div class="warning">
+      <strong>Important distinction:</strong> Bias is about the <em>center</em> of the sampling distribution; variability is about the <em>spread</em>. We want an estimator that is both unbiased (on target) and has low variability (precise). Increasing sample size reduces variability but does NOT fix bias — if the sampling method is flawed, no sample size helps.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>The Sampling Distribution Is a Theoretical Concept</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>In practice, you take ONE sample. You never actually observe the sampling distribution — you use mathematical theory (or simulations) to characterize it. This is a subtle but crucial point.</p>
+        <p>When you compute a confidence interval or conduct a hypothesis test, you are using knowledge of the sampling distribution to make inferences from your single observed sample. Specifically:</p>
+        <ul>
+          <li>A 95% confidence interval uses the fact that 95% of all possible sample statistics fall within approximately 2 standard errors of the true parameter.</li>
+          <li>A p-value uses the sampling distribution to ask: "How likely is a statistic as extreme as mine if the null hypothesis were true?"</li>
+        </ul>
+        <p>The Central Limit Theorem (Lesson 5-4) tells us the <em>shape</em> of the sampling distribution of $\bar{x}$ for large samples — approximately Normal. This is what makes classical inference methods powerful: we know the theoretical sampling distribution even though we've only taken one sample.</p>
+        <p>Modern <strong>bootstrap methods</strong> estimate the sampling distribution empirically by resampling from the one sample you have. While not required for AP Statistics, bootstrap methods are widely used in practice.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A researcher takes a random sample of 50 adults and records their heights, finding a sample mean of 67.2 inches. The researcher repeats this process 10,000 times, each time recording the sample mean. The distribution of all 10,000 sample means is best described as:
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The population distribution of adult heights.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> An approximation to the sampling distribution of $\bar{x}$ for $n = 50$.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The data distribution from a single sample of 50 adults.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> A census of all adult heights.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Repeatedly computing a statistic ($\bar{x}$) from many random samples of the same size $n$ and plotting the results approximates the sampling distribution of that statistic. This is the simulation approach to understanding sampling distributions. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          In the notation of statistics, what does $\hat{p}$ represent and how does it differ from $p$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $\hat{p}$ is the true population proportion; $p$ is the estimated sample proportion.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $\hat{p}$ and $p$ represent the same quantity and the notation is interchangeable.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $\hat{p}$ is the sample proportion (statistic) and varies from sample to sample; $p$ is the fixed true population proportion (parameter).</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $\hat{p}$ is the standard deviation of proportions; $p$ is the mean of proportions.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The "hat" notation ($\hat{ }$) denotes a statistic — an estimate computed from sample data that varies from sample to sample. $p$ (without hat) is the parameter, the true population proportion, which is fixed. On the AP exam, using the wrong notation can cost points. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A polling organization takes random samples of $n = 100$ voters and computes $\hat{p}$ each time. Another organization takes random samples of $n = 400$ voters. Compared to the first organization, the second organization's sampling distribution of $\hat{p}$ will have:
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The same center and the same spread.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> A higher center and a larger spread.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The same center and a larger spread.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The same center and a smaller spread.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Both sampling distributions are centered at the true population proportion $p$ — both estimators are unbiased. However, larger sample size ($n=400$ vs $n=100$) reduces variability. The standard error of $\hat{p}$ is $\sqrt{p(1-p)/n}$, which decreases as $n$ increases. Doubling the sample from 100 to 400 cuts the standard error in half. Same center, smaller spread. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../unit4/index.html" class="nav-btn prev-btn">&larr; Previous: Unit 4</a>
+      <a href="5-2-prop-dist.html" class="nav-btn next-btn">Next: Sampling Distribution of Proportion &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3-2: Sampling Methods – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="3-2">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 3</a>
+        <span>›</span>
+        <span>Sampling Methods</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 3 · Lesson 2</div>
+      <h1>Sampling Methods</h1>
+      <p>How you select your sample determines whether your results are valid. Probability sampling methods give every individual a known chance of being selected, enabling us to make reliable inferences about the population.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Describe and apply simple random sampling (SRS)</li>
+        <li>Describe stratified random sampling and explain when it is advantageous</li>
+        <li>Describe cluster sampling and systematic sampling</li>
+        <li>Identify and critique voluntary response and convenience samples</li>
+        <li>Select the most appropriate sampling method for a given situation</li>
+      </ul>
+    </div>
+
+    <h2>Key Terms</h2>
+
+    <div class="definition">
+      <strong>Population:</strong> The entire group of individuals we want to learn about.
+    </div>
+    <div class="definition">
+      <strong>Sample:</strong> A subset of the population that we actually observe and measure.
+    </div>
+    <div class="definition">
+      <strong>Census:</strong> An attempt to collect data from every individual in the population. Often impractical or impossible.
+    </div>
+    <div class="definition">
+      <strong>Sampling Frame:</strong> The list of individuals in the population from which a sample is actually drawn. Ideally, the sampling frame matches the population exactly.
+    </div>
+
+    <h2>Probability Sampling Methods</h2>
+    <p>In a <strong>probability sample</strong>, each member of the population has a known, nonzero probability of being selected. This is the key property that allows us to make valid statistical inferences.</p>
+
+    <!-- SRS -->
+    <h3>Simple Random Sample (SRS)</h3>
+    <div class="definition">
+      <strong>Simple Random Sample (SRS):</strong> A sample in which every possible sample of size $n$ from the population has an equally likely chance of being selected. Equivalently, each individual in the population has an equal probability of being chosen, AND all combinations of $n$ individuals are equally likely.
+    </div>
+
+    <div class="example">
+      <strong>How to Select an SRS:</strong>
+      <ol>
+        <li>Number every individual in the sampling frame from 1 to $N$.</li>
+        <li>Use a random number generator (calculator, table, or technology) to select $n$ unique numbers from 1 to $N$.</li>
+        <li>Include the corresponding individuals in the sample.</li>
+      </ol>
+      <p><strong>Example:</strong> A principal wants to survey 30 students from a school of 600. She numbers all students 001–600 and uses her calculator's randInt(1,600) function to generate 30 unique numbers. Those students form the SRS.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Pros of SRS:</strong> Simple to understand; gives every individual an equal chance; minimal bias if the frame matches the population.<br/>
+      <strong>Cons of SRS:</strong> Requires a complete sampling frame; can be difficult with large populations; may by chance under-represent important subgroups.
+    </div>
+
+    <!-- Stratified -->
+    <h3>Stratified Random Sample</h3>
+    <div class="definition">
+      <strong>Stratified Random Sample:</strong> The population is divided into non-overlapping groups called <em>strata</em> based on a shared characteristic (e.g., grade level, gender, income bracket). Then an SRS is taken from <em>each</em> stratum. The strata sizes may be different, and proportional or equal numbers can be taken from each.
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A university wants to survey 200 students about campus dining. The student body is 40% freshmen, 30% sophomores, 20% juniors, and 10% seniors. Using stratified sampling proportional to size:
+      <ul>
+        <li>Freshmen stratum: select 80 (40% of 200)</li>
+        <li>Sophomores stratum: select 60</li>
+        <li>Juniors stratum: select 40</li>
+        <li>Seniors stratum: select 20</li>
+      </ul>
+      An SRS is drawn from each stratum independently.
+    </div>
+
+    <div class="tip">
+      <strong>When to use stratified sampling:</strong> When the population has natural subgroups that may differ in the variable of interest. Stratified sampling ensures representation from all subgroups and can give more precise estimates than an SRS of the same size, because it reduces variability between groups.
+    </div>
+
+    <!-- Cluster -->
+    <h3>Cluster Sample</h3>
+    <div class="definition">
+      <strong>Cluster Sample:</strong> The population is divided into groups called <em>clusters</em> (often based on geography or natural groupings). A random sample of clusters is selected, and then <em>all</em> individuals in the selected clusters are measured (or an SRS is taken within each selected cluster).
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A researcher wants to survey households in a large city about internet access. Rather than sampling individual households (logistically difficult), she divides the city into 200 census blocks (clusters), randomly selects 20 blocks, and surveys every household in those 20 blocks.
+    </div>
+
+    <div class="tip">
+      <strong>Pros of cluster sampling:</strong> Practical and cost-efficient when population members are spread over a large area.<br/>
+      <strong>Cons:</strong> Less precise than SRS if clusters are internally similar (homogeneous). If all members of a cluster share the same characteristics, you effectively have less information than an SRS of the same total $n$.
+    </div>
+
+    <div class="warning">
+      <strong>Stratified vs. Cluster — Key Difference:</strong><br/>
+      <em>Stratified:</em> You sample from <strong>all</strong> strata (groups). The goal is to ensure every group is represented.<br/>
+      <em>Cluster:</em> You randomly select <strong>some</strong> clusters, then measure everyone in those clusters. The goal is logistical convenience.
+    </div>
+
+    <!-- Systematic -->
+    <h3>Systematic Random Sample</h3>
+    <div class="definition">
+      <strong>Systematic Sample:</strong> Individuals in the population are listed or ordered. A random starting point is chosen, and then every $k$-th individual is selected, where $k = N/n$ (population size divided by sample size).
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A quality control inspector wants to test 50 items from a production line of 1,000 items. $k = 1000/50 = 20$. She randomly selects a starting item between 1 and 20 (say, item 7), then selects items 7, 27, 47, 67, … continuing every 20th item.
+    </div>
+
+    <div class="tip">
+      Systematic sampling is practical and easy to implement. It is essentially an SRS if the list has no periodic pattern aligned with the interval $k$. If there is such a pattern (e.g., every 20th item is always from a different production shift), systematic sampling could be biased.
+    </div>
+
+    <h2>Non-Probability Sampling (Biased Methods)</h2>
+    <p>The following methods do <strong>not</strong> give every individual a known probability of selection and typically produce biased results.</p>
+
+    <h3>Voluntary Response Sample</h3>
+    <div class="definition">
+      <strong>Voluntary Response Sample:</strong> Individuals decide for themselves whether to participate, usually in response to an open invitation (e.g., call-in surveys, online polls, reader comment sections).
+    </div>
+
+    <div class="warning">
+      Voluntary response samples are almost always biased — they over-represent individuals with strong opinions (often extreme or negative views) and under-represent the indifferent majority. Results cannot be generalized to any larger population.
+    </div>
+
+    <h3>Convenience Sample</h3>
+    <div class="definition">
+      <strong>Convenience Sample:</strong> Individuals are selected because they are easy to reach (e.g., surveying friends, asking people at a mall, using the first 30 students who arrive in class).
+    </div>
+
+    <div class="warning">
+      Convenience samples are biased because the people who are convenient to sample are often systematically different from the rest of the population in ways that matter for the survey topic.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> A school district wants to estimate the proportion of students who eat a healthy breakfast. The district has 12 schools. The researcher randomly selects 3 schools and surveys every student in those 3 schools. What sampling method is being used?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Simple random sample</button>
+          <button class="choice-btn" data-choice="B">B. Cluster sample</button>
+          <button class="choice-btn" data-choice="C">C. Stratified random sample</button>
+          <button class="choice-btn" data-choice="D">D. Systematic sample</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>This is a cluster sample. The schools are the clusters. A random sample of clusters (3 out of 12 schools) was selected, and then all individuals within the selected clusters were included. In a stratified sample, you would take an SRS from <em>each</em> school — not just from the randomly selected schools. In an SRS, each student would have an equal chance of being selected regardless of school.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> A city wants to survey residents about a proposed park renovation. The city is divided into three districts: Downtown (30% of residents), Midtown (50%), and Uptown (20%). The city manager decides to randomly select 150 residents from Downtown, 150 from Midtown, and 150 from Uptown for a total sample of 450. What is the best description of this sampling design?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Simple random sample — all residents have an equal chance of selection</button>
+          <button class="choice-btn" data-choice="B">B. Cluster sample — districts are the clusters</button>
+          <button class="choice-btn" data-choice="C">C. Stratified random sample — equal numbers selected from each stratum</button>
+          <button class="choice-btn" data-choice="D">D. Systematic sample — every third resident is chosen</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>The city is divided into distinct subgroups (strata) — the three districts — and an SRS is drawn from each stratum. This is stratified random sampling. Note that this is a non-proportional stratified sample (equal numbers from each stratum regardless of stratum size). Uptown residents actually have a <em>higher</em> probability of selection (150 out of a smaller pool) than Downtown or Midtown residents. This is not an SRS (residents don't all have equal chances) and not a cluster sample (all districts are sampled, not just a random subset).</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 3.</strong> A radio station asks listeners to call in and vote on whether they support a new city curfew for teenagers. Of 2,000 callers, 78% oppose the curfew. The station reports that "78% of the city opposes the curfew." What is the primary flaw in this conclusion?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The sample is a voluntary response sample and is likely biased toward those with strong opposing opinions.</button>
+          <button class="choice-btn" data-choice="B">B. The sample size of 2,000 is too small to draw any conclusions.</button>
+          <button class="choice-btn" data-choice="C">C. The survey should have been stratified by age group.</button>
+          <button class="choice-btn" data-choice="D">D. The percentage should be reported as a fraction, not a percent.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          <p>This is a classic voluntary response sample — only people who chose to call in are represented. People with strong feelings (especially those who strongly oppose the curfew) are much more likely to call in than those who mildly support it or are indifferent. The results cannot be generalized to "the city." A sample size of 2,000 is actually quite large; the problem is the selection method, not the sample size. This illustrates why a large voluntary response sample is still meaningless — the Literary Digest famously predicted the wrong winner of the 1936 presidential election with over 2 million responses.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="3-2">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="3-1-data-collection.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Introduction to Data Collection</span></span>
+      </a>
+      <a href="3-3-bias.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Sources of Bias</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

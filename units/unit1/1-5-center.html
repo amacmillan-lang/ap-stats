@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.5 Measures of Center | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body data-lesson="1-5">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.5 Measures of Center</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 5</div>
+        <h1>Measures of Center</h1>
+        <div class="lesson-meta"><span>20 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Calculate and interpret the mean of a dataset</li>
+          <li>Find the median of a dataset</li>
+          <li>Explain when to use the mean vs. the median</li>
+          <li>Understand how outliers affect each measure</li>
+        </ul>
+      </div>
+
+      <h2>The Mean</h2>
+      <p>The <strong>mean</strong> is the arithmetic average — add up all values and divide by how many there are.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Mean of a sample (x̄) and population (μ)</div>
+        <div class="formula">
+          $$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} = \frac{\sum x_i}{n}$$
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>Test scores: 72, 85, 90, 68, 95</p>
+        <p>$$\bar{x} = \frac{72+85+90+68+95}{5} = \frac{410}{5} = 82$$</p>
+        <p>The mean test score is 82.</p>
+      </div>
+
+      <h3>Properties of the Mean</h3>
+      <ul>
+        <li>Uses <em>all</em> values in the computation</li>
+        <li><strong>Sensitive (not resistant)</strong> to outliers and skew</li>
+        <li>Balances the distribution — if you think of the histogram as a physical object, the mean is the balance point</li>
+        <li>Can be computed from summary information (if you know the total and n)</li>
+      </ul>
+
+      <h2>The Median</h2>
+      <p>The <strong>median</strong> is the middle value when data are arranged in order. It splits the distribution so that half the values are below and half are above.</p>
+
+      <p><strong>To find the median:</strong></p>
+      <ol>
+        <li>Sort the data from smallest to largest</li>
+        <li>If n is <em>odd</em>: the median is the middle value (position (n+1)/2)</li>
+        <li>If n is <em>even</em>: the median is the average of the two middle values</li>
+      </ol>
+
+      <div class="example">
+        <div class="example-label">Example — odd n</div>
+        <p>Data: 3, 7, 9, 12, 15 &nbsp;(n = 5)</p>
+        <p>Sorted: 3, 7, <strong>9</strong>, 12, 15 → Median = <strong>9</strong> (middle value)</p>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example — even n</div>
+        <p>Data: 3, 7, 9, 12 &nbsp;(n = 4)</p>
+        <p>Sorted: 3, <strong>7, 9</strong>, 12 → Median = (7+9)/2 = <strong>8</strong></p>
+      </div>
+
+      <h3>Properties of the Median</h3>
+      <ul>
+        <li><strong>Resistant</strong> to outliers and skew — only depends on the middle values</li>
+        <li>Best for skewed distributions or data with outliers</li>
+        <li>Harder to work with algebraically (can't compute median of medians)</li>
+      </ul>
+
+      <h2>Mean vs. Median: When to Use Which</h2>
+
+      <table>
+        <thead><tr><th>Situation</th><th>Preferred measure</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Symmetric, no outliers</td><td>Either (mean is fine)</td><td>Both give similar values</td></tr>
+          <tr><td>Skewed distribution</td><td>Median</td><td>Resistant to skew</td></tr>
+          <tr><td>Outliers present</td><td>Median</td><td>Outliers inflate/deflate mean</td></tr>
+          <tr><td>Need algebraic manipulation</td><td>Mean</td><td>Mean has useful mathematical properties</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example">
+        <div class="example-label">Example — effect of an outlier</div>
+        <p>Salaries at a small company (5 employees): $40K, $45K, $48K, $50K, $52K</p>
+        <p>Mean = (40+45+48+50+52)/5 = $47K &nbsp;|&nbsp; Median = $48K</p>
+        <p>Now the CEO's salary ($500K) is added:</p>
+        <p>Mean = (40+45+48+50+52+500)/6 = $122.5K &nbsp;|&nbsp; Median = ($48+$50)/2 = $49K</p>
+        <p>The mean jumped from $47K to $122.5K — completely unrepresentative of most employees. The median barely changed. This is why median income is the standard for economic reporting.</p>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>The Mean as a Balance Point</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>Think of a dotplot as a physical object on a seesaw. The mean is exactly where you'd place the fulcrum to balance it. Values above the mean and below the mean have equal "weight" in the sense that the sum of deviations from the mean is always zero:</p>
+          <p>$$\sum_{i=1}^{n}(x_i - \bar{x}) = 0$$</p>
+          <p>This property makes the mean the foundation for variance and standard deviation, and for regression (Unit 2).</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Weighted Mean</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>When some values count more than others, use the weighted mean:</p>
+          <p>$$\bar{x} = \frac{\sum w_i x_i}{\sum w_i}$$</p>
+          <p>GPA is a weighted mean: each grade is weighted by the number of credits for that course. A 4.0 in a 4-credit course counts more than a 4.0 in a 1-credit course.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">Find the median of: 15, 3, 8, 22, 11, 7, 19</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 11</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 12</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 11</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 12.1</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A/C — 11.</strong> Sorted: 3, 7, 8, <strong>11</strong>, 15, 19, 22. There are 7 values, so the median is the 4th value = 11.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">A dataset has mean = 50 and median = 50. One additional data value of 200 is added. Which statement is TRUE?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Both the mean and median will increase by the same amount</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The mean will increase more than the median</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The median will increase more than the mean</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Neither the mean nor the median will change</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B.</strong> The large value (200) pulls the mean significantly upward, while the median barely moves (it only depends on the middle ranks, which shift only slightly when one extreme value is added). This demonstrates that the mean is not resistant to outliers.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">Six students scored: 72, 75, 78, 80, 82, 85. A seventh student scores 20 on the same test. Which measure of center changes more?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The mean changes more; the median is resistant</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The median changes more; it is sensitive to rank changes</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Both change by the same amount</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Neither changes because 20 is just one value</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A.</strong> Original mean = (72+75+78+80+82+85)/6 ≈ 78.67. New mean = (72+75+78+80+82+85+20)/7 ≈ 70.3. Mean drops about 8.4 points. Original median = (78+80)/2 = 79. New median = 78 (middle of 7 sorted values: 20, 72, 75, <strong>78</strong>, 80, 82, 85). Median drops only 1 point. The mean is much more affected.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-4-describing.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Describing Distributions</span></span>
+        </a>
+        <a href="1-6-spread.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Measures of Spread</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

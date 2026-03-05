@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-6 Combining Random Variables | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="4-6">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 4 &mdash; Probability</span>
+      <h1>Lesson 4-6: Combining Random Variables</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Calculate the mean of a sum or difference of random variables.</li>
+        <li>Calculate the variance of a sum or difference of <em>independent</em> random variables.</li>
+        <li>Explain why variances add for both sums AND differences.</li>
+        <li>Explain why you cannot add or subtract standard deviations directly.</li>
+      </ul>
+    </div>
+
+    <h2>Mean of a Sum or Difference</h2>
+
+    <p>For any two random variables $X$ and $Y$ (regardless of whether they are independent):</p>
+
+    <div class="formula-box">
+      $$E(X + Y) = E(X) + E(Y)$$
+      $$E(X - Y) = E(X) - E(Y)$$
+      More generally, for constants $a$, $b$:
+      $$E(aX + bY) = a \cdot E(X) + b \cdot E(Y)$$
+    </div>
+
+    <p>These rules hold always — independence is NOT required for the mean rules.</p>
+
+    <div class="example">
+      <strong>Example:</strong> At a coffee shop, the number of coffees sold in the morning $X$ has $E(X) = 40$ and in the afternoon $Y$ has $E(Y) = 25$. The expected total daily sales is $E(X+Y) = 40 + 25 = 65$ coffees, regardless of any correlation between morning and afternoon sales.
+    </div>
+
+    <h2>Variance of a Sum or Difference — Independent Variables</h2>
+
+    <div class="definition">
+      When $X$ and $Y$ are <strong>independent</strong>:
+      $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$$
+      $$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$$
+    </div>
+
+    <div class="warning">
+      <strong>The most important "surprise" in this lesson:</strong> Variance <em>adds</em> for BOTH the sum AND the difference of independent random variables. The sign of the combination does NOT affect variance. The variance of $X - Y$ is NOT $\text{Var}(X) - \text{Var}(Y)$!
+    </div>
+
+    <h2>Why Does Variance Add for Differences?</h2>
+    <p>Intuitively: the difference $X - Y$ has uncertainty coming from both $X$ and $Y$. Even though we subtract the values, we don't subtract the uncertainty. If both $X$ and $Y$ can vary, then $X - Y$ can vary even more than either alone — a high $X$ and a low $Y$ would give a large difference, while a low $X$ and a high $Y$ would give a small (or negative) difference.</p>
+
+    <div class="formula-box">
+      <strong>For independent $X$ and $Y$:</strong>
+      $$\sigma_{X+Y} = \sqrt{\text{Var}(X) + \text{Var}(Y)} = \sqrt{\sigma_X^2 + \sigma_Y^2}$$
+      $$\sigma_{X-Y} = \sqrt{\text{Var}(X) + \text{Var}(Y)} = \sqrt{\sigma_X^2 + \sigma_Y^2}$$
+    </div>
+
+    <h2>Why You Cannot Add or Subtract Standard Deviations</h2>
+    <p>This is one of the most common student errors. You might think $\sigma_{X+Y} = \sigma_X + \sigma_Y$, but this is wrong (except in degenerate cases). The correct approach is always to work with variances, then take the square root at the end.</p>
+
+    <div class="example">
+      <strong>Counterexample showing you can't add SDs:</strong> Suppose $\sigma_X = 3$ and $\sigma_Y = 4$, and $X$, $Y$ are independent.<br>
+      Wrong: $\sigma_{X+Y} = 3 + 4 = 7$.<br>
+      Correct: $\sigma_{X+Y} = \sqrt{3^2 + 4^2} = \sqrt{9+16} = \sqrt{25} = 5$.<br>
+      The Pythagorean theorem is the right mental model — you add squared values (variances), not raw standard deviations.
+    </div>
+
+    <div class="example">
+      <strong>Full worked example:</strong> A grocery store packages flour in bags where the weight $X$ has $\mu_X = 5$ lb and $\sigma_X = 0.1$ lb. It also packages rice where weight $Y$ has $\mu_Y = 3$ lb and $\sigma_Y = 0.08$ lb. A customer buys one bag of each. Assuming independence, find the mean and standard deviation of the total weight $W = X + Y$.
+
+      $$E(W) = E(X) + E(Y) = 5 + 3 = 8 \text{ lb}$$
+      $$\text{Var}(W) = \text{Var}(X) + \text{Var}(Y) = (0.1)^2 + (0.08)^2 = 0.01 + 0.0064 = 0.0164$$
+      $$\sigma_W = \sqrt{0.0164} \approx 0.128 \text{ lb}$$
+    </div>
+
+    <div class="example">
+      <strong>Difference example:</strong> A factory produces two parts. Part A has length $X$ with $\mu_X = 10$ cm and $\sigma_X = 0.3$ cm. Part B has length $Y$ with $\mu_Y = 7$ cm and $\sigma_Y = 0.2$ cm. They must fit together with a gap $G = X - Y$. Find $E(G)$ and $\sigma_G$.
+      $$E(G) = E(X) - E(Y) = 10 - 7 = 3 \text{ cm}$$
+      $$\text{Var}(G) = \text{Var}(X) + \text{Var}(Y) = (0.3)^2 + (0.2)^2 = 0.09 + 0.04 = 0.13$$
+      $$\sigma_G = \sqrt{0.13} \approx 0.361 \text{ cm}$$
+      Note the variance of the gap is larger than either individual variance — the gap has more variability than either part alone.
+    </div>
+
+    <div class="tip">
+      <strong>General rule for combining $n$ independent random variables:</strong>
+      $$\text{Var}(a_1 X_1 + a_2 X_2 + \cdots + a_n X_n) = a_1^2 \text{Var}(X_1) + a_2^2 \text{Var}(X_2) + \cdots + a_n^2 \text{Var}(X_n)$$
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>What Happens When Variables Are NOT Independent?</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>When $X$ and $Y$ are not independent, the correct variance formula involves the <strong>covariance</strong>:</p>
+        $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\text{Cov}(X, Y)$$
+        $$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\text{Cov}(X, Y)$$
+        <p>where $\text{Cov}(X, Y) = E[(X-\mu_X)(Y-\mu_Y)]$.</p>
+        <p>Notice that for differences, the covariance is <em>subtracted</em>. This is where the signs finally matter! If $X$ and $Y$ are positively correlated (they tend to be high or low together), then $\text{Cov}(X,Y) > 0$, and:</p>
+        <ul>
+          <li>The sum $X+Y$ has MORE variance than if they were independent (they amplify each other).</li>
+          <li>The difference $X-Y$ has LESS variance than if they were independent (when $X$ is high, $Y$ tends to be high too, so the difference stays small).</li>
+        </ul>
+        <p>This is exactly why <strong>paired t-tests</strong> (Unit 7) are more powerful than two-sample t-tests when the measurements are positively correlated — the difference has less variability than two independent measurements would.</p>
+        <p>On the AP exam, you will almost always be told to assume independence, which is why the formula $\text{Var}(X \pm Y) = \text{Var}(X) + \text{Var}(Y)$ is the one to know and use.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          Two independent random variables: $X$ has $\mu_X = 10$, $\sigma_X = 3$, and $Y$ has $\mu_Y = 6$, $\sigma_Y = 4$. What is the standard deviation of $X - Y$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 1</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 7</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 5</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $-1$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$\text{Var}(X-Y) = \text{Var}(X) + \text{Var}(Y) = 3^2 + 4^2 = 9 + 16 = 25$.<br>
+          $\sigma_{X-Y} = \sqrt{25} = 5$. Note that variance adds for differences (not subtracts), so $\sigma_{X-Y} \ne 3-4 = -1$ and $\ne 3+4=7$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          A student scores $X$ points on the first quiz (with $E(X) = 80$, $\text{SD}(X) = 10$) and $Y$ points on the second quiz ($E(Y) = 70$, $\text{SD}(Y) = 8$), with quizzes being independent. Their combined score is $T = X + Y$. What are $E(T)$ and $\text{SD}(T)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $E(T)=150$, $\text{SD}(T)=18$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $E(T)=150$, $\text{SD}(T)\approx12.81$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $E(T)=75$, $\text{SD}(T)\approx12.81$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $E(T)=150$, $\text{SD}(T)=2$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$E(T) = E(X)+E(Y) = 80+70 = 150$.<br>
+          $\text{Var}(T) = 10^2 + 8^2 = 100 + 64 = 164$.<br>
+          $\text{SD}(T) = \sqrt{164} \approx 12.81$.<br>
+          Note: $\text{SD}(T) \ne 10+8=18$ (you cannot add standard deviations). Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          Which of the following explains why $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ rather than $\text{Var}(X) - \text{Var}(Y)$ when $X$ and $Y$ are independent?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Variance is always negative, so subtracting a negative gives a positive.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Because $E(X-Y) = E(X)-E(Y)$, but variance doesn't follow the same rule.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The subtraction sign is lost when squaring deviations in the variance formula.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The variability of $X-Y$ is affected by the uncertainty in both $X$ and $Y$; each variable contributes uncertainty to the difference, so both variances add regardless of the sign of the combination.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Both $X$ and $Y$ vary independently, and each introduces uncertainty into $X - Y$. A high $X$ increases the difference; a high $Y$ decreases it — but both represent sources of variation. When you form the variance $\text{Var}(X-Y) = \text{Var}(X - Y) = E[(X-Y-\mu_{X-Y})^2]$, the algebra yields $\sigma_X^2 + \sigma_Y^2$ because the cross terms vanish (independence) and squaring removes the sign. Option C is partially correct but incomplete; D best captures the full conceptual explanation. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="4-5-expected-value.html" class="nav-btn prev-btn">&larr; Previous: Expected Value</a>
+      <a href="4-7-binomial.html" class="nav-btn next-btn">Next: Binomial Distribution &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

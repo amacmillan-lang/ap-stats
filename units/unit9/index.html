@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 9: Inference for Regression – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="9-0">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 9</span>
+      <h1>Inference for Linear Regression</h1>
+      <p class="unit-description">We have learned to compute regression lines and assess correlation. Now we ask the deeper question: does a linear relationship actually exist in the population, or could the apparent trend in our sample be due to chance? Inference for regression provides the tools to answer this.</p>
+    </div>
+
+    <section class="unit-overview">
+      <h2>What You Will Learn</h2>
+      <p>Unit 9 applies inferential thinking to linear regression. The sample least-squares regression line $\hat{y} = a + bx$ estimates the true population regression line $\mu_y = \alpha + \beta x$. The slope $b$ varies from sample to sample, just like $\hat{p}$ and $\bar{x}$ do. We use t-procedures to make inferences about the true slope $\beta$. By the end of this unit you will:</p>
+      <ul>
+        <li>Distinguish between the sample regression line and the true regression line</li>
+        <li>State and check the conditions for regression inference (LINE)</li>
+        <li>Understand the sampling distribution of the slope $b$</li>
+        <li>Construct and interpret a confidence interval for the true slope $\beta$</li>
+        <li>Perform and interpret a significance test for the slope</li>
+        <li>Read and interpret standard computer regression output</li>
+      </ul>
+    </section>
+
+    <section class="lesson-list">
+      <h2>Lessons</h2>
+
+      <a href="9-1-slope-dist.html" class="lesson-item" data-lesson="9-1">
+        <div class="lesson-item-num" data-n="1">1</div>
+        <div class="lesson-item-title">Sampling Distribution of the Slope</div>
+        <span class="lesson-item-tag" data-time="30 min">30 min</span>
+      </a>
+
+      <a href="9-2-ci-slope.html" class="lesson-item" data-lesson="9-2">
+        <div class="lesson-item-num" data-n="2">2</div>
+        <div class="lesson-item-title">Confidence Interval for Slope</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+
+      <a href="9-3-test-slope.html" class="lesson-item" data-lesson="9-3">
+        <div class="lesson-item-num" data-n="3">3</div>
+        <div class="lesson-item-title">Significance Test for Slope</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+    </section>
+
+    <section class="unit-big-ideas">
+      <h2>Big Ideas in Unit 9</h2>
+      <div class="definition">
+        <strong>Population vs. Sample Regression</strong>
+        <p>The true regression line is $\mu_y = \alpha + \beta x$, where $\alpha$ (alpha) and $\beta$ (beta) are population parameters. The sample regression line $\hat{y} = a + bx$ gives estimates of these using least squares.</p>
+      </div>
+      <div class="definition">
+        <strong>The LINE Conditions</strong>
+        <p>Regression inference requires: <strong>L</strong>inear relationship, <strong>I</strong>ndependent observations, <strong>N</strong>ormally distributed errors, <strong>E</strong>qual variance of errors (and randomness). Check residual plots to verify these.</p>
+      </div>
+      <div class="definition">
+        <strong>Reading Computer Output</strong>
+        <p>Computer output for regression always shows $b$, $SE_b$, $t = b/SE_b$, and p-value for the test $H_0: \beta = 0$. Being able to extract these values and use them for CIs and tests is a core AP exam skill.</p>
+      </div>
+    </section>
+
+    <section class="unit-exam-tips">
+      <h2>AP Exam Tips for Unit 9</h2>
+      <div class="tip">
+        <strong>Use the computer output.</strong> Free-response questions often give you regression output and ask you to build a CI or state a conclusion. Know exactly where to find $b$, $SE_b$, and the p-value in the output table.
+      </div>
+      <div class="tip">
+        <strong>State conditions for regression inference.</strong> You must check LINE conditions, and you should reference residual plots if given. "The residual plot shows no clear pattern, confirming the linear condition."
+      </div>
+      <div class="tip">
+        <strong>Degrees of freedom for regression:</strong> df $= n - 2$ (not $n - 1$). We estimate two parameters ($\alpha$ and $\beta$), using two degrees of freedom.
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

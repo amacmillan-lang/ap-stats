@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2-1 Categorical Associations & Two-Way Tables | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="2-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 2 &mdash; Exploring Two-Variable Data</span>
+      <h1>Lesson 2-1: Categorical Associations &amp; Two-Way Tables</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Construct and read a two-way (contingency) table for two categorical variables.</li>
+        <li>Compute joint, marginal, and conditional distributions from a two-way table.</li>
+        <li>Create and interpret segmented bar charts for comparing categorical data.</li>
+        <li>Determine whether an association exists between two categorical variables.</li>
+      </ul>
+    </div>
+
+    <h2>What Is a Two-Way Table?</h2>
+    <p>When we collect data on two categorical variables for the same group of individuals, we organize the counts in a <strong>two-way table</strong> (also called a <em>contingency table</em>). One variable labels the rows; the other labels the columns. The cell entries are counts.</p>
+
+    <div class="example">
+      <strong>Example:</strong> A random sample of 200 high school students was asked their grade level (10th or 11th) and whether they prefer to study in the morning or evening. The results:
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 14px;"></th><th style="border:1px solid #ccc;padding:6px 14px;">Morning</th><th style="border:1px solid #ccc;padding:6px 14px;">Evening</th><th style="border:1px solid #ccc;padding:6px 14px;"><strong>Total</strong></th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 14px;"><strong>10th</strong></td><td style="border:1px solid #ccc;padding:6px 14px;">48</td><td style="border:1px solid #ccc;padding:6px 14px;">72</td><td style="border:1px solid #ccc;padding:6px 14px;"><strong>120</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 14px;"><strong>11th</strong></td><td style="border:1px solid #ccc;padding:6px 14px;">52</td><td style="border:1px solid #ccc;padding:6px 14px;">28</td><td style="border:1px solid #ccc;padding:6px 14px;"><strong>80</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 14px;"><strong>Total</strong></td><td style="border:1px solid #ccc;padding:6px 14px;"><strong>100</strong></td><td style="border:1px solid #ccc;padding:6px 14px;"><strong>100</strong></td><td style="border:1px solid #ccc;padding:6px 14px;"><strong>200</strong></td></tr>
+      </table>
+    </div>
+
+    <h2>Three Types of Distributions</h2>
+
+    <div class="definition">
+      <strong>Joint Distribution:</strong> The proportion (or percent) of individuals in each <em>cell</em> of the table out of the grand total. Each cell count divided by the overall total gives a joint relative frequency.<br>
+      For the example above, the joint proportion for (10th, Morning) is $\frac{48}{200} = 0.24$.
+    </div>
+
+    <div class="definition">
+      <strong>Marginal Distribution:</strong> The distribution of <em>one</em> categorical variable ignoring the other. It appears in the row totals or column totals (the "margins"). To get relative frequencies, divide each marginal count by the grand total.<br>
+      <em>Grade marginal:</em> 10th = $\frac{120}{200}=60\%$, 11th = $\frac{80}{200}=40\%$.<br>
+      <em>Preference marginal:</em> Morning = $\frac{100}{200}=50\%$, Evening = $\frac{100}{200}=50\%$.
+    </div>
+
+    <div class="definition">
+      <strong>Conditional Distribution:</strong> The distribution of one variable given a specific value of the other. Divide each cell count by the <em>row</em> (or <em>column</em>) total—whichever category you are conditioning on.<br>
+      <em>Conditional distribution of preference given 10th grade:</em><br>
+      Morning: $\frac{48}{120}=40\%$,&ensp; Evening: $\frac{72}{120}=60\%$<br>
+      <em>Conditional distribution of preference given 11th grade:</em><br>
+      Morning: $\frac{52}{80}=65\%$,&ensp; Evening: $\frac{28}{80}=35\%$
+    </div>
+
+    <h2>Identifying Association</h2>
+    <p>Two categorical variables are <strong>associated</strong> (related) if the conditional distributions of one variable change across the categories of the other variable. If the conditional distributions are the same, the variables are <strong>not associated</strong>.</p>
+
+    <div class="example">
+      <strong>Checking the example:</strong> The conditional distribution of preference differs between grade levels (40%/60% vs 65%/35%), so there IS an association between grade and study-time preference. 11th-graders are more likely to prefer mornings.
+    </div>
+
+    <div class="tip">
+      <strong>Tip:</strong> Always compare <em>conditional</em> distributions, not raw counts. A group might have more "morning" students simply because the group is larger—conditional distributions account for group size.
+    </div>
+
+    <h2>Segmented Bar Charts</h2>
+    <p>A <strong>segmented bar chart</strong> (also called a stacked bar chart) is the go-to graph for comparing conditional distributions across groups. Each bar represents one category of the explanatory variable and is divided into segments showing the conditional distribution of the response variable. Because each bar totals 100%, the chart makes comparisons easy regardless of group size.</p>
+
+    <div class="example">
+      <strong>Reading a segmented bar chart:</strong> If the "Morning" segment is noticeably taller in the 11th-grade bar than in the 10th-grade bar, we say there is a positive association between being in 11th grade and preferring morning study.
+    </div>
+
+    <div class="tip">
+      <strong>Side-by-side bar charts</strong> show raw counts or frequencies for each combination but do not automatically adjust for group size. Use segmented bar charts when you want to compare proportions.
+    </div>
+
+    <h2>Joint vs. Marginal vs. Conditional — Summary</h2>
+    <div class="formula-box">
+      $$\text{Joint proportion} = \frac{\text{cell count}}{\text{grand total}}$$
+      $$\text{Marginal proportion} = \frac{\text{row or column total}}{\text{grand total}}$$
+      $$\text{Conditional proportion} = \frac{\text{cell count}}{\text{row total (or column total)}}$$
+    </div>
+
+    <div class="warning">
+      <strong>AP Exam Warning:</strong> The AP exam frequently asks you to compute a specific conditional distribution. Read carefully — "given that the student is in 10th grade" means you divide by the 10th-grade row total, NOT the grand total.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Simpson's Paradox</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p><strong>Simpson's Paradox</strong> occurs when a trend that appears in the aggregated data reverses (or disappears) when the data are separated into subgroups. It is a striking reminder that association in a two-way table can be misleading if a lurking variable is present.</p>
+        <p><strong>Classic example:</strong> In the 1970s, UC Berkeley graduate admissions data showed that men were admitted at a higher overall rate than women (~44% vs ~35%). However, when the data were broken down by department, women were admitted at equal or higher rates in most departments. The paradox arose because women disproportionately applied to the most competitive departments (which had low admission rates for everyone).</p>
+        <p>The lurking variable was <em>department selectivity</em>. Once you condition on department, the apparent bias disappears. Simpson's Paradox warns us never to ignore potential confounding variables when interpreting two-way tables.</p>
+        <p>Mathematically, it is possible for:</p>
+        $$\frac{a_1}{b_1} < \frac{c_1}{d_1} \quad \text{and} \quad \frac{a_2}{b_2} < \frac{c_2}{d_2} \quad \text{yet} \quad \frac{a_1+a_2}{b_1+b_2} > \frac{c_1+c_2}{d_1+d_2}$$
+        <p>This happens when the larger proportions come from groups with very different denominator sizes.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A survey of 300 adults asked about their coffee preference (Regular or Decaf) and their commute type (Drive or Transit). The two-way table shows: Drive/Regular = 90, Drive/Decaf = 60, Transit/Regular = 90, Transit/Decaf = 60. What is the conditional proportion of Regular coffee drinkers among those who Drive?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.30</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.60</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.50</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.45</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The row total for Drive is $90 + 60 = 150$. The conditional proportion of Regular given Drive is $\frac{90}{150} = 0.60$. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          Using the same table from Problem 1, which of the following correctly describes the association between commute type and coffee preference?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> There is a strong positive association — drivers drink far more regular coffee.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> There is a negative association — transit riders prefer decaf more than drivers do.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> There is no association — the conditional distributions are identical for both commute types.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> There is a weak association — drivers slightly prefer regular coffee.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>For Drive: Regular = 60%, Decaf = 40%. For Transit: Regular = $\frac{90}{150}=60\%$, Decaf = 40%. The conditional distributions are <em>identical</em>, so the variables are not associated. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A researcher notices that when data from two hospitals are combined, Treatment A has a higher survival rate than Treatment B overall. However, when looking at each hospital separately, Treatment B has a higher survival rate at both hospitals. This situation is an example of:
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Simpson's Paradox</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Confounding due to a response bias</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> A marginal distribution error</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Non-response bias in the data collection</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>When a trend visible in subgroups reverses in the combined (aggregated) data, it is called Simpson's Paradox. The lurking variable here is which hospital each patient attended (the two hospitals likely have very different overall severity levels). Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../unit1/1-8-normal.html" class="nav-btn prev-btn">&larr; Previous: Normal Distributions</a>
+      <a href="2-2-scatterplots.html" class="nav-btn next-btn">Next: Scatterplots &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

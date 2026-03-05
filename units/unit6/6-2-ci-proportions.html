@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-2: Confidence Intervals for Proportions – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-2">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 · Lesson 2</span>
+      <h1>Confidence Intervals for Proportions</h1>
+      <p class="lesson-subtitle">How to estimate a population proportion with a quantified margin of uncertainty.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Check the three conditions required for a one-proportion z-interval</li>
+        <li>Construct a confidence interval for a population proportion using $\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$</li>
+        <li>Select the correct critical value $z^*$ for a given confidence level</li>
+        <li>Interpret a confidence interval correctly in context</li>
+        <li>Calculate the minimum sample size needed for a desired margin of error</li>
+        <li>Explain what affects the width of a confidence interval</li>
+        <li>Avoid common errors in CI interpretation</li>
+      </ul>
+    </section>
+
+    <h2>1. Setup: When Do We Use This?</h2>
+    <p>We use a <strong>one-proportion z-confidence interval</strong> whenever we want to estimate an unknown population proportion $p$ using sample data. The key variable is categorical (yes/no, success/failure), and we have one sample from one population.</p>
+
+    <h2>2. The Three Conditions</h2>
+    <p>Before computing any confidence interval, you must check three conditions. On the AP exam, <strong>you must state and verify all three explicitly</strong> — not just mention them.</p>
+
+    <div class="definition">
+      <strong>Condition 1: Random</strong>
+      <p>The sample must be a <strong>simple random sample (SRS)</strong> from the population of interest, or the data must come from a randomized experiment. This ensures the sample is representative and that the sample proportion is an unbiased estimator of $p$.</p>
+      <p><em>How to check:</em> The problem statement should say "randomly selected," "SRS," or describe a randomized process.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Condition 2: Normal (Large Counts)</strong>
+      <p>The sampling distribution of $\hat{p}$ must be approximately normal. We check this with the <strong>Large Counts Condition</strong>:</p>
+      $$n\hat{p} \geq 10 \quad \text{and} \quad n(1-\hat{p}) \geq 10$$
+      <p>This verifies that there are at least 10 expected successes and 10 expected failures in the sample.</p>
+      <p><em>Note:</em> For confidence intervals we use $\hat{p}$ (the sample proportion) because we do not know $p$.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Condition 3: Independent (10% Condition)</strong>
+      <p>Individual observations must be independent. If sampling without replacement (most surveys), we need:</p>
+      $$n \leq \frac{1}{10} \times N$$
+      <p>The sample size $n$ must be at most 10% of the population size $N$. This ensures that removing sampled individuals does not substantially change the probability structure.</p>
+    </div>
+
+    <div class="tip">
+      <strong>AP Exam shortcut:</strong> When you see "a random sample of [n] was selected from [large population]" — the 10% condition is almost certainly met as long as the population is much larger than the sample. State it clearly: "Since $n = 200$ is less than 10% of all U.S. adults, the 10% condition is met."
+    </div>
+
+    <h2>3. The Formula</h2>
+    <div class="formula-box">
+      <strong>One-Proportion z-Confidence Interval</strong>
+      $$\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
+      <p>Where:</p>
+      <ul>
+        <li>$\hat{p}$ = sample proportion (point estimate)</li>
+        <li>$z^*$ = critical value from the standard normal distribution</li>
+        <li>$n$ = sample size</li>
+        <li>$\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$ = standard error of $\hat{p}$</li>
+        <li>$z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$ = margin of error</li>
+      </ul>
+    </div>
+
+    <h2>4. Choosing $z^*$: Critical Values</h2>
+    <p>The critical value $z^*$ depends on the desired confidence level. It comes from the standard normal distribution and is chosen so that the middle C% of the distribution falls within $\pm z^*$.</p>
+
+    <div class="formula-box">
+      <strong>Common Critical Values</strong>
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.5em;border:1px solid #ddd;">Confidence Level</th>
+            <th style="padding:0.5em;border:1px solid #ddd;">$\alpha$</th>
+            <th style="padding:0.5em;border:1px solid #ddd;">$z^*$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">90%</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">0.10</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">1.645</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">95%</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">0.05</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">1.960</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">99%</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">0.01</td><td style="padding:0.5em;border:1px solid #ddd;text-align:center;">2.576</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> A survey of 400 randomly selected U.S. college students found that 252 had used an AI writing assistant at least once in the past month. Construct a 95% confidence interval for the true proportion of all U.S. college students who have used an AI writing assistant in the past month.
+      <br><br>
+      <strong>Step 1 — Identify:</strong> We have $n = 400$, $x = 252$ successes.<br>
+      $\hat{p} = 252/400 = 0.63$<br><br>
+      <strong>Step 2 — Check Conditions:</strong>
+      <ul>
+        <li><em>Random:</em> The problem states "randomly selected" — condition met.</li>
+        <li><em>Normal:</em> $n\hat{p} = 400(0.63) = 252 \geq 10$ ✓ and $n(1-\hat{p}) = 400(0.37) = 148 \geq 10$ ✓</li>
+        <li><em>Independent:</em> $n = 400$ is certainly less than 10% of all U.S. college students (millions) ✓</li>
+      </ul>
+      All conditions met. Proceed.<br><br>
+      <strong>Step 3 — Compute:</strong> For 95% confidence, $z^* = 1.960$.<br>
+      $$\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = 0.63 \pm 1.960\sqrt{\frac{0.63(0.37)}{400}}$$
+      $$= 0.63 \pm 1.960\sqrt{\frac{0.2331}{400}} = 0.63 \pm 1.960\sqrt{0.000583} = 0.63 \pm 1.960(0.02414)$$
+      $$= 0.63 \pm 0.0473$$
+      $$= (0.583,\ 0.677)$$
+      <br>
+      <strong>Step 4 — Interpret:</strong> We are 95% confident that the true proportion of all U.S. college students who have used an AI writing assistant in the past month is between <strong>0.583 and 0.677</strong> (between 58.3% and 67.7%).
+    </div>
+
+    <h2>6. Interpreting a Confidence Interval — The Correct Language</h2>
+    <p>Interpretation is one of the most heavily tested skills on the AP exam. Learn this template and use it every time:</p>
+
+    <div class="formula-box">
+      <strong>CI Interpretation Template</strong>
+      <p>"We are [C]% confident that the true [parameter in context] is between [lower bound] and [upper bound]."</p>
+    </div>
+
+    <div class="warning">
+      <strong>Common Errors — These will lose AP exam points:</strong>
+      <ul>
+        <li>"There is a 95% probability that the true proportion is between 0.583 and 0.677." — WRONG. The true proportion is fixed; this specific interval either contains it or not.</li>
+        <li>"95% of all college students use AI between 58.3% and 67.7% of the time." — WRONG. This confuses the parameter with individuals.</li>
+        <li>"95% of samples will fall in this interval." — WRONG. Future $\hat{p}$ values are not what the interval describes.</li>
+      </ul>
+    </div>
+
+    <h2>7. Margin of Error and Sample Size</h2>
+    <p>The <strong>margin of error</strong> $ME = z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$ controls the width of the interval. Wider = less precise. Narrower = more precise.</p>
+
+    <h3>What Affects the Width?</h3>
+    <ul>
+      <li><strong>Sample size $n$:</strong> Larger $n$ → smaller ME → narrower interval (more precise). To cut the ME in half, you need 4 times as many observations.</li>
+      <li><strong>Confidence level:</strong> Higher confidence (e.g., 99% vs 95%) → larger $z^*$ → wider interval. There is always a tradeoff between precision and confidence.</li>
+      <li><strong>$\hat{p}$ value:</strong> The ME is largest when $\hat{p} = 0.5$ (maximum variability). As $\hat{p}$ moves toward 0 or 1, the interval narrows.</li>
+    </ul>
+
+    <h3>Sample Size Calculation</h3>
+    <p>To find the sample size $n$ needed to achieve a desired margin of error $ME^*$ at confidence level $z^*$:</p>
+    <div class="formula-box">
+      $$n \geq \left(\frac{z^*}{ME^*}\right)^2 \hat{p}(1-\hat{p})$$
+      <p>If no prior estimate of $p$ is available, use $\hat{p} = 0.5$ (this gives the largest — most conservative — sample size).</p>
+    </div>
+
+    <div class="example">
+      <strong>Example — Sample Size:</strong> A pollster wants to estimate the proportion of voters supporting a candidate with a margin of error of at most 3 percentage points at 95% confidence. How many voters should be sampled? (No prior estimate of $p$ is available.)
+      <br><br>
+      Use $\hat{p} = 0.5$ (conservative), $z^* = 1.960$, $ME^* = 0.03$:
+      $$n \geq \left(\frac{1.960}{0.03}\right)^2(0.5)(0.5) = (65.33)^2(0.25) = 4268.4 \cdot 0.25 = 1067.1$$
+      Round up: $n \geq 1068$ voters.
+    </div>
+
+    <div class="tip">
+      <strong>Always round UP when computing required sample size.</strong> Rounding down would give an ME slightly larger than desired.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>What Does "95% Confident" Really Mean?</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>Imagine the true population proportion is $p = 0.60$ (we don't know this, but suppose it's true). If we took 100 different random samples of size $n = 400$ and computed a 95% CI from each, we would get 100 different intervals — all with different centers $\hat{p}$ and slightly different widths.</p>
+        <p>About <strong>95 of those 100 intervals</strong> would contain the true value $p = 0.60$. About 5 would not — they would miss entirely. We don't know which intervals "captured" $p$ and which did not, because we don't know $p$.</p>
+        <p>When we say "we are 95% confident that $p$ is in (0.583, 0.677)," we are saying: "we used a method that works (captures the true $p$) 95% of the time." It is a statement about the <em>reliability of our procedure</em>, not a probability statement about this specific interval.</p>
+        <p>This is a subtle but important distinction. The true $p$ is a fixed constant — it is not random. The interval we computed is what is random (it varies by sample). After the data are collected and the interval is computed, the randomness is gone — $p$ either is or is not in the interval.</p>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <p><strong>1.</strong> A random sample of 150 teenagers finds that 87 have a social media account. Which of the following is a 90% confidence interval for the true proportion of all teenagers with a social media account?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $0.58 \pm 1.960\sqrt{\frac{0.58(0.42)}{150}}$</button>
+          <button class="choice-btn" data-choice="B">B. $0.58 \pm 2.576\sqrt{\frac{0.58(0.42)}{150}}$</button>
+          <button class="choice-btn" data-choice="C">C. $0.58 \pm 1.645\sqrt{\frac{0.58(0.42)}{150}}$</button>
+          <button class="choice-btn" data-choice="D">D. $87 \pm 1.645\sqrt{\frac{87(63)}{150}}$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> First, $\hat{p} = 87/150 = 0.58$. For a 90% confidence interval, the critical value is $z^* = 1.645$. The formula uses $\hat{p}$ (not the raw count), so choice D is wrong. Choice A uses the 95% critical value and choice B uses the 99% critical value. Choice C correctly uses $z^* = 1.645$ with $\hat{p} = 0.58$.</p>
+          <p>The interval computes to: $0.58 \pm 1.645\sqrt{\frac{0.2436}{150}} = 0.58 \pm 1.645(0.0403) = 0.58 \pm 0.066 = (0.514,\ 0.646)$</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <p><strong>2.</strong> A researcher constructs a 95% confidence interval for the proportion of adults who exercise daily and gets (0.31, 0.45). Which of the following actions would produce a <em>narrower</em> interval if the same sample data were used?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Increasing the confidence level to 99%</button>
+          <button class="choice-btn" data-choice="B">B. Decreasing the confidence level to 90%</button>
+          <button class="choice-btn" data-choice="C">C. Increasing the sample proportion $\hat{p}$ toward 0.50</button>
+          <button class="choice-btn" data-choice="D">D. Using a larger $z^*$ critical value</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> A narrower interval means a smaller margin of error. The ME = $z^* \sqrt{\hat{p}(1-\hat{p})/n}$. To decrease ME, we need a smaller $z^*$. Decreasing the confidence level to 90% gives $z^* = 1.645$ instead of 1.960, producing a narrower interval. Choices A and D both increase $z^*$, widening the interval. Choice C would increase $\hat{p}(1-\hat{p})$ (since the current midpoint 0.38 is below 0.50), also widening the interval.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> A school principal wants to estimate the proportion of students who walk to school with a margin of error of no more than 4 percentage points at 95% confidence. The principal believes the proportion is around 0.30. What is the minimum sample size needed?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. 505</button>
+          <button class="choice-btn" data-choice="B">B. 601</button>
+          <button class="choice-btn" data-choice="C">C. 423</button>
+          <button class="choice-btn" data-choice="D">D. 1068</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> Using $\hat{p} = 0.30$, $z^* = 1.960$, $ME^* = 0.04$:</p>
+          $$n \geq \left(\frac{1.960}{0.04}\right)^2(0.30)(0.70) = (49)^2(0.21) = 2401 \times 0.21 = 504.2$$
+          <p>Round up to $n = 505$. Choice D (1068) would result from using $\hat{p} = 0.5$ (the conservative estimate). Since we have a prior estimate of $\hat{p} \approx 0.30$, we can use it and get a smaller required sample size.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="6-2">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="6-1-intro-inference.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Introduction to Inference</span></span>
+      </a>
+      <a href="6-3-ht-proportions.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Hypothesis Tests for Proportions</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

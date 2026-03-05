@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.2 Representing Categorical Data | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="1-2">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.2 Categorical Data</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 2</div>
+        <h1>Representing Categorical Data</h1>
+        <div class="lesson-meta"><span>20 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Create and interpret frequency and relative frequency tables</li>
+          <li>Read and construct bar charts and pie charts</li>
+          <li>Calculate and interpret marginal and conditional distributions from two-way tables</li>
+        </ul>
+      </div>
+
+      <h2>Frequency Tables</h2>
+      <p>A <strong>frequency table</strong> summarizes categorical data by listing each category and how often it appears.</p>
+      <p>A <strong>relative frequency table</strong> shows the proportion (or percent) of observations in each category.</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>A class of 30 students was asked their preferred type of music. Results:</p>
+        <table>
+          <thead><tr><th>Music Type</th><th>Frequency</th><th>Relative Frequency</th></tr></thead>
+          <tbody>
+            <tr><td>Pop</td><td>12</td><td>12/30 = 0.40 (40%)</td></tr>
+            <tr><td>Hip-Hop</td><td>9</td><td>9/30 = 0.30 (30%)</td></tr>
+            <tr><td>Rock</td><td>6</td><td>6/30 = 0.20 (20%)</td></tr>
+            <tr><td>Other</td><td>3</td><td>3/30 = 0.10 (10%)</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>30</strong></td><td><strong>1.00 (100%)</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Relative frequencies always sum to 1 (or 100%).</p>
+      </div>
+
+      <h2>Bar Charts</h2>
+      <p>A <strong>bar chart</strong> displays each category as a bar whose height represents either frequency or relative frequency.</p>
+      <ul>
+        <li>Bars are <em>separated</em> by gaps (unlike histograms)</li>
+        <li>Categories can appear in any order — but ordering by frequency (a <strong>Pareto chart</strong>) highlights the most common categories</li>
+        <li>Both frequency and relative frequency bar charts have identical shapes</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Bar chart vs. histogram:</strong> Bar charts have gaps between bars (categorical data); histograms have no gaps (quantitative data). Never confuse them!</div>
+      </div>
+
+      <h2>Pie Charts</h2>
+      <p>A <strong>pie chart</strong> displays relative frequency as slices of a circle. Each slice's angle = relative frequency × 360°.</p>
+      <div class="note">
+        <span class="note-icon">📌</span>
+        <div>Pie charts are most useful when you have only a few categories and want to show how they make up a whole. They're hard to read with many categories or very similar proportions. Bar charts are generally preferred in statistics.</div>
+      </div>
+
+      <h2>Two-Way Tables</h2>
+      <p>When we have data on <em>two</em> categorical variables simultaneously, we organize it in a <strong>two-way table</strong> (also called a contingency table).</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>100 students were asked: Do you play a sport? Do you play a musical instrument?</p>
+        <table>
+          <thead><tr><th></th><th>Plays sport</th><th>No sport</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Plays instrument</strong></td><td>20</td><td>30</td><td>50</td></tr>
+            <tr><td><strong>No instrument</strong></td><td>35</td><td>15</td><td>50</td></tr>
+            <tr><td><strong>Total</strong></td><td>55</td><td>45</td><td>100</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Marginal Distribution</h3>
+      <p>The <strong>marginal distribution</strong> of a variable is the distribution of just that variable, found in the totals row or column. It "ignores" the other variable.</p>
+
+      <div class="example">
+        <div class="example-label">Marginal distributions from the table above</div>
+        <p><strong>Plays sport:</strong> 55/100 = 55% yes, 45% no<br>
+        <strong>Plays instrument:</strong> 50/100 = 50% yes, 50% no</p>
+      </div>
+
+      <h3>Conditional Distribution</h3>
+      <p>A <strong>conditional distribution</strong> shows the distribution of one variable <em>given</em> a particular value of another variable. We calculate it by dividing by the appropriate row or column total.</p>
+
+      <div class="example">
+        <div class="example-label">Conditional distribution of instrument-playing given sport</div>
+        <p>Among students who play a sport (column total = 55):</p>
+        <ul>
+          <li>Plays instrument: 20/55 ≈ 36.4%</li>
+          <li>No instrument: 35/55 ≈ 63.6%</li>
+        </ul>
+        <p>Among students who don't play a sport (column total = 45):</p>
+        <ul>
+          <li>Plays instrument: 30/45 ≈ 66.7%</li>
+          <li>No instrument: 15/45 ≈ 33.3%</li>
+        </ul>
+        <p>Comparing these conditional distributions tells us whether the two variables are <em>associated</em>. They look different, which suggests an association: students who play sports are less likely to play instruments.</p>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Association vs. Causation in Two-Way Tables</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>When two categorical variables show different conditional distributions, we say there is an <strong>association</strong> between them. However, association does <em>not</em> imply causation.</p>
+          <p>There could be a <strong>confounding variable</strong> — a third variable that affects both. For example, time availability could explain both sport and instrument participation.</p>
+          <p>Association in observational data never proves causation. Only well-designed experiments can establish cause-and-effect (Unit 3).</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">A survey of 200 students found that 80 prefer reading, 60 prefer gaming, 40 prefer sports, and 20 prefer other activities. What is the relative frequency for "gaming"?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 60</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.40</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.30</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.60</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — 0.30.</strong> Relative frequency = 60/200 = 0.30 (30%).</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">Use the two-way table below. What percent of students who own a pet also own a car?
+          <br><br>
+          <table style="max-width:350px">
+            <thead><tr><th></th><th>Own car</th><th>No car</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Own pet</td><td>40</td><td>60</td><td>100</td></tr>
+              <tr><td>No pet</td><td>30</td><td>70</td><td>100</td></tr>
+              <tr><td>Total</td><td>70</td><td>130</td><td>200</td></tr>
+            </tbody>
+          </table></div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 20%</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 40%</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 35%</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 57%</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B — 40%.</strong> Among students who own a pet (row total = 100), 40 own a car. Conditional probability = 40/100 = 40%.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="D">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">The <em>marginal distribution</em> of car ownership from the table above is:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 40% own car, 60% no car (among pet owners)</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 30% own car, 70% no car (among non-pet owners)</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 50% own car, 50% no car</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 35% own car, 65% no car (using all 200 students)</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>D.</strong> The marginal distribution uses the totals row: 70/200 = 35% own a car, 130/200 = 65% do not. Marginal distributions ignore the other variable.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-1-intro.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Introduction to Statistics</span></span>
+        </a>
+        <a href="1-3-quantitative-data.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Representing Quantitative Data</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-6 Two-Proportion Inference | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-6">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6 &mdash; Inference for Proportions</span>
+      <h1>Lesson 6-6: Two-Proportion Inference</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>State and check conditions for a two-proportion z-test and confidence interval.</li>
+        <li>Construct and interpret a confidence interval for $p_1 - p_2$.</li>
+        <li>Calculate and interpret the test statistic for a two-proportion z-test using the pooled proportion.</li>
+        <li>Write conclusions in context.</li>
+      </ul>
+    </div>
+
+    <h2>Setting: Comparing Two Proportions</h2>
+    <p>We often want to compare the proportions of success in two populations or under two treatments. For example: Does the proportion who support a policy differ between men and women? Does a new drug cure more patients than the standard drug?</p>
+
+    <p>We have two independent samples: sample 1 of size $n_1$ from population 1 with true proportion $p_1$, and sample 2 of size $n_2$ from population 2 with true proportion $p_2$.</p>
+
+    <h2>Conditions</h2>
+    <ul>
+      <li><strong>Random:</strong> Both samples are independent random samples (or randomly assigned groups in an experiment).</li>
+      <li><strong>Independence:</strong> The 10% condition: $n_1 \leq 0.10 N_1$ and $n_2 \leq 0.10 N_2$. (Or, if experimental, randomization handles this.)</li>
+      <li><strong>Normal (Success-Failure):</strong> For CI: $n_1\hat{p}_1 \geq 10$, $n_1(1-\hat{p}_1) \geq 10$, $n_2\hat{p}_2 \geq 10$, $n_2(1-\hat{p}_2) \geq 10$.<br>
+      For test: Use pooled $\hat{p}_c$: $n_1\hat{p}_c \geq 10$, $n_1(1-\hat{p}_c) \geq 10$, $n_2\hat{p}_c \geq 10$, $n_2(1-\hat{p}_c) \geq 10$.</li>
+    </ul>
+
+    <h2>Two-Proportion Confidence Interval</h2>
+
+    <div class="formula-box">
+      A $C\%$ confidence interval for $p_1 - p_2$:
+      $$(\hat{p}_1 - \hat{p}_2) \pm z^* \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$$
+      where $z^*$ is the critical value from the standard Normal for confidence level $C$.
+    </div>
+
+    <div class="tip">
+      <strong>Critical values:</strong> $z^* = 1.645$ for 90%, $z^* = 1.960$ for 95%, $z^* = 2.576$ for 99%.
+    </div>
+
+    <div class="example">
+      <strong>Example — CI:</strong> In a survey, 48 of 120 adults in City A support a tax increase ($\hat{p}_1 = 0.40$), and 60 of 150 adults in City B support it ($\hat{p}_2 = 0.40$). Construct a 95% CI for the difference $p_1 - p_2$.
+
+      <em>Conditions:</em> Random ✓ (stated random sample), 10% condition ✓ (cities are large), Success-failure: $120(0.4)=48\geq10$ ✓, $120(0.6)=72\geq10$ ✓, $150(0.4)=60\geq10$ ✓, $150(0.6)=90\geq10$ ✓.
+
+      $$\hat{p}_1 - \hat{p}_2 = 0.40 - 0.40 = 0.00$$
+      $$SE = \sqrt{\frac{0.4(0.6)}{120} + \frac{0.4(0.6)}{150}} = \sqrt{0.002 + 0.0016} = \sqrt{0.0036} = 0.060$$
+      $$\text{CI: } 0.00 \pm 1.96(0.060) = 0.00 \pm 0.118 = (-0.118,\ 0.118)$$
+
+      <em>Interpret:</em> We are 95% confident that the true difference in proportions supporting the tax increase (City A minus City B) is between $-11.8\%$ and $+11.8\%$. Since 0 is in the interval, there is no convincing evidence of a difference.
+    </div>
+
+    <h2>Two-Proportion z-Test</h2>
+
+    <p>To test $H_0: p_1 = p_2$ (or equivalently $p_1 - p_2 = 0$), we use a <strong>pooled proportion</strong> because under $H_0$ the two populations share the same proportion.</p>
+
+    <div class="formula-box">
+      <strong>Pooled proportion:</strong>
+      $$\hat{p}_c = \frac{X_1 + X_2}{n_1 + n_2}$$
+      where $X_1 = n_1\hat{p}_1$ and $X_2 = n_2\hat{p}_2$ are the counts of successes.
+
+      <strong>Test statistic:</strong>
+      $$z = \frac{(\hat{p}_1 - \hat{p}_2) - 0}{\sqrt{\hat{p}_c(1-\hat{p}_c)\!\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}$$
+
+      Under $H_0$, this statistic follows a standard Normal distribution (approximately).
+    </div>
+
+    <div class="example">
+      <strong>Example — Test:</strong> A doctor randomly assigns 80 patients to Drug A and 80 patients to Drug B. 52 of Drug A patients recovered; 44 of Drug B patients recovered. Test $H_0: p_A = p_B$ vs $H_a: p_A \neq p_B$ at $\alpha = 0.05$.
+
+      $\hat{p}_A = 52/80 = 0.65$, $\hat{p}_B = 44/80 = 0.55$.
+
+      <em>Pooled:</em> $\hat{p}_c = \frac{52+44}{80+80} = \frac{96}{160} = 0.60$.
+
+      <em>Conditions:</em> Random assignment ✓, Pooled success-failure: $80(0.6)=48\geq10$ ✓, $80(0.4)=32\geq10$ ✓ (both groups).
+
+      $$z = \frac{0.65 - 0.55}{\sqrt{0.60(0.40)\!\left(\frac{1}{80}+\frac{1}{80}\right)}} = \frac{0.10}{\sqrt{0.24 \times 0.025}} = \frac{0.10}{\sqrt{0.006}} = \frac{0.10}{0.0775} \approx 1.29$$
+
+      $p$-value $= 2P(z > 1.29) = 2(0.0985) = 0.197$.
+
+      <em>Conclusion:</em> Since $p\text{-value} = 0.197 > \alpha = 0.05$, we fail to reject $H_0$. There is insufficient evidence to conclude that the recovery rates differ between Drug A and Drug B.
+    </div>
+
+    <div class="warning">
+      <strong>CI vs. Test — which SE to use?</strong>
+      <ul>
+        <li>For confidence intervals: use the <em>unpooled</em> SE with separate $\hat{p}_1$ and $\hat{p}_2$.</li>
+        <li>For significance tests: use the <em>pooled</em> SE with $\hat{p}_c$, because under $H_0$ we assume $p_1 = p_2$.</li>
+      </ul>
+      This is a common source of confusion. The distinction is logical: when testing whether the two proportions are equal, it makes sense to pool them into one estimate under the null hypothesis.
+    </div>
+
+    <h2>Interpreting Results</h2>
+    <p>When writing a conclusion for a two-proportion test or CI, always:</p>
+    <ul>
+      <li>State whether you reject or fail to reject $H_0$.</li>
+      <li>Link to the $p$-value (or CI) compared to $\alpha$.</li>
+      <li>Use context — name the populations and the variable.</li>
+      <li>Avoid causal language unless data came from a randomized experiment.</li>
+    </ul>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Why Pool for Tests but Not for CIs?</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>The rationale for pooling in significance tests is based on what we assume under the null hypothesis:</p>
+        <p><strong>In the test:</strong> $H_0$ claims $p_1 = p_2 = p$ (some common value). If we believe this, we should use all available data to estimate $p$ as well as possible. Pooling gives a better estimate of this common $p$ than either $\hat{p}_1$ or $\hat{p}_2$ alone. The pooled $\hat{p}_c$ is the maximum likelihood estimator of $p$ under $H_0$.</p>
+        <p><strong>In the CI:</strong> We make no assumption about whether $p_1$ equals $p_2$. We are trying to estimate $p_1 - p_2$, and we separately estimate each proportion. Pooling would be incorrect here because we are NOT assuming $p_1 = p_2$.</p>
+        <p>This distinction appears on the AP exam. The scoring rubric specifically checks whether you used the correct SE formula (pooled for test, unpooled for CI).</p>
+        <p>Note: Some textbooks and software use the unpooled SE even for tests (when $H_0$ is $p_1 - p_2 = d_0$ with $d_0 \neq 0$), since in that case $p_1 \neq p_2$ even under $H_0$. For AP Statistics, pooling is only used when $H_0: p_1 = p_2$.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          In a study on seat belt use, 240 of 400 drivers observed in State A were wearing seat belts ($\hat{p}_1 = 0.60$), and 180 of 300 drivers in State B were wearing seat belts ($\hat{p}_2 = 0.60$). What is the pooled proportion $\hat{p}_c$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.58</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.60</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.62</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.50</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$\hat{p}_c = \frac{240+180}{400+300} = \frac{420}{700} = 0.60$. In this case, both sample proportions are equal, so the pooled proportion equals each individual proportion. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          A 95% confidence interval for $p_1 - p_2$ is $(0.03,\; 0.17)$. Based on this interval, which conclusion is best supported?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> There is no evidence of a difference between $p_1$ and $p_2$ at the 5% level.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The difference $p_1 - p_2$ is exactly 0.10.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> There is convincing evidence at the 5% level that $p_1 > p_2$, because the entire interval is above 0.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> We are 95% confident that $p_1 = 0.10$ and $p_2 = 0.00$.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The interval $(0.03, 0.17)$ does not contain 0, which means all plausible values for $p_1 - p_2$ are positive. This is equivalent to a two-sided test rejecting $H_0: p_1 = p_2$ at $\alpha = 0.05$. Since the entire interval is above 0, we have convincing evidence that $p_1 > p_2$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          When conducting a two-proportion z-test for $H_0: p_1 = p_2$, which standard error formula is correct?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $SE = \sqrt{\hat{p}_c(1-\hat{p}_c)\!\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}$ where $\hat{p}_c = \dfrac{X_1+X_2}{n_1+n_2}$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $SE = \sqrt{\dfrac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \dfrac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $SE = \dfrac{\hat{p}_1 + \hat{p}_2}{2} \cdot \dfrac{1}{\sqrt{n_1 + n_2}}$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $SE = \sqrt{\dfrac{p_1(1-p_1)}{n_1} + \dfrac{p_2(1-p_2)}{n_2}}$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>For a significance test with $H_0: p_1 = p_2$, we pool the data to estimate the common proportion $\hat{p}_c$, then use the pooled SE in the denominator. Option B is the SE for a confidence interval (unpooled). Option D uses unknown true parameters (not usable in practice). Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="6-5-power.html" class="nav-btn prev-btn">&larr; Previous: Power of a Test</a>
+      <a href="../unit7/index.html" class="nav-btn next-btn">Next: Unit 7 &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

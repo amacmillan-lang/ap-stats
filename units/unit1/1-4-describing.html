@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.4 Describing Distributions | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="1-4">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.4 Describing Distributions</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 4</div>
+        <h1>Describing Distributions (SOCS)</h1>
+        <div class="lesson-meta"><span>20 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Describe distributions using Shape, Outliers, Center, and Spread (SOCS)</li>
+          <li>Identify and describe symmetric, skewed, and bimodal distributions</li>
+          <li>Identify potential outliers by visual inspection</li>
+          <li>Compare two distributions using SOCS language</li>
+        </ul>
+      </div>
+
+      <h2>The SOCS Framework</h2>
+      <p>Every time you describe a distribution on the AP exam, use <strong>SOCS</strong>:</p>
+
+      <div class="formula-box">
+        <div class="formula-label">SOCS — Always describe distributions in context</div>
+        <div class="formula" style="font-size:1.3rem">
+          <strong>S</strong>hape &nbsp;·&nbsp; <strong>O</strong>utliers &nbsp;·&nbsp; <strong>C</strong>enter &nbsp;·&nbsp; <strong>S</strong>pread
+        </div>
+      </div>
+
+      <div class="warning">
+        <span class="warn-icon">⚠️</span>
+        <div><strong>AP Exam tip:</strong> Always describe distributions <em>in context</em>. Don't just say "the distribution is right-skewed" — say "the distribution of household incomes is right-skewed, with most incomes below $100K but a few very high earners creating a long tail to the right."</div>
+      </div>
+
+      <h2>Shape</h2>
+      <p>Describe the overall pattern:</p>
+
+      <h3>Symmetric</h3>
+      <p>The left and right halves are approximately mirror images. If you fold the histogram in half, it matches up.</p>
+
+      <h3>Skewed Right (Positively Skewed)</h3>
+      <p>The tail extends to the <em>right</em>. Most values are on the left, but a few large values pull the distribution out to the right. Skewness is in the direction of the tail, not the bulk.</p>
+
+      <div class="example">
+        <div class="example-label">Real-world examples of right-skewed distributions</div>
+        <ul>
+          <li>Household incomes (most earn moderate amounts; a few earn millions)</li>
+          <li>Prices of houses (most homes are affordable; a few are mansions)</li>
+          <li>Number of social media followers</li>
+        </ul>
+      </div>
+
+      <h3>Skewed Left (Negatively Skewed)</h3>
+      <p>The tail extends to the <em>left</em>. Most values are high, but a few small values pull the distribution to the left.</p>
+
+      <div class="example">
+        <div class="example-label">Real-world examples of left-skewed distributions</div>
+        <ul>
+          <li>Age at death (most people die in old age; a few die young)</li>
+          <li>Exam scores on an easy test (most students score near 100; a few score very low)</li>
+        </ul>
+      </div>
+
+      <h3>Unimodal, Bimodal, Multimodal</h3>
+      <p>The <strong>mode</strong> is the most frequent value. A <strong>unimodal</strong> distribution has one peak, a <strong>bimodal</strong> distribution has two peaks, etc.</p>
+      <p>Bimodal distributions often suggest two distinct groups in the data (e.g., heights of men and women combined).</p>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Also look for:</strong> uniform distributions (roughly flat, no clear peak) and approximately normal (bell-shaped) distributions.</div>
+      </div>
+
+      <h2>Outliers</h2>
+      <p>An <strong>outlier</strong> is a data value that stands apart from the bulk of the distribution. Always note outliers when describing a distribution.</p>
+      <p>When you see potential outliers, ask: Is this a data entry error? Or a genuinely unusual observation? Outliers can have a large impact on summary statistics.</p>
+      <p>The formal rule for outliers (using IQR) is covered in Lesson 1.7. For now, identify them visually.</p>
+
+      <h2>Center</h2>
+      <p>The center is a typical or representative value. The two main measures are:</p>
+      <ul>
+        <li><strong>Mean</strong> — the arithmetic average (covered in detail in Lesson 1.5)</li>
+        <li><strong>Median</strong> — the middle value (covered in Lesson 1.5)</li>
+      </ul>
+      <p>When describing shape, give a rough sense of center: "The distribution is centered around 25" or "The typical exam score is about 78."</p>
+
+      <h2>Spread</h2>
+      <p>Spread describes how much variability there is. More formally:</p>
+      <ul>
+        <li><strong>Range</strong> — max minus min (very rough)</li>
+        <li><strong>IQR</strong> — interquartile range (Lesson 1.6)</li>
+        <li><strong>Standard deviation</strong> — average distance from the mean (Lesson 1.6)</li>
+      </ul>
+
+      <h2>Comparing Distributions</h2>
+      <p>When comparing two distributions (very common on AP FRQs), address each SOCS component for both distributions, using <em>comparative language</em>.</p>
+
+      <div class="example">
+        <div class="example-label">Example comparison</div>
+        <p><em>"The distribution of test scores for Period 1 is roughly symmetric and unimodal, while Period 2's distribution is right-skewed. There are no apparent outliers in either class. The center for Period 1 (approximately 78) is higher than for Period 2 (approximately 72), indicating that Period 1 students scored higher on average. Period 1's scores are also less spread out (range of about 30 points) compared to Period 2 (range of about 45 points), suggesting more consistent performance."</em></p>
+      </div>
+
+      <div class="warning">
+        <span class="warn-icon">⚠️</span>
+        <div><strong>Common mistake:</strong> Saying "the distribution is skewed to the left because the data is on the right." Remember: skew is named for the <em>tail</em> direction, not where the bulk of the data is.</div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Why does skew direction matter for mean vs. median?</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>The mean is <em>sensitive to outliers</em> because it uses the actual values of all data points. The median is <em>resistant</em> because it only uses the middle rank.</p>
+          <p>In a right-skewed distribution, the extreme high values pull the mean to the right (making it larger than the median). So: <strong>right-skewed → mean > median</strong>.</p>
+          <p>In a left-skewed distribution: <strong>left-skewed → mean &lt; median</strong>.</p>
+          <p>In a symmetric distribution: <strong>mean ≈ median</strong>.</p>
+          <p>This is why household income is usually reported as <em>median</em> income — the mean is inflated by billionaires.</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">A distribution of salaries at a company has mean = $85,000 and median = $65,000. This suggests the distribution is:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Symmetric</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Right-skewed</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Left-skewed</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Bimodal</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B — Right-skewed.</strong> Mean > median (85K > 65K) indicates right skew. A few very high salaries pull the mean above the median.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">Which measure of center is most appropriate for a right-skewed distribution with outliers?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Mean</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Mode</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Median</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Range</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — Median.</strong> The median is resistant to outliers and skew. The mean gets pulled toward the outliers, giving a misleading picture of the "typical" value. For skewed distributions or those with outliers, always use the median to describe center.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">A histogram of exam scores shows two peaks: one near 60 and one near 90. This is best described as:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Bimodal</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Right-skewed</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Symmetric</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Left-skewed</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A — Bimodal.</strong> Two distinct peaks suggest two groups in the data (e.g., students who studied and students who didn't). A bimodal distribution cannot be properly summarized by a single mean or median.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-3-quantitative-data.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Representing Quantitative Data</span></span>
+        </a>
+        <a href="1-5-center.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Measures of Center</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

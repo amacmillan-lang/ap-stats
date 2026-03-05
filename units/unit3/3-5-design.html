@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3-5: Principles of Experimental Design – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="3-5">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 3</a>
+        <span>›</span>
+        <span>Principles of Experimental Design</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 3 · Lesson 5</div>
+      <h1>Principles of Experimental Design</h1>
+      <p>Different experimental designs serve different purposes. The completely randomized design is the baseline; block designs and matched pairs control for known sources of variability to yield more precise results.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Describe and diagram a completely randomized design (CRD)</li>
+        <li>Explain when and why a randomized block design is preferable</li>
+        <li>Describe a matched pairs design and identify when it is appropriate</li>
+        <li>Identify the experimental units, treatments, and response variable in a described experiment</li>
+      </ul>
+    </div>
+
+    <h2>Key Terminology</h2>
+    <div class="definition">
+      <strong>Experimental Unit (Subject):</strong> The individual persons, animals, plants, or objects to which treatments are applied.
+    </div>
+    <div class="definition">
+      <strong>Treatment:</strong> A specific condition applied to the experimental units. An experiment may have multiple treatment levels (e.g., low dose, medium dose, high dose, placebo).
+    </div>
+    <div class="definition">
+      <strong>Factor:</strong> An explanatory variable that is deliberately manipulated in the experiment. An experiment may have one or more factors.
+    </div>
+
+    <h2>Completely Randomized Design (CRD)</h2>
+
+    <div class="definition">
+      <strong>Completely Randomized Design (CRD):</strong> All experimental units are randomly assigned to treatment groups, with no restrictions on which unit can receive which treatment. This is the simplest form of experimental design.
+    </div>
+
+    <div class="example">
+      <strong>Example: CRD Diagram</strong>
+      <p>Researchers want to test whether a new fertilizer improves tomato yield. They have 30 tomato plants.</p>
+
+      <div style="font-family: monospace; background: #f8f8f8; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; overflow-x: auto;">
+        <pre>
+  30 Tomato Plants
+        |
+        | Random Assignment
+        |
+   _____|_____
+  |           |
+  v           v
+Group 1     Group 2
+(n=15)      (n=15)
+New         Standard
+Fertilizer  Fertilizer
+  |           |
+  |___________|
+        |
+        v
+  Compare Tomato Yield
+        </pre>
+      </div>
+
+      <p>The random assignment is done by, for example, numbering all 30 plants 1–30 and using a random number generator to assign 15 to Group 1 (new fertilizer) and the remaining 15 to Group 2 (standard fertilizer).</p>
+    </div>
+
+    <div class="tip">
+      <strong>When to use CRD:</strong> When the experimental units are relatively homogeneous (similar to each other) before treatment. If units are quite variable, a block design may be more powerful.
+    </div>
+
+    <h2>Randomized Block Design</h2>
+
+    <div class="definition">
+      <strong>Block:</strong> A group of experimental units that are similar in some way that is expected to affect the response variable. By grouping similar units together into blocks and then randomly assigning treatments <em>within</em> each block, we control for the variability due to the blocking variable.
+    </div>
+
+    <div class="definition">
+      <strong>Randomized Block Design:</strong> Experimental units are first grouped into blocks based on a characteristic related to the response. Then, within each block, units are randomly assigned to treatments. This removes block-to-block variability from the comparison of treatments.
+    </div>
+
+    <div class="example">
+      <strong>Example: Randomized Block Design Diagram</strong>
+      <p>An agriculture researcher wants to compare three types of corn seed (A, B, C) but suspects that soil type (sandy vs. clay) will affect yield. She uses soil type as a blocking variable.</p>
+
+      <div style="font-family: monospace; background: #f8f8f8; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; overflow-x: auto;">
+        <pre>
+  60 Plots of Land
+        |
+        | Group by Soil Type
+        |
+   _____|_____
+  |           |
+  v           v
+Block 1:    Block 2:
+Sandy Soil  Clay Soil
+(30 plots)  (30 plots)
+  |           |
+  | Random    | Random
+  | Assign    | Assign
+  |           |
+A(10) B(10) C(10)   A(10) B(10) C(10)
+  |           |
+  |___________|
+        |
+        v
+  Compare Corn Yield
+  (within and across blocks)
+        </pre>
+      </div>
+
+      <p>By blocking on soil type, we ensure each seed type is compared in both soil types. Any differences in yield due to soil type are accounted for, making our comparison of seed types more precise.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Why block?</strong> Blocking reduces variability within treatment groups by controlling for a known source of variation. This makes it easier to detect real treatment differences. Think of it like stratified sampling, but for experiments instead of surveys.
+    </div>
+
+    <h2>Matched Pairs Design</h2>
+
+    <div class="definition">
+      <strong>Matched Pairs Design:</strong> A special case of a block design where the block size is 2. Each "pair" consists of either:
+      <ul>
+        <li>Two subjects that are matched based on similar characteristics (e.g., twins, or two patients with similar medical histories), with one receiving each treatment; or</li>
+        <li>A single subject who receives <em>both</em> treatments in a random order (each subject serves as their own control).</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <strong>Example 1: Matched Subjects</strong>
+      <p>A pharmaceutical company wants to compare two sleep aids. They recruit 20 pairs of identical twins. Within each pair, one twin is randomly assigned to Drug A and the other to Drug B. Because twins are genetically identical, genetic differences cannot confound the comparison.</p>
+    </div>
+
+    <div class="example">
+      <strong>Example 2: Each Subject Receives Both Treatments</strong>
+      <p>A shoe company tests two sole materials for wear resistance. They have 15 volunteers each wear one shoe with Material A on the left foot and Material B on the right foot (or vice versa, determined by random assignment per person). After 3 months, wear on each sole is measured. The person's activity level and gait are held constant — each subject is their own control.</p>
+
+      <div style="font-family: monospace; background: #f8f8f8; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; overflow-x: auto;">
+        <pre>
+  15 Volunteers
+  (each person is a matched pair)
+        |
+        | Random Assignment of foot
+        |
+  Person 1: Left=A, Right=B
+  Person 2: Left=B, Right=A
+  ...
+  Person 15: Left=A, Right=B
+        |
+        v
+  Compare wear: A vs. B
+  (using the difference in wear for each person)
+        </pre>
+      </div>
+    </div>
+
+    <div class="tip">
+      Matched pairs is particularly powerful because it removes all between-subject variability. When analyzing matched pairs data, we work with the <em>differences</em> in measurements for each pair, not the raw measurements.
+    </div>
+
+    <div class="warning">
+      <strong>Watch for carry-over effects</strong> when a single subject receives both treatments in sequence. The first treatment may affect the subject's response to the second treatment. A <em>washout period</em> between treatments helps reduce this problem.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> A researcher wants to test three different teaching methods (A, B, C) on 90 students. The students come from two different schools — a rural school (40 students) and an urban school (50 students). The researcher suspects that the school setting will affect learning outcomes. What is the most appropriate design?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Completely randomized design: randomly assign all 90 students to the three methods</button>
+          <button class="choice-btn" data-choice="B">B. Randomized block design: block on school type, then randomly assign methods within each school</button>
+          <button class="choice-btn" data-choice="C">C. Matched pairs design: match each rural student with an urban student</button>
+          <button class="choice-btn" data-choice="D">D. Observational study: observe which method each student prefers</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>Since the researcher suspects school type will affect outcomes, school type should be used as a blocking variable. Within the rural school (40 students), randomly assign approximately 13-14 students to each of the 3 methods. Within the urban school (50 students), randomly assign approximately 16-17 students to each method. This ensures each method is compared in both school settings and removes school-to-school variation from the treatment comparison.</p>
+          <p>A CRD (choice A) would work but is less efficient because it doesn't control for the school effect. Matched pairs (choice C) is designed for two treatments, not three. An observational study (choice D) involves no random assignment and cannot establish causation.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> A dermatologist wants to compare two acne creams. She recruits 25 patients with acne on both sides of their face. Each patient applies Cream A to one side and Cream B to the other side (side is randomly determined for each patient). After 8 weeks, improvement is measured on each side. What design is this?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Completely randomized design</button>
+          <button class="choice-btn" data-choice="B">B. Stratified random sample</button>
+          <button class="choice-btn" data-choice="C">C. Matched pairs design</button>
+          <button class="choice-btn" data-choice="D">D. Randomized block design with 25 blocks</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>This is a matched pairs design. Each patient's two sides of their face form a matched pair — they share the same skin type, genetics, environment, and care routine, controlling for all these potential confounding factors. The only difference is which cream is applied, making any difference in outcome attributable to the cream. Choice D is technically a correct alternative description (it is a block design with each person as a block of size 2), but matched pairs is the more specific and appropriate term.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> In an experiment testing a new cholesterol-lowering drug, 200 patients are recruited. Half are randomly assigned to receive the drug and half to receive a placebo. The doctors measuring patients' cholesterol do not know which patients received which treatment. The patients do know which group they are in. What type of design is this?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Double-blind completely randomized design</button>
+          <button class="choice-btn" data-choice="B">B. Matched pairs design</button>
+          <button class="choice-btn" data-choice="C">C. Observational study with a control group</button>
+          <button class="choice-btn" data-choice="D">D. Single-blind completely randomized design</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>This is a single-blind CRD. It is a <em>completely randomized design</em> because 200 subjects are randomly assigned to two treatments with no blocking. It is <em>single-blind</em> because only the patients are blinded (doctors know, patients don't — wait, re-reading: doctors don't know, patients do). Either way, only one group (patients OR doctors) is blinded, so this is single-blind. A double-blind design requires that <em>both</em> patients <em>and</em> the measuring researchers be unaware of treatment assignment. Here the patients know their assignment, which means patient behavior could still be affected by knowing they received the real drug (or placebo), introducing response bias — but the cholesterol measurement itself is objective and the blinded doctors reduce measurement bias.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="3-5">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="3-4-experiments.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Observational Studies vs. Experiments</span></span>
+      </a>
+      <a href="../unit4/index.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Unit 4: Probability</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

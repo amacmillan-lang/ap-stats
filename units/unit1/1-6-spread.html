@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.6 Measures of Spread | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body data-lesson="1-6">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.6 Measures of Spread</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 6</div>
+        <h1>Measures of Spread</h1>
+        <div class="lesson-meta"><span>25 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Calculate and interpret the range, IQR, variance, and standard deviation</li>
+          <li>Find quartiles and the five-number summary</li>
+          <li>Understand which measures of spread pair with which measures of center</li>
+          <li>Explain how spread is affected by outliers and transformations</li>
+        </ul>
+      </div>
+
+      <h2>Range</h2>
+      <p>The <strong>range</strong> is the simplest measure of spread: maximum minus minimum.</p>
+      <div class="formula-box">
+        <div class="formula-label">Range</div>
+        <div class="formula">Range = Max − Min</div>
+      </div>
+      <p>Range is easy to compute but uses only two values, so it's very sensitive to outliers. It gives a rough sense of total spread but not much about the typical spread.</p>
+
+      <h2>Quartiles and IQR</h2>
+      <p>The <strong>quartiles</strong> divide the ordered data into four equal parts:</p>
+      <ul>
+        <li><strong>Q1 (first quartile)</strong> = 25th percentile — median of the lower half</li>
+        <li><strong>Q2</strong> = median (50th percentile)</li>
+        <li><strong>Q3 (third quartile)</strong> = 75th percentile — median of the upper half</li>
+      </ul>
+
+      <div class="formula-box">
+        <div class="formula-label">Interquartile Range (IQR)</div>
+        <div class="formula">IQR = Q3 − Q1</div>
+      </div>
+
+      <p>The IQR measures the spread of the middle 50% of the data. It is <strong>resistant</strong> to outliers (just like the median) because it ignores the extreme values.</p>
+
+      <div class="example">
+        <div class="example-label">Example — Finding quartiles</div>
+        <p>Data (sorted): 2, 5, 7, 8, 10, 12, 14, 18, 20 &nbsp;(n = 9)</p>
+        <p>Median (Q2) = 10 (5th value)</p>
+        <p>Lower half: 2, 5, 7, 8 → Q1 = (5+7)/2 = <strong>6</strong></p>
+        <p>Upper half: 12, 14, 18, 20 → Q3 = (14+18)/2 = <strong>16</strong></p>
+        <p>IQR = 16 − 6 = <strong>10</strong></p>
+      </div>
+
+      <div class="warning">
+        <span class="warn-icon">⚠️</span>
+        <div><strong>Quartile conventions differ!</strong> The AP exam uses the "split at the median" method shown above. Your calculator may use a slightly different method. Minor differences are acceptable — just be consistent.</div>
+      </div>
+
+      <h2>Five-Number Summary</h2>
+      <p>The five-number summary concisely describes a distribution:</p>
+      <div class="formula-box">
+        <div class="formula-label">Five-Number Summary</div>
+        <div class="formula">Min &nbsp;·&nbsp; Q1 &nbsp;·&nbsp; Median &nbsp;·&nbsp; Q3 &nbsp;·&nbsp; Max</div>
+      </div>
+      <p>It is used to construct <strong>boxplots</strong> (Lesson 1.7).</p>
+
+      <h2>Standard Deviation</h2>
+      <p>The <strong>standard deviation</strong> measures the typical distance of data values from the mean. It's the most important measure of spread in statistics.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Sample standard deviation (s) — use this for data</div>
+        <div class="formula">
+          $$s = \sqrt{\frac{\sum(x_i - \bar{x})^2}{n-1}}$$
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Population standard deviation (σ) — theoretical, divides by N</div>
+        <div class="formula">
+          $$\sigma = \sqrt{\frac{\sum(x_i - \mu)^2}{N}}$$
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Computing standard deviation step by step</div>
+        <p>Data: 2, 4, 6 &nbsp;&nbsp; Mean = 4</p>
+        <table>
+          <thead><tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>2 − 4 = −2</td><td>4</td></tr>
+            <tr><td>4</td><td>4 − 4 = 0</td><td>0</td></tr>
+            <tr><td>6</td><td>6 − 4 = 2</td><td>4</td></tr>
+          </tbody>
+        </table>
+        <p>Sum of squared deviations = 4 + 0 + 4 = 8</p>
+        <p>$$s = \sqrt{\frac{8}{3-1}} = \sqrt{4} = 2$$</p>
+        <p>The standard deviation is 2 — values are typically about 2 units from the mean.</p>
+      </div>
+
+      <h3>Properties of Standard Deviation</h3>
+      <ul>
+        <li>Always ≥ 0; equals 0 only if all values are identical</li>
+        <li><strong>Not resistant</strong> — sensitive to outliers (because it squares the deviations)</li>
+        <li>Units match the original data (unlike variance)</li>
+        <li>Used with the mean: if you report the mean, report s as the spread measure</li>
+      </ul>
+
+      <h2>Variance</h2>
+      <p>The <strong>variance</strong> is simply s² — the standard deviation squared. It's rarely interpreted directly because its units are squared (e.g., "square dollars"), but it's mathematically useful, especially in inference (Units 6–7).</p>
+
+      <h2>Choosing the Right Pair</h2>
+      <table>
+        <thead><tr><th>Distribution type</th><th>Center measure</th><th>Spread measure</th></tr></thead>
+        <tbody>
+          <tr><td>Symmetric, no outliers</td><td>Mean (x̄)</td><td>Standard deviation (s)</td></tr>
+          <tr><td>Skewed or has outliers</td><td>Median</td><td>IQR</td></tr>
+        </tbody>
+      </table>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Why n−1? (Degrees of Freedom)</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>We divide by n−1 instead of n when computing the <em>sample</em> standard deviation. Why?</p>
+          <p>When we use the sample mean x̄ to estimate deviations, we "use up" one piece of information — knowing n−1 deviations and the mean, you can determine the last deviation exactly. So only n−1 deviations are truly "free" to vary. This is called having n−1 <strong>degrees of freedom</strong>.</p>
+          <p>Dividing by n−1 makes s² an <em>unbiased estimator</em> of the population variance σ². If we divided by n, s would tend to be too small (it would underestimate σ).</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Effect of Linear Transformations on Spread</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>If you transform data as $y = a + bx$:</p>
+          <ul>
+            <li>Adding a constant (a): does NOT change spread (range, IQR, s all stay the same)</li>
+            <li>Multiplying by a constant (b): multiplies the spread by |b|</li>
+          </ul>
+          <p>Example: Converting temperatures from Celsius to Fahrenheit (F = 32 + 1.8C). Adding 32 doesn't change spread. Multiplying by 1.8 means the standard deviation in Fahrenheit = 1.8 × (standard deviation in Celsius).</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">The five-number summary for a dataset is: Min=10, Q1=20, Median=30, Q3=45, Max=80. What is the IQR?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 70</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 25</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 15</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 50</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B — 25.</strong> IQR = Q3 − Q1 = 45 − 20 = 25.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">A dataset has standard deviation s = 5. Each value is multiplied by 3 and then 10 is added. What is the new standard deviation?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 5</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 25</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 15</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 45</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>C — 15.</strong> Multiplying by 3 multiplies the standard deviation by 3: new s = 3 × 5 = 15. Adding 10 is a shift — it moves all values up by the same amount but doesn't change the spread. So the new standard deviation is 15.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="A">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">A distribution is strongly right-skewed with several high outliers. Which pair of summary statistics is most appropriate?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Median and IQR</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Mean and standard deviation</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Mean and IQR</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Median and standard deviation</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A — Median and IQR.</strong> For skewed distributions or those with outliers, use resistant measures: median (center) and IQR (spread). The mean and standard deviation are sensitive to the high outliers and would give a misleading picture.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-5-center.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Measures of Center</span></span>
+        </a>
+        <a href="1-7-boxplots.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Boxplots and Outliers</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

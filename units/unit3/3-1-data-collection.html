@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-1 Introduction to Data Collection | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="3-1">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 3 &mdash; Collecting Data</span>
+      <h1>Lesson 3-1: Introduction to Data Collection</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Distinguish between a census and a sample, and explain when each is appropriate.</li>
+        <li>Explain why sampling is necessary and preferable in most real-world settings.</li>
+        <li>Describe the goal of a good sample: representativeness.</li>
+        <li>Contrast anecdotal evidence with systematic data collection.</li>
+        <li>Identify variables, cases, and the structure of a data table.</li>
+      </ul>
+    </div>
+
+    <h2>Census vs. Sample</h2>
+
+    <div class="definition">
+      <strong>Population:</strong> The entire group of individuals or objects we want information about.
+    </div>
+
+    <div class="definition">
+      <strong>Census:</strong> A data collection effort that attempts to measure every individual in the population. If successful, a census gives exact values for population parameters (no estimation needed). However, censuses are expensive, time-consuming, and often impractical for large populations.
+    </div>
+
+    <div class="definition">
+      <strong>Sample:</strong> A subset of the population that is selected and measured. We use information from the sample to make inferences about the broader population. A sample is almost always more practical than a census.
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> The U.S. Census Bureau attempts a full census of all U.S. residents every 10 years. Despite enormous resources, the census misses some individuals (undercounting) and double-counts others (overcounting). For most research questions, a carefully designed sample of a few thousand people provides reliable information at a tiny fraction of the cost.
+    </div>
+
+    <h2>Why We Sample</h2>
+    <p>Researchers choose sampling over a census for several practical reasons:</p>
+    <ul>
+      <li><strong>Cost:</strong> Measuring every individual in a large population is prohibitively expensive.</li>
+      <li><strong>Time:</strong> A census takes so long that results may be outdated by the time they are available.</li>
+      <li><strong>Feasibility:</strong> Some populations are effectively infinite (e.g., all future production of a product) or physically inaccessible.</li>
+      <li><strong>Destructive testing:</strong> In quality control, testing a product to destruction means you cannot test every item — you <em>must</em> sample.</li>
+    </ul>
+
+    <div class="tip">
+      <strong>Key insight:</strong> A well-designed sample of 1,500 people can accurately represent 330 million Americans. The <em>quality</em> of the sample design matters far more than the sample size relative to the population.
+    </div>
+
+    <h2>The Goal: A Representative Sample</h2>
+
+    <div class="definition">
+      <strong>Representative Sample:</strong> A sample in which the characteristics of the individuals in the sample closely match the characteristics of the population. A representative sample allows us to generalize findings to the whole population.
+    </div>
+
+    <p>Representativeness is achieved through good sampling <em>design</em>, not simply through large sample size. A biased sampling method will produce unrepresentative samples no matter how large the sample is.</p>
+
+    <div class="definition">
+      <strong>Sampling Bias:</strong> A systematic tendency to over- or under-represent certain segments of the population. Bias leads to estimates that are consistently too high or too low — it cannot be corrected by taking a larger sample.
+    </div>
+
+    <div class="example">
+      <strong>Classic example of bias:</strong> The 1936 Literary Digest presidential poll mailed questionnaires to 10 million people (drawn from telephone directories and car registration lists) and received 2.4 million responses — a massive sample. Yet it predicted a landslide for Alf Landon; Franklin Roosevelt won by a landslide instead. The sample was biased because phone and car owners in 1936 were wealthier and leaned Republican, so the population was systematically misrepresented despite the enormous sample size.
+    </div>
+
+    <h2>Anecdotal Evidence vs. Systematic Data Collection</h2>
+
+    <div class="definition">
+      <strong>Anecdotal Evidence:</strong> Evidence based on personal experience, stories, or isolated observations. Anecdotes may be vivid and memorable, but they are not reliable for drawing conclusions about a population because they are not collected systematically and are subject to selection bias and confirmation bias.
+    </div>
+
+    <div class="definition">
+      <strong>Systematic Data Collection:</strong> Data gathered using a planned, structured process designed to reduce bias and produce results that are representative of the population. This includes surveys with random sampling, controlled experiments, and observational studies with well-defined protocols.
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> "My grandfather smoked his whole life and lived to 95" is anecdotal evidence. It does not refute the systematic finding from thousands of controlled studies that smoking dramatically increases mortality risk. Anecdotes capture individual cases; systematic data capture the overall pattern across many individuals.
+    </div>
+
+    <div class="warning">
+      <strong>Warning:</strong> Humans are naturally drawn to anecdotes because they are easy to remember and emotionally engaging. In statistics — and on the AP exam — always demand systematic evidence before drawing conclusions.
+    </div>
+
+    <h2>Structure of a Data Table</h2>
+    <p>Statistical data are typically organized in a <strong>data table</strong> (or data matrix) where:</p>
+    <ul>
+      <li>Each <strong>row</strong> represents one <em>individual</em> (also called a <em>case</em> or <em>observational unit</em>).</li>
+      <li>Each <strong>column</strong> represents one <em>variable</em> — a characteristic that is measured or recorded for each individual.</li>
+    </ul>
+
+    <div class="definition">
+      <strong>Categorical Variable:</strong> Places each individual into a group or category (e.g., gender, car brand, grade level). Summarized with counts, proportions, or bar charts.
+    </div>
+
+    <div class="definition">
+      <strong>Quantitative Variable:</strong> Takes numerical values for which arithmetic operations (mean, standard deviation) make sense (e.g., height, test score, income). Summarized with means, medians, standard deviations, histograms, etc.
+    </div>
+
+    <div class="example">
+      <strong>Example data table (first 3 rows):</strong>
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 12px;">Student ID</th><th style="border:1px solid #ccc;padding:6px 12px;">Grade</th><th style="border:1px solid #ccc;padding:6px 12px;">Gender</th><th style="border:1px solid #ccc;padding:6px 12px;">SAT Score</th><th style="border:1px solid #ccc;padding:6px 12px;">GPA</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">001</td><td style="border:1px solid #ccc;padding:6px 12px;">12th</td><td style="border:1px solid #ccc;padding:6px 12px;">F</td><td style="border:1px solid #ccc;padding:6px 12px;">1340</td><td style="border:1px solid #ccc;padding:6px 12px;">3.8</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">002</td><td style="border:1px solid #ccc;padding:6px 12px;">11th</td><td style="border:1px solid #ccc;padding:6px 12px;">M</td><td style="border:1px solid #ccc;padding:6px 12px;">1180</td><td style="border:1px solid #ccc;padding:6px 12px;">3.2</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">003</td><td style="border:1px solid #ccc;padding:6px 12px;">12th</td><td style="border:1px solid #ccc;padding:6px 12px;">M</td><td style="border:1px solid #ccc;padding:6px 12px;">1490</td><td style="border:1px solid #ccc;padding:6px 12px;">4.0</td></tr>
+      </table>
+      Grade and Gender are categorical; SAT Score and GPA are quantitative.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Observational Studies vs. Experiments</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>All data come from one of two broad types of studies, and this distinction has profound implications for what conclusions you can draw:</p>
+        <p><strong>Observational Study:</strong> Researchers observe individuals and measure variables without intervening or imposing treatments. We can find associations but cannot determine causation. Lurking variables and confounding are always concerns. Examples: surveys, medical records reviews, ecological field studies.</p>
+        <p><strong>Experiment:</strong> Researchers deliberately impose a treatment on individuals and observe the response. Proper randomization of treatment assignment allows us to attribute differences in response to the treatment — i.e., establish causation. Examples: randomized controlled trials (RCTs) in medicine, agricultural field experiments.</p>
+        <p><strong>The critical distinction:</strong> Correlation does not imply causation in observational data. Only well-designed randomized experiments support causal conclusions. This is one of the most important ideas in all of statistics.</p>
+        <p><strong>Why not always experiment?</strong> Sometimes experiments are unethical (e.g., you cannot randomly assign people to smoke), impossible (e.g., studying historical events), or impractical. In those cases, observational studies are necessary, and researchers use statistical techniques to try to account for confounding — but causation remains uncertain.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A school district wants to know the average GPA of all 4,200 students. A researcher mails a survey to all students but only 800 respond. The researcher calculates the average GPA of the 800 respondents and calls it the district average. Which concern is MOST relevant here?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The sample size of 800 is too small to be useful.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Students who respond may have systematically higher or lower GPAs than non-respondents, causing bias.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> A census would have the same problem, so this approach is fine.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The average GPA of 800 students has too much variability to be useful.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>This is a classic example of <strong>non-response bias</strong>. Students who bother to return the survey may be more academically engaged (and thus have higher GPAs) than those who don't. The sample is not representative of all 4,200 students. 800 students is plenty for accuracy IF it were a random sample — size is not the main issue here. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          A student claims that cell phones cause car accidents because their cousin was in an accident while talking on a phone. Which of the following best describes this evidence?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> It is strong evidence because personal experience is the most reliable data.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> It is valid statistical evidence since it comes from a real event.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> It is sufficient to establish an association between cell phones and accidents.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> It is anecdotal evidence and cannot substitute for systematic data from a well-designed study.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>A single personal account (or even a handful of them) is anecdotal evidence. It may motivate further research but cannot establish causation or even a reliable association. Systematic studies — tracking thousands of drivers over time — are needed. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          In a data table, each row represents one student, and the columns are: Name, Age, Favorite Subject, Hours of Sleep per Night, and Extracurricular Activity. How many variables are quantitative?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 2 (Age and Hours of Sleep per Night)</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 3 (Age, Hours of Sleep per Night, and Name)</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 1 (Hours of Sleep per Night only)</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 5 (all variables are quantitative)</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Age (years, a number with meaningful arithmetic) and Hours of Sleep per Night (a measured number) are quantitative. Name, Favorite Subject, and Extracurricular Activity are categorical — they place students into groups, not on a numerical scale. Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../unit2/index.html" class="nav-btn prev-btn">&larr; Previous: Unit 2</a>
+      <a href="3-2-sampling-methods.html" class="nav-btn next-btn">Next: Sampling Methods &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

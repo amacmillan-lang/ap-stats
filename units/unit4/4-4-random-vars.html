@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-4 Random Variables | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="4-4">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 4 &mdash; Probability</span>
+      <h1>Lesson 4-4: Random Variables</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define a random variable and understand its purpose.</li>
+        <li>Distinguish between discrete and continuous random variables.</li>
+        <li>Verify whether a table describes a valid probability distribution.</li>
+        <li>Interpret and construct a probability histogram.</li>
+        <li>Understand the cumulative distribution function (CDF).</li>
+      </ul>
+    </div>
+
+    <h2>What Is a Random Variable?</h2>
+
+    <div class="definition">
+      <strong>Random Variable:</strong> A random variable $X$ is a variable whose numerical value is determined by the outcome of a chance process. We use capital letters (e.g., $X$, $Y$) for random variables and lowercase letters (e.g., $x$, $y$) for specific values the variable can take.
+    </div>
+
+    <p>Random variables allow us to attach numbers to outcomes of random processes, making probability calculations precise and systematic.</p>
+
+    <div class="example">
+      <strong>Examples of random variables:</strong>
+      <ul>
+        <li>$X$ = the number of heads in 3 coin flips</li>
+        <li>$Y$ = the score on a randomly chosen AP Statistics exam paper</li>
+        <li>$Z$ = the time until the next customer arrives at a store</li>
+      </ul>
+    </div>
+
+    <h2>Discrete vs. Continuous Random Variables</h2>
+
+    <div class="definition">
+      <strong>Discrete Random Variable:</strong> Takes a countable number of possible values — typically whole numbers (0, 1, 2, 3, ...). We can list all possible values. The probability distribution assigns a probability to each specific value.
+    </div>
+
+    <div class="definition">
+      <strong>Continuous Random Variable:</strong> Can take any value in an interval (or union of intervals) of real numbers. There are infinitely many possible values, so we cannot list them. Instead, probabilities are given for <em>intervals</em> using density curves. The probability of any single exact value is 0: $P(X = c) = 0$ for any specific constant $c$.
+    </div>
+
+    <div class="example">
+      <strong>Discrete:</strong> Number of customers in line (0, 1, 2, ...), number of defective items in a batch.<br>
+      <strong>Continuous:</strong> Height of a randomly selected adult, time to complete a task, amount of rainfall.
+    </div>
+
+    <h2>Probability Distributions for Discrete Random Variables</h2>
+    <p>A <strong>probability distribution</strong> for a discrete random variable lists all possible values and their associated probabilities.</p>
+
+    <div class="formula-box">
+      <strong>Two requirements for a valid probability distribution:</strong>
+      <ol>
+        <li>$P(X = x) \geq 0$ for every value $x$ (all probabilities are non-negative).</li>
+        <li>$\displaystyle\sum_{\text{all } x} P(X = x) = 1$ (all probabilities sum to 1).</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <strong>Example — Number of heads in 3 fair coin flips:</strong>
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 14px;">$x$</th><th style="border:1px solid #ccc;padding:6px 14px;">0</th><th style="border:1px solid #ccc;padding:6px 14px;">1</th><th style="border:1px solid #ccc;padding:6px 14px;">2</th><th style="border:1px solid #ccc;padding:6px 14px;">3</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 14px;">$P(X=x)$</td><td style="border:1px solid #ccc;padding:6px 14px;">1/8</td><td style="border:1px solid #ccc;padding:6px 14px;">3/8</td><td style="border:1px solid #ccc;padding:6px 14px;">3/8</td><td style="border:1px solid #ccc;padding:6px 14px;">1/8</td></tr>
+      </table>
+      Check: $\frac{1}{8}+\frac{3}{8}+\frac{3}{8}+\frac{1}{8} = \frac{8}{8} = 1$ ✓. All probabilities are between 0 and 1 ✓.
+    </div>
+
+    <h2>Probability Histograms</h2>
+    <p>A <strong>probability histogram</strong> is a bar graph of a discrete probability distribution. The horizontal axis shows possible values of $X$; the vertical axis shows $P(X = x)$. Each bar has width 1 and height equal to the probability of that value.</p>
+
+    <div class="tip">
+      <strong>Reading a probability histogram:</strong> The <em>area</em> of each bar equals the probability of that value. For continuous distributions, this becomes a smooth density curve, and areas under the curve give probabilities for intervals.
+    </div>
+
+    <h2>Cumulative Distribution Function (CDF)</h2>
+
+    <div class="definition">
+      <strong>Cumulative Distribution Function (CDF):</strong> The CDF of a random variable $X$, denoted $F(x)$ or $P(X \leq x)$, gives the probability that $X$ takes a value less than or equal to $x$:
+      $$F(x) = P(X \leq x) = \sum_{k \leq x} P(X = k)$$
+      The CDF is useful for computing probabilities of intervals, especially when combined with the complement rule.
+    </div>
+
+    <div class="example">
+      <strong>Example — CDF for coin flip:</strong>
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 14px;">$x$</th><th style="border:1px solid #ccc;padding:6px 14px;">0</th><th style="border:1px solid #ccc;padding:6px 14px;">1</th><th style="border:1px solid #ccc;padding:6px 14px;">2</th><th style="border:1px solid #ccc;padding:6px 14px;">3</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 14px;">$P(X \leq x)$</td><td style="border:1px solid #ccc;padding:6px 14px;">1/8</td><td style="border:1px solid #ccc;padding:6px 14px;">4/8</td><td style="border:1px solid #ccc;padding:6px 14px;">7/8</td><td style="border:1px solid #ccc;padding:6px 14px;">8/8</td></tr>
+      </table>
+      $P(X \geq 2) = 1 - P(X \leq 1) = 1 - \frac{4}{8} = \frac{4}{8} = 0.5$
+    </div>
+
+    <div class="formula-box">
+      <strong>Useful probability relationships:</strong><br>
+      $P(X > a) = 1 - P(X \leq a)$<br>
+      $P(a < X \leq b) = P(X \leq b) - P(X \leq a)$<br>
+      $P(X \geq a) = 1 - P(X \leq a - 1)$ (for integer-valued discrete RVs)
+    </div>
+
+    <div class="warning">
+      <strong>Careful with inequality direction!</strong> For discrete RVs, $P(X > 3) \ne P(X \geq 3)$. When using the complement rule: $P(X > 3) = 1 - P(X \leq 3)$, but $P(X \geq 3) = 1 - P(X \leq 2)$.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Continuous Random Variables and Density Curves</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>For a continuous random variable $X$, the probability distribution is described by a <strong>probability density function (pdf)</strong> $f(x)$. The key properties are:</p>
+        <ul>
+          <li>$f(x) \geq 0$ for all $x$</li>
+          <li>The total area under the curve equals 1: $\int_{-\infty}^{\infty} f(x)\,dx = 1$</li>
+          <li>$P(a \leq X \leq b)$ = area under $f(x)$ between $a$ and $b$</li>
+          <li>$P(X = c) = 0$ for any specific value $c$ (a single point has zero area)</li>
+        </ul>
+        <p>This last point has an important implication: for continuous RVs, $P(X \leq a) = P(X < a)$ — the direction of the inequality doesn't matter. (This is NOT true for discrete RVs.)</p>
+        <p>The Normal distribution from Unit 1 is the most important continuous distribution in AP Statistics. Its density function is the familiar bell curve, and we use the standard Normal table or calculator to find areas (probabilities) under it.</p>
+        <p>The <strong>Uniform distribution</strong> on $[a, b]$ is the simplest: $f(x) = \frac{1}{b-a}$ for $a \leq x \leq b$. Probabilities are just lengths of intervals times the constant height. For example, if $X \sim \text{Uniform}(0, 10)$, then $P(3 \leq X \leq 7) = \frac{7-3}{10-0} = 0.4$.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A random variable $X$ has the following partial probability distribution: $P(X=1)=0.20$, $P(X=2)=0.35$, $P(X=3)=?$, $P(X=4)=0.15$. For this to be a valid probability distribution, what must $P(X=3)$ equal?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.20</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.35</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.30</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.25</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>All probabilities must sum to 1: $0.20 + 0.35 + P(X=3) + 0.15 = 1$. So $P(X=3) = 1 - 0.70 = 0.30$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          For the distribution in Problem 1 (with $P(X=3)=0.30$), what is $P(X \geq 2)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.80</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.55</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0.65</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.20</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$P(X \geq 2) = P(X=2)+P(X=3)+P(X=4) = 0.35+0.30+0.15 = 0.80$. Alternatively, $P(X \geq 2) = 1 - P(X \leq 1) = 1 - P(X=1) = 1 - 0.20 = 0.80$. Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          Which of the following is an example of a continuous random variable?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> The number of students absent from class on a given day.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> The exact weight (in grams) of a randomly chosen apple from a large crate.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> The number of times a die shows a 6 in 20 rolls.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> The number of heads when flipping a coin 10 times.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Weight can take any value in a continuous range (e.g., 182.347... grams), so it is a continuous random variable. The other options are counts (number of absences, number of 6s, number of heads) — these are discrete because they take integer values only. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="4-3-independence.html" class="nav-btn prev-btn">&larr; Previous: Independence</a>
+      <a href="4-5-expected-value.html" class="nav-btn next-btn">Next: Expected Value &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

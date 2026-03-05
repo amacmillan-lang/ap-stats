@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-3 Independence | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="4-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 4 &mdash; Probability</span>
+      <h1>Lesson 4-3: Independence</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>State the definition of independence using conditional probability.</li>
+        <li>Check whether two events are independent using a two-way table.</li>
+        <li>Apply the multiplication rule for independent events.</li>
+        <li>Explain the critical difference between independence and mutual exclusivity.</li>
+        <li>Recognize common student mistakes with independence.</li>
+      </ul>
+    </div>
+
+    <h2>Definition of Independence</h2>
+
+    <div class="definition">
+      <strong>Independent Events:</strong> Two events $A$ and $B$ are <em>independent</em> if knowing that one occurred does not change the probability of the other. Formally:
+      $$P(A \mid B) = P(A)$$
+      Equivalently, $P(B \mid A) = P(B)$. If one of these holds, both hold (and the multiplication rule follows).
+    </div>
+
+    <p>Independence means the occurrence of $B$ provides no information about whether $A$ will occur. The "news" about $B$ is irrelevant to $A$.</p>
+
+    <h2>Multiplication Rule for Independent Events</h2>
+    <div class="formula-box">
+      If $A$ and $B$ are independent, then:
+      $$P(A \cap B) = P(A) \cdot P(B)$$
+      This extends to any number of mutually independent events:
+      $$P(A_1 \cap A_2 \cap \cdots \cap A_n) = P(A_1) \cdot P(A_2) \cdots P(A_n)$$
+    </div>
+
+    <div class="example">
+      <strong>Example:</strong> A fair coin is flipped twice. Let $A$ = first flip is Heads and $B$ = second flip is Heads. These flips are physically independent (the coin has no memory). So $P(A \cap B) = P(A) \cdot P(B) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.
+    </div>
+
+    <h2>Checking Independence from a Two-Way Table</h2>
+    <p>To check whether two events defined from categorical data are independent, compute $P(A)$ and $P(A \mid B)$. If they are equal (or approximately equal), the events are independent.</p>
+
+    <div class="example">
+      <strong>Example:</strong> A sample of 500 adults:
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 12px;"></th><th style="border:1px solid #ccc;padding:6px 12px;">Exercise Regularly</th><th style="border:1px solid #ccc;padding:6px 12px;">Does Not Exercise</th><th style="border:1px solid #ccc;padding:6px 12px;"><strong>Total</strong></th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Healthy Diet</strong></td><td style="border:1px solid #ccc;padding:6px 12px;">120</td><td style="border:1px solid #ccc;padding:6px 12px;">80</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>200</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Unhealthy Diet</strong></td><td style="border:1px solid #ccc;padding:6px 12px;">180</td><td style="border:1px solid #ccc;padding:6px 12px;">120</td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>300</strong></td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;"><strong>Total</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>300</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>200</strong></td><td style="border:1px solid #ccc;padding:6px 12px;"><strong>500</strong></td></tr>
+      </table>
+      <br>
+      Let $A$ = Exercises Regularly and $B$ = Healthy Diet.<br>
+      $P(A) = \frac{300}{500} = 0.60$<br>
+      $P(A \mid B) = \frac{120}{200} = 0.60$<br>
+      Since $P(A \mid B) = P(A)$, events $A$ and $B$ are <strong>independent</strong> in this dataset.
+    </div>
+
+    <div class="tip">
+      <strong>Shortcut check:</strong> In a two-way table, events $A$ and $B$ are independent if and only if every cell equals (row total × column total) / grand total — i.e., the expected counts equal the observed counts. This is the same formula used in chi-square tests!
+    </div>
+
+    <h2>Independence vs. Mutual Exclusivity — THE Key Difference</h2>
+
+    <div class="definition">
+      <strong>Mutually Exclusive (Disjoint) Events:</strong> Events $A$ and $B$ are mutually exclusive if they cannot both occur: $P(A \cap B) = 0$. Only one of them can happen at a time.
+    </div>
+
+    <div class="warning">
+      <strong>Critical misconception:</strong> Many students confuse "independent" with "mutually exclusive." They are actually near opposites for events with positive probability!
+      <ul>
+        <li>If $A$ and $B$ are mutually exclusive (and both have positive probability), they are <strong>NOT independent</strong>. Here's why: if $B$ occurs, then $A$ <em>cannot</em> occur, so $P(A \mid B) = 0 \ne P(A)$. Knowing $B$ happened gives you very definite information about $A$ — that it did not happen!</li>
+        <li>If $A$ and $B$ are independent (and both have positive probability), they are <strong>NOT mutually exclusive</strong>. They can both occur simultaneously with probability $P(A) \cdot P(B) > 0$.</li>
+      </ul>
+    </div>
+
+    <div class="formula-box">
+      <strong>Summary comparison:</strong>
+      <table style="border-collapse:collapse;margin-top:0.6rem;width:100%;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Property</th><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Mutually Exclusive</th><th style="border:1px solid #ccc;padding:6px 10px;text-align:left;">Independent</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">$P(A \cap B)$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= 0$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= P(A) \cdot P(B)$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">$P(A \mid B)$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= 0$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= P(A)$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">$P(A \cup B)$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= P(A) + P(B)$</td><td style="border:1px solid #ccc;padding:6px 10px;">$= P(A)+P(B)-P(A)P(B)$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 10px;">Can both occur?</td><td style="border:1px solid #ccc;padding:6px 10px;">No</td><td style="border:1px solid #ccc;padding:6px 10px;">Yes (with prob. $P(A)\cdot P(B)$)</td></tr>
+      </table>
+    </div>
+
+    <h2>Common Mistakes</h2>
+    <ul>
+      <li><strong>Assuming physical separation implies independence:</strong> Events can be dependent even when they seem unrelated at first glance. Always verify using the definition.</li>
+      <li><strong>Using the multiplication rule when events are NOT independent:</strong> $P(A \cap B) = P(A) \cdot P(B)$ ONLY holds when $A$ and $B$ are independent. The general rule is $P(A \cap B) = P(A) \cdot P(B \mid A)$.</li>
+      <li><strong>Confusing "independent events" with "independent observations":</strong> These are related but distinct concepts. In practice, we often assume observations are independent (e.g., randomly sampled individuals), which is what justifies multiplying probabilities across trials.</li>
+    </ul>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Conditional Independence vs. Marginal Independence</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>Two events can be independent overall (marginally independent) but dependent once you condition on a third variable — or vice versa. This is related to Simpson's Paradox.</p>
+        <p><strong>Example:</strong> In a population, being left-handed and being good at music might appear independent. But among professional musicians, left-handedness and musical ability become dependent (because you've restricted the sample to high-ability individuals, creating a spurious relationship). This is called <em>collider bias</em> or <em>Berkson's bias</em>.</p>
+        <p><strong>Why this matters:</strong> When we check independence in a two-way table, we are checking <em>marginal</em> independence. If there is a lurking variable (confounder), the true relationship may differ. This is why randomization in experiments is so valuable — it breaks the link between lurking variables and treatment assignment.</p>
+        <p><strong>Formal statement:</strong> $A$ and $B$ are conditionally independent given $C$ if $P(A \mid B, C) = P(A \mid C)$. This is different from $P(A \mid B) = P(A)$ (marginal independence).</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A jar contains 5 red and 5 blue marbles. Two marbles are drawn <em>with replacement</em>. Let $A$ = first draw is red, $B$ = second draw is red. Which of the following is true?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $A$ and $B$ are mutually exclusive because you can't draw the same marble twice.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $A$ and $B$ are independent because sampling with replacement resets the composition after each draw.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $A$ and $B$ are dependent because the same marble could be drawn twice.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $A$ and $B$ are mutually exclusive and independent.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>With replacement, the composition of the jar is the same for every draw: $P(B) = 0.5$ regardless of what happened on the first draw. So $P(B \mid A) = P(B) = 0.5$ — they are independent. They are not mutually exclusive (both can be red). Also, note that events $A$ and $B$ are not "the same marble" — they are outcomes of separate draws. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          Suppose $P(A) = 0.4$, $P(B) = 0.3$, and $A$ and $B$ are mutually exclusive. What is $P(A \mid B)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 0.4</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 0.12</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 0</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 0.7</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>If $A$ and $B$ are mutually exclusive, $P(A \cap B) = 0$. Using the definition of conditional probability: $P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0}{0.3} = 0$. This also illustrates why mutually exclusive events (with positive probability) are NOT independent: $P(A \mid B) = 0 \ne P(A) = 0.4$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          In a class, 60% of students passed Math, 70% passed English, and 42% passed both. Are passing Math and passing English independent events?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> No, because $P(\text{Math} \cap \text{English}) = 0.42 \ne 0$, so they are dependent.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> No, because $0.60 + 0.70 = 1.30 > 1$, indicating dependence.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Yes, but we would need a larger sample to be sure.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Yes, because $P(\text{Math}) \cdot P(\text{English}) = 0.60 \times 0.70 = 0.42 = P(\text{both})$.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The multiplication rule for independent events states $P(A \cap B) = P(A) \cdot P(B)$. Check: $0.60 \times 0.70 = 0.42$. This equals the given $P(\text{both}) = 0.42$, so the events are independent. The fact that $P(A \cap B) \ne 0$ is irrelevant — independent events can and do both occur. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="4-2-conditional.html" class="nav-btn prev-btn">&larr; Previous: Conditional Probability</a>
+      <a href="4-4-random-vars.html" class="nav-btn next-btn">Next: Random Variables &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 7: Inference for Means – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-0">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7</span>
+      <h1>Inference for Means</h1>
+      <p class="unit-description">When we want to draw conclusions about population means from sample data, we need the t-distribution — a close cousin of the normal that accounts for the fact that we don't know the population standard deviation. This unit develops t-procedures from the ground up and applies them to one-sample, two-sample, and paired settings.</p>
+    </div>
+
+    <section class="unit-overview">
+      <h2>What You Will Learn</h2>
+      <p>Unit 7 extends inference to quantitative data — situations where we are estimating or testing a population mean $\mu$. The key difference from Unit 6 is that we rarely know the population standard deviation $\sigma$, so we use the sample standard deviation $s$ and the t-distribution instead of the normal distribution. By the end of this unit you will:</p>
+      <ul>
+        <li>Explain why the t-distribution is used instead of z when $\sigma$ is unknown</li>
+        <li>Describe the t-distribution and degrees of freedom</li>
+        <li>Construct and interpret t-confidence intervals for a mean</li>
+        <li>Conduct and interpret one-sample t-tests</li>
+        <li>Apply t-procedures to compare two groups using two-sample and paired methods</li>
+      </ul>
+    </section>
+
+    <section class="lesson-list">
+      <h2>Lessons</h2>
+
+      <a href="7-1-t-dist.html" class="lesson-item" data-lesson="7-1">
+        <div class="lesson-item-num" data-n="1">1</div>
+        <div class="lesson-item-title">The t-Distribution</div>
+        <span class="lesson-item-tag" data-time="25 min">25 min</span>
+      </a>
+
+      <a href="7-2-t-interval.html" class="lesson-item" data-lesson="7-2">
+        <div class="lesson-item-num" data-n="2">2</div>
+        <div class="lesson-item-title">One-Sample t Confidence Interval</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+
+      <a href="7-3-t-test.html" class="lesson-item" data-lesson="7-3">
+        <div class="lesson-item-num" data-n="3">3</div>
+        <div class="lesson-item-title">One-Sample t Test</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+
+      <a href="7-4-two-sample-t.html" class="lesson-item" data-lesson="7-4">
+        <div class="lesson-item-num" data-n="4">4</div>
+        <div class="lesson-item-title">Two-Sample t Procedures</div>
+        <span class="lesson-item-tag" data-time="40 min">40 min</span>
+      </a>
+
+      <a href="7-5-paired-t.html" class="lesson-item" data-lesson="7-5">
+        <div class="lesson-item-num" data-n="5">5</div>
+        <div class="lesson-item-title">Paired t Procedures</div>
+        <span class="lesson-item-tag" data-time="35 min">35 min</span>
+      </a>
+    </section>
+
+    <section class="unit-big-ideas">
+      <h2>Big Ideas in Unit 7</h2>
+      <div class="definition">
+        <strong>Why t Instead of z?</strong>
+        <p>For proportions, the standard error $\sqrt{p(1-p)/n}$ can be estimated using the data ($\hat{p}$), and the z-distribution works well. For means, the standard error is $\sigma/\sqrt{n}$, but $\sigma$ is almost never known. Substituting $s$ (the sample standard deviation) introduces extra uncertainty, which the t-distribution accounts for by having heavier tails.</p>
+      </div>
+      <div class="definition">
+        <strong>Degrees of Freedom</strong>
+        <p>The t-distribution has a parameter called <em>degrees of freedom</em> (df). For one-sample t-procedures, df $= n - 1$. As df increases, the t-distribution approaches the normal distribution.</p>
+      </div>
+      <div class="definition">
+        <strong>Paired vs. Two-Sample</strong>
+        <p>When measurements are naturally paired (same subject before and after, or matched pairs), use paired t-procedures. When the two groups are independent, use two-sample t-procedures. Choosing the wrong one is a common AP exam error.</p>
+      </div>
+    </section>
+
+    <section class="unit-exam-tips">
+      <h2>AP Exam Tips for Unit 7</h2>
+      <div class="tip">
+        <strong>Normal condition for t-procedures:</strong> The Normal condition requires that the population is approximately normal OR the sample is large ($n \geq 30$). If neither holds clearly, look at a graph of the data for severe skewness or outliers.
+      </div>
+      <div class="tip">
+        <strong>Degrees of freedom:</strong> Always state df when using t. For one-sample: df = $n - 1$. For two-sample: use the formula or conservative df = min($n_1 - 1$, $n_2 - 1$).
+      </div>
+      <div class="tip">
+        <strong>Identify paired vs. two-sample:</strong> If the problem says "before and after the same individuals" or "matched pairs," use paired t. If two separate groups are compared, use two-sample t.
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

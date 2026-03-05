@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-2: One-Sample t Confidence Interval – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-2">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7 · Lesson 2</span>
+      <h1>One-Sample t Confidence Interval</h1>
+      <p class="lesson-subtitle">Estimating a population mean $\mu$ when the population standard deviation is unknown.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>State and verify the three conditions for a one-sample t-interval</li>
+        <li>Construct a confidence interval using $\bar{x} \pm t^* \cdot (s/\sqrt{n})$</li>
+        <li>Identify the correct degrees of freedom</li>
+        <li>Interpret the confidence interval correctly in context</li>
+        <li>Describe how sample size affects the width of the interval</li>
+      </ul>
+    </section>
+
+    <h2>1. Conditions for One-Sample t-Interval</h2>
+    <p>The conditions are similar to those for proportions, with a modified Normal condition.</p>
+
+    <div class="definition">
+      <strong>Condition 1: Random</strong>
+      <p>The data must come from a random sample from the population of interest, or from a randomized experiment. This ensures the sample is representative.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Condition 2: Normal</strong>
+      <p>The sampling distribution of $\bar{x}$ must be approximately normal. Verify one of the following:</p>
+      <ul>
+        <li>The population itself is approximately normal (stated or can be assumed), <strong>OR</strong></li>
+        <li>The sample size is large: $n \geq 30$ (by the Central Limit Theorem), <strong>OR</strong></li>
+        <li>If $n < 30$: a graph of the sample data (dotplot, boxplot, histogram) shows no strong skewness and no major outliers</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Condition 3: Independent (10% Condition)</strong>
+      <p>The sample size must be less than 10% of the population size: $n \leq \frac{N}{10}$.</p>
+    </div>
+
+    <div class="tip">
+      <strong>For small samples ($n &lt; 30$):</strong> You must address the Normal condition by looking at the data's distribution. State that there is no strong skewness or major outliers. On the AP exam, you might see a dotplot or boxplot provided for this purpose.
+    </div>
+
+    <h2>2. The Formula</h2>
+    <div class="formula-box">
+      <strong>One-Sample t Confidence Interval</strong>
+      $$\bar{x} \pm t^* \cdot \frac{s}{\sqrt{n}}$$
+      <p>Where:</p>
+      <ul>
+        <li>$\bar{x}$ = sample mean (point estimate)</li>
+        <li>$t^*$ = critical value from the $t(n-1)$ distribution for the desired confidence level</li>
+        <li>$s$ = sample standard deviation</li>
+        <li>$n$ = sample size</li>
+        <li>$s/\sqrt{n}$ = standard error of the mean (SE)</li>
+        <li>df $= n - 1$</li>
+      </ul>
+    </div>
+
+    <h2>3. Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> A nutritionist wants to estimate the average daily sodium intake (in mg) of American adults aged 18–35. She randomly selects 25 adults from this age group and records their daily sodium intake for one day. The sample has $\bar{x} = 3{,}420$ mg and $s = 580$ mg. Construct a 95% confidence interval for the true mean daily sodium intake.
+      <br><br>
+      <strong>Step 1 — Identify:</strong> $n = 25$, $\bar{x} = 3420$, $s = 580$, 95% confidence.
+      <br><br>
+      <strong>Step 2 — Check Conditions:</strong>
+      <ul>
+        <li><em>Random:</em> "Randomly selects 25 adults" — condition met ✓</li>
+        <li><em>Normal:</em> The sample size $n = 25 < 30$, so we need additional justification. The problem states we should assume the population of sodium intakes for this age group is approximately normal. ✓</li>
+        <li><em>Independent:</em> 25 adults is far less than 10% of all American adults aged 18–35 ✓</li>
+      </ul>
+      All conditions met. Proceed with a one-sample t-interval.
+      <br><br>
+      <strong>Step 3 — Compute:</strong> df $= n - 1 = 24$. For 95% confidence, $t^*(24) \approx 2.064$.
+      $$\bar{x} \pm t^* \cdot \frac{s}{\sqrt{n}} = 3420 \pm 2.064 \cdot \frac{580}{\sqrt{25}}$$
+      $$= 3420 \pm 2.064 \cdot \frac{580}{5} = 3420 \pm 2.064 \cdot 116 = 3420 \pm 239.4$$
+      $$= (3180.6,\ 3659.4)$$
+      <br>
+      <strong>Step 4 — Interpret:</strong> We are 95% confident that the true mean daily sodium intake of American adults aged 18–35 is between <strong>3,181 mg and 3,659 mg</strong>.
+    </div>
+
+    <h2>4. How Sample Size Affects Width</h2>
+    <p>The margin of error is $ME = t^* \cdot s/\sqrt{n}$. As $n$ increases:</p>
+    <ul>
+      <li>$s/\sqrt{n}$ decreases (the standard error shrinks)</li>
+      <li>df $= n - 1$ increases, making $t^*$ smaller (closer to $z^*$)</li>
+      <li>Both effects make ME smaller — the interval is narrower and more precise</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example — Effect of Sample Size:</strong>
+      <p>Using the sodium data ($s = 580$, 95% confidence):</p>
+      <ul>
+        <li>$n = 25$: ME $= 2.064 \times 116 = 239$ mg → interval width 478 mg</li>
+        <li>$n = 100$: ME $= 1.984 \times 58 = 115$ mg → interval width 230 mg</li>
+        <li>$n = 400$: ME $= 1.966 \times 29 = 57$ mg → interval width 114 mg</li>
+      </ul>
+      <p>Quadrupling the sample size roughly halves the margin of error.</p>
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr">
+        <span class="dd-pill">Deep Dive</span>
+        <span>The Normal Condition in Practice: What If the Data Are Skewed?</span>
+        <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+      </div>
+      <div class="dd-body">
+        <p>The t-distribution assumes the sampling distribution of $\bar{x}$ is normal. The Central Limit Theorem tells us this is approximately true for large samples, but "large" depends on how skewed the population is.</p>
+        <p>For mildly skewed populations: $n \geq 15$ usually suffices. For moderately skewed: $n \geq 30$ is a good rule. For strongly skewed or heavy-tailed distributions (like incomes, response times): you may need $n \geq 50$ or more.</p>
+        <p>On the AP exam with small samples, you will typically see a graph of the data. Key things to look for:</p>
+        <ul>
+          <li>Any <strong>outliers</strong>? Even one extreme outlier with $n = 10$ can invalidate t-procedures.</li>
+          <li>Strong <strong>skewness</strong>? If the distribution is clearly right-skewed (like income), a small sample may not be appropriate for t-procedures.</li>
+          <li>Roughly <strong>symmetric</strong>? If yes, t-procedures are valid even with small $n$.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> A random sample of 12 students takes a standardized test, with the following scores: 78, 82, 91, 74, 88, 95, 67, 83, 79, 86, 90, 72. The sample mean is $\bar{x} = 82.1$ and standard deviation $s = 8.3$. What is the 90% confidence interval for the true mean score? (Use $t^*(11) = 1.796$)</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $(82.1 \pm 1.645 \times 8.3/\sqrt{12})$ = $(78.2,\ 86.0)$</button>
+          <button class="choice-btn" data-choice="B">B. $(82.1 \pm 1.796 \times 8.3/\sqrt{12})$ = $(77.8,\ 86.4)$</button>
+          <button class="choice-btn" data-choice="C">C. $(82.1 \pm 2.201 \times 8.3/\sqrt{12})$ = $(76.8,\ 87.4)$</button>
+          <button class="choice-btn" data-choice="D">D. $(82.1 \pm 1.796 \times 8.3/\sqrt{11})$ = $(77.6,\ 86.6)$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> With $n = 12$, df $= 11$. For 90% confidence, $t^*(11) = 1.796$. The standard error is $s/\sqrt{n} = 8.3/\sqrt{12} = 8.3/3.464 = 2.397$. ME $= 1.796 \times 2.397 = 4.305 \approx 4.3$. So the interval is $(82.1 - 4.3,\ 82.1 + 4.3) = (77.8,\ 86.4)$.</p>
+          <p>Choice A uses $z^* = 1.645$ (wrong — use t when $\sigma$ unknown). Choice C uses $t^* = 2.201$ which is the 95% critical value. Choice D incorrectly divides by $\sqrt{11}$ instead of $\sqrt{12}$.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A quality control engineer samples 40 randomly selected bolts from a production line and finds the mean diameter is $\bar{x} = 10.02$ mm with $s = 0.08$ mm. Which condition is checked using "$40 \leq \frac{1}{10} \times (\text{all bolts produced})$"?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Random condition</button>
+          <button class="choice-btn" data-choice="B">B. Normal condition (Large Counts)</button>
+          <button class="choice-btn" data-choice="C">C. Independence condition (10% condition)</button>
+          <button class="choice-btn" data-choice="D">D. Degrees of freedom condition</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The 10% condition checks independence: when sampling without replacement, we need the sample size to be at most 10% of the population. This ensures that knowing one sampled bolt's diameter gives almost no information about the next. For a large production line making thousands of bolts, $n = 40$ is certainly at most 10% of the total.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> A 95% t-confidence interval for the mean weight (in ounces) of cereal boxes from a factory is $(15.92,\ 16.08)$. Which of the following is a valid interpretation?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. We are 95% confident that the true mean weight of all cereal boxes from this factory is between 15.92 oz and 16.08 oz.</button>
+          <button class="choice-btn" data-choice="B">B. 95% of all cereal boxes from this factory weigh between 15.92 oz and 16.08 oz.</button>
+          <button class="choice-btn" data-choice="C">C. There is a 95% probability that the true mean weight is between 15.92 oz and 16.08 oz.</button>
+          <button class="choice-btn" data-choice="D">D. 95% of all sample means from this factory will fall between 15.92 oz and 16.08 oz.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> The correct interpretation refers to the true population mean (parameter), uses the phrase "we are C% confident," and states the interval bounds. Choice B incorrectly says the interval describes individual box weights — it describes the mean. Choice C misuses "probability" — once computed, the interval either does or doesn't contain the true mean; there is no longer any probability. Choice D confuses the CI with a description of future sample means.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="7-2">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="7-1-t-dist.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">The t-Distribution</span></span>
+      </a>
+      <a href="7-3-t-test.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">One-Sample t Test</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

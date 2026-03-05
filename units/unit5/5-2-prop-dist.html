@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>5-2: Sampling Distribution of Sample Proportion – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="5-2">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 5</a>
+        <span>›</span>
+        <span>Sampling Distribution of Sample Proportion</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 5 · Lesson 2</div>
+      <h1>Sampling Distribution of Sample Proportion ($\hat{p}$)</h1>
+      <p>When we take a random sample and compute the proportion $\hat{p}$ of individuals with a certain characteristic, the value of $\hat{p}$ varies from sample to sample. The sampling distribution of $\hat{p}$ describes this variability — and under certain conditions, it is approximately normal.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Distinguish the population proportion $p$ from the sample proportion $\hat{p}$</li>
+        <li>State the conditions for the sampling distribution of $\hat{p}$ to be approximately normal</li>
+        <li>Describe the shape, center, and spread of the sampling distribution of $\hat{p}$</li>
+        <li>Calculate the mean and standard deviation of $\hat{p}$</li>
+        <li>Standardize $\hat{p}$ and use the normal distribution to compute probabilities</li>
+      </ul>
+    </div>
+
+    <h2>Parameters vs. Statistics</h2>
+
+    <div class="definition">
+      <strong>Parameter:</strong> A number that describes a characteristic of the <em>population</em>. Parameters are fixed (but usually unknown). Denoted with Greek letters.
+      <ul>
+        <li>$p$ = population proportion</li>
+        <li>$\mu$ = population mean</li>
+        <li>$\sigma$ = population standard deviation</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Statistic:</strong> A number computed from the <em>sample</em>. Statistics are known (we compute them) but vary from sample to sample. Denoted with Roman letters or "hats."
+      <ul>
+        <li>$\hat{p}$ = sample proportion</li>
+        <li>$\bar{x}$ = sample mean</li>
+        <li>$s$ = sample standard deviation</li>
+      </ul>
+    </div>
+
+    <div class="definition">
+      <strong>Sampling Distribution:</strong> The distribution of values of a statistic (like $\hat{p}$) that would result from taking all possible samples of the same size $n$ from the same population.
+    </div>
+
+    <h2>Conditions for the Sampling Distribution of $\hat{p}$</h2>
+
+    <div class="definition">
+      <strong>Random:</strong> The data must come from a random sample or a randomized experiment. This ensures $\hat{p}$ is an unbiased estimator of $p$.
+    </div>
+    <div class="definition">
+      <strong>Independence (10% Condition):</strong> If sampling without replacement, the sample size must be no more than 10% of the population: $n \leq 0.10N$.
+    </div>
+    <div class="definition">
+      <strong>Large Counts (Normal Condition):</strong> Both $np \geq 10$ and $n(1-p) \geq 10$ must hold. This ensures the sampling distribution of $\hat{p}$ is approximately normal.
+    </div>
+
+    <div class="tip">
+      The Large Counts condition ensures there are enough expected successes and expected failures in the sample to make the normal approximation reasonable. When $np$ or $n(1-p)$ is small, the distribution is too skewed for the normal to be a good model.
+    </div>
+
+    <h2>Shape, Center, and Spread of the Sampling Distribution of $\hat{p}$</h2>
+
+    <div class="formula-box">
+      <strong>Sampling Distribution of $\hat{p}$</strong>
+      <p>When all conditions are met:</p>
+
+      <p><strong>Shape:</strong> Approximately Normal</p>
+
+      <p><strong>Center (Mean):</strong></p>
+      $$\mu_{\hat{p}} = p$$
+      <p>$\hat{p}$ is an <em>unbiased estimator</em> of $p$ — on average, the sample proportion equals the population proportion.</p>
+
+      <p><strong>Spread (Standard Deviation):</strong></p>
+      $$\sigma_{\hat{p}} = \sqrt{\frac{p(1-p)}{n}}$$
+      <p>This is also called the <em>standard error</em> of $\hat{p}$.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Standard Error:</strong> The standard deviation of a sampling distribution. It measures how much the statistic varies from sample to sample. As $n$ increases, the standard error decreases — larger samples give less variable (more precise) estimates.
+    </div>
+
+    <div class="example">
+      <strong>Example: Describing the Sampling Distribution</strong>
+      <p>A large university has 8,000 students. Suppose 60% of all students have a part-time job ($p = 0.60$). A simple random sample of 100 students is selected.</p>
+      <p><strong>Check conditions:</strong></p>
+      <ul>
+        <li>Random: stated (SRS). ✓</li>
+        <li>10% condition: $100 \leq 0.10 \times 8000 = 800$. ✓</li>
+        <li>Large counts: $np = 100(0.60) = 60 \geq 10$ and $n(1-p) = 100(0.40) = 40 \geq 10$. ✓</li>
+      </ul>
+      <p><strong>Shape:</strong> Approximately Normal</p>
+      <p><strong>Center:</strong> $\mu_{\hat{p}} = 0.60$</p>
+      <p><strong>Spread:</strong> $\sigma_{\hat{p}} = \sqrt{\dfrac{0.60 \times 0.40}{100}} = \sqrt{\dfrac{0.24}{100}} = \sqrt{0.0024} \approx 0.049$</p>
+      <p>So $\hat{p} \sim N(0.60, 0.049)$ approximately.</p>
+    </div>
+
+    <h2>Standardizing $\hat{p}$: Computing Probabilities</h2>
+
+    <div class="formula-box">
+      <strong>Standardizing $\hat{p}$</strong>
+      $$z = \frac{\hat{p} - p}{\sqrt{p(1-p)/n}}$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Finding a Probability</strong>
+      <p>Using the example above ($p = 0.60$, $n = 100$, $\sigma_{\hat{p}} \approx 0.049$), what is the probability that the sample proportion is greater than 0.65?</p>
+      $$z = \frac{0.65 - 0.60}{0.049} = \frac{0.05}{0.049} \approx 1.02$$
+      $$P(\hat{p} > 0.65) = P(Z > 1.02) = 1 - \Phi(1.02) \approx 1 - 0.8461 = 0.1539$$
+      <p>There is approximately a 15.4% chance that the sample proportion will exceed 0.65 in a sample of 100 students from this population.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Template for describing the sampling distribution of $\hat{p}$:</strong><br/>
+      "Because [state conditions], the sampling distribution of $\hat{p}$ is approximately Normal with mean $\mu_{\hat{p}} = p = [value]$ and standard deviation $\sigma_{\hat{p}} = \sqrt{p(1-p)/n} = [value]$."
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> Suppose 40% of voters in a city support Proposition A. A random sample of 200 voters is selected. What is the standard deviation of the sampling distribution of $\hat{p}$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\sqrt{0.40 \times 0.60} \approx 0.490$</button>
+          <button class="choice-btn" data-choice="B">B. $\sqrt{\dfrac{0.40 \times 0.60}{200}} \approx 0.0346$</button>
+          <button class="choice-btn" data-choice="C">C. $\dfrac{0.40 \times 0.60}{200} = 0.0012$</button>
+          <button class="choice-btn" data-choice="D">D. $\sqrt{\dfrac{0.40}{200}} \approx 0.0447$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          $$\sigma_{\hat{p}} = \sqrt{\frac{p(1-p)}{n}} = \sqrt{\frac{0.40 \times 0.60}{200}} = \sqrt{\frac{0.24}{200}} = \sqrt{0.0012} \approx 0.0346$$
+          <p>Choice A omits the division by $n$. Choice C gives the variance ($\sigma^2$), not the standard deviation. Choice D only uses $p$ in the numerator, omitting $(1-p)$.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 2.</strong> A candy manufacturer claims that 45% of their candies are red. A student randomly selects 50 candies and plans to check conditions before using a Normal approximation. Which of the following correctly checks the Large Counts condition?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $n = 50 \geq 30$, so the condition is met.</button>
+          <button class="choice-btn" data-choice="B">B. $p = 0.45$ is close to 0.5, so the distribution is approximately symmetric.</button>
+          <button class="choice-btn" data-choice="C">C. The population is large enough (candy factory produces millions), so the condition is met.</button>
+          <button class="choice-btn" data-choice="D">D. $np = 50(0.45) = 22.5 \geq 10$ and $n(1-p) = 50(0.55) = 27.5 \geq 10$, so the condition is met.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>The Large Counts condition requires verifying that both $np \geq 10$ AND $n(1-p) \geq 10$. You must calculate and state both products explicitly. Choice A confuses this with the $n \geq 30$ rule for the CLT (different condition, different context). Choice B describes why the condition might be easy to meet but doesn't formally check it. Choice C describes the 10% condition (independence), not the large counts condition.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 3.</strong> Among all US high school seniors, 68% plan to attend a 4-year college. A random sample of 150 seniors is taken. What is the probability that the sample proportion planning to attend college is less than 0.65?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. About 0.68</button>
+          <button class="choice-btn" data-choice="B">B. About 0.50</button>
+          <button class="choice-btn" data-choice="C">C. About 0.215</button>
+          <button class="choice-btn" data-choice="D">D. About 0.785</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p><strong>Check conditions:</strong> Random (stated), 10% condition (150 ≪ all US seniors), Large Counts: $150(0.68) = 102 \geq 10$ and $150(0.32) = 48 \geq 10$. All met.</p>
+          <p><strong>Sampling distribution:</strong> $\mu_{\hat{p}} = 0.68$, $\sigma_{\hat{p}} = \sqrt{0.68 \times 0.32 / 150} = \sqrt{0.00145} \approx 0.0381$</p>
+          <p><strong>Standardize:</strong> $z = \dfrac{0.65 - 0.68}{0.0381} = \dfrac{-0.03}{0.0381} \approx -0.79$</p>
+          <p>$P(\hat{p} < 0.65) = P(Z < -0.79) \approx 0.215$</p>
+          <p>There is approximately a 21.5% chance of getting a sample proportion below 0.65.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="5-2">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="5-1-intro-sampling.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Introduction to Sampling Distributions</span></span>
+      </a>
+      <a href="5-3-mean-dist.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Sampling Distribution of Sample Mean</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

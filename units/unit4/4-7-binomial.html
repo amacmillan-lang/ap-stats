@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4-7: Binomial Distribution – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="4-7">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 4</a>
+        <span>›</span>
+        <span>Binomial Distribution</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 4 · Lesson 7</div>
+      <h1>Binomial Distribution</h1>
+      <p>The binomial distribution models the count of successes in a fixed number of independent trials, each with the same probability of success. It is one of the most heavily tested topics on the AP Statistics exam.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Verify BINS conditions for the binomial setting</li>
+        <li>Compute binomial probabilities using $P(X = k) = \binom{n}{k}p^k(1-p)^{n-k}$</li>
+        <li>Calculate and interpret the mean $\mu_X = np$ and standard deviation $\sigma_X = \sqrt{np(1-p)}$</li>
+        <li>Compute cumulative binomial probabilities using technology</li>
+        <li>Apply the 10% condition for sampling without replacement</li>
+      </ul>
+    </div>
+
+    <h2>The Binomial Setting: BINS</h2>
+    <p>Before using the binomial distribution, verify that all four BINS conditions are met:</p>
+
+    <div class="definition">
+      <strong>B — Binary:</strong> Each trial has exactly two possible outcomes — "success" or "failure." (The labels are arbitrary; success is simply whichever outcome we are counting.)
+    </div>
+    <div class="definition">
+      <strong>I — Independent:</strong> The outcome of one trial does not affect the probability of success on any other trial.
+    </div>
+    <div class="definition">
+      <strong>N — Number fixed:</strong> The total number of trials, $n$, is fixed in advance.
+    </div>
+    <div class="definition">
+      <strong>S — Same probability:</strong> The probability of success, $p$, is the same for every trial.
+    </div>
+
+    <div class="tip">
+      <strong>10% Condition:</strong> When sampling without replacement, the independence condition (I) is technically violated because removing one individual changes the probabilities for the remaining draws. However, if the sample size $n$ is no more than 10% of the population ($n \leq 0.10N$), the probability changes are negligible and we can treat the trials as approximately independent — the binomial is a good approximation.
+    </div>
+
+    <div class="example">
+      <strong>Example: Checking BINS</strong>
+      <p>A factory produces light bulbs. Based on long-run data, 5% of bulbs are defective. An inspector randomly selects 20 bulbs to test. Let $X$ = number of defective bulbs.</p>
+      <ul>
+        <li><strong>B:</strong> Each bulb is either defective (success) or not defective (failure). ✓</li>
+        <li><strong>I:</strong> Whether one bulb is defective does not affect others (independent manufacturing). ✓</li>
+        <li><strong>N:</strong> Fixed number of trials: $n = 20$. ✓</li>
+        <li><strong>S:</strong> Same probability: $p = 0.05$ for each bulb. ✓</li>
+      </ul>
+      <p>All four conditions are met. $X \sim B(20, 0.05)$.</p>
+    </div>
+
+    <h2>Binomial Probability Formula</h2>
+
+    <div class="formula-box">
+      <strong>Binomial Probability</strong>
+      $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$
+      <p>where:</p>
+      <ul>
+        <li>$n$ = number of trials</li>
+        <li>$k$ = number of successes (where $k = 0, 1, 2, \ldots, n$)</li>
+        <li>$p$ = probability of success on each trial</li>
+        <li>$\binom{n}{k} = \dfrac{n!}{k!(n-k)!}$ = binomial coefficient (number of ways to choose $k$ successes from $n$ trials)</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <strong>Example: Computing a Binomial Probability</strong>
+      <p>Using $X \sim B(20, 0.05)$ from above, find the probability that exactly 2 of the 20 bulbs are defective.</p>
+      $$P(X = 2) = \binom{20}{2}(0.05)^2(0.95)^{18}$$
+      $$= \frac{20!}{2! \cdot 18!}(0.0025)(0.95)^{18}$$
+      $$= 190 \times 0.0025 \times 0.3972 \approx 0.1887$$
+      <p>There is approximately an 18.9% chance that exactly 2 of the 20 bulbs are defective.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Interpreting $\binom{n}{k}$:</strong> The binomial coefficient counts the number of different orderings in which $k$ successes can occur in $n$ trials. For example, $\binom{5}{2} = 10$ means there are 10 different ways to get exactly 2 successes in 5 trials (SSFFF, SFSFF, SFFSF, etc.). Each arrangement has probability $p^2(1-p)^3$, so we multiply by 10 to get the total probability.
+    </div>
+
+    <h2>Mean and Standard Deviation of a Binomial</h2>
+
+    <div class="formula-box">
+      <strong>Mean (Expected Value)</strong>
+      $$\mu_X = np$$
+
+      <strong>Standard Deviation</strong>
+      $$\sigma_X = \sqrt{np(1-p)}$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Mean and Standard Deviation</strong>
+      <p>For $X \sim B(20, 0.05)$:</p>
+      $$\mu_X = np = 20 \times 0.05 = 1 \text{ defective bulb (on average)}$$
+      $$\sigma_X = \sqrt{np(1-p)} = \sqrt{20 \times 0.05 \times 0.95} = \sqrt{0.95} \approx 0.975 \text{ bulbs}$$
+      <p><strong>Interpretation:</strong> On average, we expect 1 defective bulb among the 20 inspected, with a standard deviation of about 0.975 bulbs.</p>
+    </div>
+
+    <h2>Cumulative Binomial Probabilities</h2>
+    <p>Often we need probabilities like $P(X \leq k)$, $P(X \geq k)$, or $P(a \leq X \leq b)$. These are sums of individual binomial probabilities and are best calculated with technology.</p>
+
+    <div class="example">
+      <strong>Calculator: binomcdf</strong>
+      <p>On a TI-84 calculator:</p>
+      <ul>
+        <li><code>binompdf(n, p, k)</code> computes $P(X = k)$</li>
+        <li><code>binomcdf(n, p, k)</code> computes $P(X \leq k)$ (cumulative, from 0 to k)</li>
+      </ul>
+      <p><strong>Example:</strong> For $X \sim B(20, 0.05)$, find $P(X \leq 2)$:</p>
+      <p><code>binomcdf(20, 0.05, 2)</code> ≈ 0.9245</p>
+      <p>Find $P(X \geq 3)$: $1 - P(X \leq 2) = 1 - 0.9245 = 0.0755$</p>
+    </div>
+
+    <div class="tip">
+      <strong>Interactive Visualization:</strong> Use the Binomial Explorer in the course tools to see how the shape of the binomial distribution changes as you vary $n$ and $p$. Notice how the distribution becomes more symmetric as $n$ increases and how $p = 0.5$ gives the most symmetric distribution for any fixed $n$.
+    </div>
+
+    <h2>Normal Approximation to the Binomial</h2>
+    <div class="definition">
+      When both $np \geq 10$ and $n(1-p) \geq 10$, the binomial distribution is approximately normal with mean $\mu = np$ and standard deviation $\sigma = \sqrt{np(1-p)}$. This connects to the Central Limit Theorem discussed in Unit 5.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 1.</strong> A basketball player makes free throws with probability 0.72. In her next 15 free throw attempts, what is the probability she makes exactly 10?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $(0.72)^{10}(0.28)^5$</button>
+          <button class="choice-btn" data-choice="B">B. $\binom{15}{10}(0.72)^{10}$</button>
+          <button class="choice-btn" data-choice="C">C. $\binom{15}{10}(0.72)^{10}(0.28)^5 \approx 0.179$</button>
+          <button class="choice-btn" data-choice="D">D. $\binom{15}{5}(0.28)^5(0.72)^{10} \times 2$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>This is a binomial setting: $n = 15$, $k = 10$, $p = 0.72$.</p>
+          $$P(X = 10) = \binom{15}{10}(0.72)^{10}(0.28)^5$$
+          $$= 3003 \times (0.0374)(0.0172) \approx 3003 \times 0.000643 \approx 0.179$$
+          <p>Note: $\binom{15}{10} = \binom{15}{5} = 3003$. Both A and B are missing required factors. D doubles the formula, which is wrong.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 2.</strong> A multiple-choice test has 20 questions, each with 4 choices (one correct). A student guesses randomly on every question. Let $X$ = number of correct answers. What are the mean and standard deviation of $X$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\mu = 4, \sigma = 4$</button>
+          <button class="choice-btn" data-choice="B">B. $\mu = 5, \sigma \approx 1.94$</button>
+          <button class="choice-btn" data-choice="C">C. $\mu = 5, \sigma = 5$</button>
+          <button class="choice-btn" data-choice="D">D. $\mu = 0.25, \sigma \approx 0.43$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>$n = 20$, $p = 0.25$ (probability of guessing correctly on one question).</p>
+          $$\mu = np = 20 \times 0.25 = 5$$
+          $$\sigma = \sqrt{np(1-p)} = \sqrt{20 \times 0.25 \times 0.75} = \sqrt{3.75} \approx 1.94$$
+          <p><strong>Interpretation:</strong> A random guesser expects to get 5 correct answers on average, with a standard deviation of about 1.94 questions.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> Studies show that 30% of adults in a city get a flu shot each year. In a random sample of 10 adults, what is the probability that at least 4 get flu shots? (Use technology or exact computation.)</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $P(X = 4) \approx 0.200$</button>
+          <button class="choice-btn" data-choice="B">B. $P(X \leq 4) \approx 0.850$</button>
+          <button class="choice-btn" data-choice="C">C. $P(X \geq 4) \approx 0.650$</button>
+          <button class="choice-btn" data-choice="D">D. $P(X \geq 4) = 1 - P(X \leq 3) \approx 0.350$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>$X \sim B(10, 0.30)$. "At least 4" means $P(X \geq 4) = 1 - P(X \leq 3)$.</p>
+          <p>Using binomcdf(10, 0.30, 3) ≈ 0.6496</p>
+          <p>So $P(X \geq 4) = 1 - 0.6496 \approx 0.350$.</p>
+          <p>Alternatively: $P(X \geq 4) = P(X=4) + P(X=5) + \ldots + P(X=10) \approx 0.200 + 0.103 + 0.037 + 0.009 + 0.001 + \ldots \approx 0.350$</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="4-7">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="4-6-combining-rv.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Combining Random Variables</span></span>
+      </a>
+      <a href="4-8-geometric.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Geometric Distribution</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

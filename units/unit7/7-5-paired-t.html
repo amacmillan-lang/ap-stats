@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-5: Paired t Procedures – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-5">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7 · Lesson 5</span>
+      <h1>Paired t Procedures</h1>
+      <p class="lesson-subtitle">When two measurements are naturally linked, we analyze their differences with one-sample t-methods.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Identify situations that call for paired t-procedures</li>
+        <li>Compute differences and summarize them ($\bar{d}$, $s_d$)</li>
+        <li>Apply one-sample t-procedures to the differences</li>
+        <li>Interpret the results in context</li>
+        <li>Distinguish between paired and two-sample situations</li>
+      </ul>
+    </section>
+
+    <h2>1. When to Use Paired t</h2>
+    <p>Sometimes we have two groups of measurements, but the measurements are <strong>linked in pairs</strong> rather than being independent. Common situations:</p>
+    <ul>
+      <li><strong>Before/after:</strong> Measuring the same subjects before and after a treatment</li>
+      <li><strong>Matched pairs:</strong> Two subjects deliberately matched on characteristics (age, gender, weight) and assigned to different treatments</li>
+      <li><strong>Two measurements on the same subject:</strong> Right eye vs. left eye, left hand vs. right hand</li>
+    </ul>
+
+    <div class="definition">
+      <strong>Paired Data</strong>
+      <p>Data are <strong>paired</strong> when each observation in one group is naturally linked to exactly one observation in the other group. The pairs should be selected randomly.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Key identification test:</strong> Ask yourself — "Does knowing measurement 1 for a specific subject give me information about measurement 2 for that same subject?" If yes, the data are paired. If the two groups are completely separate and the pairing is arbitrary, use two-sample t.
+    </div>
+
+    <h2>2. The Key Idea: Reduce to One-Sample</h2>
+    <p>The power of the paired t-approach is that it reduces a two-sample problem to a one-sample problem. Instead of analyzing two sets of measurements, we:</p>
+    <ol>
+      <li>Compute the <strong>difference</strong> for each pair: $d_i = x_{1i} - x_{2i}$ (or after $-$ before)</li>
+      <li>Analyze the set of differences $\{d_1, d_2, \ldots, d_n\}$ using one-sample t-methods</li>
+      <li>The parameter of interest is $\mu_d$ = the true mean difference</li>
+    </ol>
+
+    <div class="formula-box">
+      <strong>Paired t-Confidence Interval</strong>
+      $$\bar{d} \pm t^* \cdot \frac{s_d}{\sqrt{n}}$$
+      <p>where $\bar{d}$ = sample mean of differences, $s_d$ = sample standard deviation of differences, $n$ = number of pairs, df $= n - 1$.</p>
+    </div>
+
+    <div class="formula-box">
+      <strong>Paired t Test Statistic</strong>
+      $$t = \frac{\bar{d} - \mu_0}{s_d/\sqrt{n}}$$
+      <p>where $\mu_0$ is typically 0 (testing whether mean difference = 0), df $= n - 1$.</p>
+    </div>
+
+    <h2>3. Conditions for Paired t</h2>
+    <ul>
+      <li><strong>Random:</strong> The pairs are randomly selected from the population (or subjects were randomly assigned to treatments)</li>
+      <li><strong>Normal:</strong> The population of differences is approximately normal ($n \geq 30$, or population of differences is normal, or graph of differences shows no severe skewness/outliers)</li>
+      <li><strong>Independent:</strong> The pairs are independent of each other (the 10% condition: $n \leq N/10$)</li>
+    </ul>
+
+    <h2>4. Worked Example — Confidence Interval</h2>
+    <div class="example">
+      <strong>Example:</strong> A fitness instructor wants to know whether a 6-week strength training program increases grip strength. She randomly selects 8 participants and measures their grip strength (in kg) before and after the program.
+      <table style="width:100%;border-collapse:collapse;margin-top:0.5em;margin-bottom:0.5em;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.4em;border:1px solid #ddd;">Participant</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Before</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">After</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Difference (After – Before)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">1</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">32</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">38</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+6</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">2</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">28</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">31</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+3</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">3</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">45</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">50</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+5</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">4</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">35</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">37</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+2</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">5</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">40</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">46</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+6</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">6</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">29</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">32</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+3</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">7</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">38</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">42</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+4</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">8</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">33</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">36</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">+3</td></tr>
+        </tbody>
+      </table>
+      The differences are: 6, 3, 5, 2, 6, 3, 4, 3. $\bar{d} = 32/8 = 4.0$ kg, $s_d \approx 1.51$ kg.<br><br>
+      Construct a 95% confidence interval for the true mean increase in grip strength.
+      <br><br>
+      <strong>Conditions:</strong>
+      <ul>
+        <li>Random: Randomly selected participants ✓</li>
+        <li>Normal: $n = 8 < 30$, but the differences (2, 3, 3, 3, 4, 5, 6, 6) are roughly symmetric with no outliers ✓</li>
+        <li>Independent: 8 participants is less than 10% of all potential participants ✓</li>
+      </ul>
+      df $= n - 1 = 7$, $t^*(7) = 2.365$ for 95%<br>
+      $$\bar{d} \pm t^* \cdot \frac{s_d}{\sqrt{n}} = 4.0 \pm 2.365 \cdot \frac{1.51}{\sqrt{8}} = 4.0 \pm 2.365 \cdot 0.534 = 4.0 \pm 1.26 = (2.74,\ 5.26)$$
+      <strong>Interpretation:</strong> We are 95% confident that the true mean increase in grip strength after the 6-week program is between 2.74 kg and 5.26 kg.
+    </div>
+
+    <h2>5. Paired vs. Two-Sample: Which to Use?</h2>
+    <div class="formula-box">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.6em;border:1px solid #ddd;">Paired t</th>
+            <th style="padding:0.6em;border:1px solid #ddd;">Two-Sample t</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">Same subjects measured twice (before/after)</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Two separate, independent groups</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">Subjects matched on relevant characteristics</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Groups formed independently</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">Both groups have the same $n$ (number of pairs)</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Groups can have different $n_1$ and $n_2$</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5em;border:1px solid #ddd;">Parameter: $\mu_d$ (mean difference)</td>
+            <td style="padding:0.5em;border:1px solid #ddd;">Parameter: $\mu_1 - \mu_2$ (difference in means)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warning">
+      <strong>Using two-sample t when you should use paired t is a serious error.</strong> Paired designs reduce variability by controlling for differences between subjects. Using two-sample t on paired data ignores this advantage and can produce misleading conclusions.
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> Ten students take a practice SAT before and after a tutoring program. Their score improvements (after $-$ before) have $\bar{d} = 45$ points and $s_d = 30$ points. A test of $H_0: \mu_d = 0$ vs. $H_a: \mu_d > 0$ gives what test statistic?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $t = 45/(30/\sqrt{9}) = 4.50$, df $= 9$</button>
+          <button class="choice-btn" data-choice="B">B. $t = 45/(30/\sqrt{10}) = 4.74$, df $= 9$</button>
+          <button class="choice-btn" data-choice="C">C. $t = 45/(30/\sqrt{10}) = 4.74$, df $= 10$</button>
+          <button class="choice-btn" data-choice="D">D. $z = 45/(30/\sqrt{10}) = 4.74$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The test statistic for a paired t-test is $t = \bar{d}/(s_d/\sqrt{n}) = 45/(30/\sqrt{10}) = 45/9.487 = 4.74$. The degrees of freedom are $n - 1 = 10 - 1 = 9$. Choice A uses $\sqrt{9}$ instead of $\sqrt{10}$. Choice C uses df $= 10$ instead of $n - 1 = 9$. We use t (not z) because $\sigma_d$ is unknown.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A researcher records the resting heart rates (bpm) of 15 patients before and after a 8-week meditation course. This is an example of:</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. A two-sample t-procedure, because there are two sets of measurements</button>
+          <button class="choice-btn" data-choice="B">B. A two-proportion z-procedure, because heart rate is a proportion</button>
+          <button class="choice-btn" data-choice="C">C. A paired t-procedure, because each patient's before and after measurements are linked</button>
+          <button class="choice-btn" data-choice="D">D. A chi-square test, because we are comparing two groups</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> This is clearly a before/after study on the same 15 patients — each "before" measurement is naturally paired with the "after" measurement from the same person. The data are not independent between groups (knowing a patient's before measurement tells us something about their baseline health, which affects their after measurement). Paired t is the correct procedure. Using two-sample t would be incorrect because it would treat the measurements as independent.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <p><strong>3.</strong> A 95% paired t-confidence interval for the mean difference in blood pressure readings (lying down minus standing) for a sample of 20 adults is $(-3.1,\ 8.5)$ mmHg. What can we conclude about the hypothesis test $H_0: \mu_d = 0$ vs. $H_a: \mu_d \neq 0$ at $\alpha = 0.05$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Fail to reject $H_0$; 0 is in the confidence interval, so there is not convincing evidence of a difference.</button>
+          <button class="choice-btn" data-choice="B">B. Reject $H_0$; the interval contains positive values, so lying down gives higher readings.</button>
+          <button class="choice-btn" data-choice="C">C. Reject $H_0$; the sample mean difference is positive.</button>
+          <button class="choice-btn" data-choice="D">D. Fail to reject $H_0$; the confidence interval is too wide to be useful.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A.</strong> A two-sided test at $\alpha = 0.05$ is equivalent to checking whether the null value falls inside or outside the 95% CI. The null value is $\mu_d = 0$, and 0 falls inside the interval $(-3.1,\ 8.5)$. Therefore, we fail to reject $H_0$ — there is not convincing evidence of a difference in blood pressure between lying and standing positions. Choice B incorrectly uses the sign of values in the interval as a reason to reject.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="7-5">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="7-4-two-sample-t.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Two-Sample t Procedures</span></span>
+      </a>
+      <a href="../unit8/index.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Unit 8: Chi-Square Tests</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

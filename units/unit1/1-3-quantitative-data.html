@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.3 Representing Quantitative Data | AP Statistics</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="1-3">
+<button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <nav class="topbar">
+      <a href="../../index.html">AP Statistics</a>
+      <span class="sep">/</span>
+      <a href="index.html">Unit 1</a>
+      <span class="sep">/</span>
+      <span>1.3 Quantitative Data</span>
+    </nav>
+    <div class="content">
+
+      <div class="page-header">
+        <div class="unit-tag">Unit 1 · Lesson 3</div>
+        <h1>Representing Quantitative Data</h1>
+        <div class="lesson-meta"><span>25 min</span></div>
+      </div>
+
+      <div class="objectives">
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Construct and interpret dotplots and stem-and-leaf plots</li>
+          <li>Create and interpret histograms, including choosing appropriate bin widths</li>
+          <li>Compare distributions using back-to-back stem-and-leaf plots</li>
+        </ul>
+      </div>
+
+      <h2>Dotplots</h2>
+      <p>A <strong>dotplot</strong> places each data value as a dot above a number line. Each dot represents one observation. Dotplots work best for small datasets.</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>Quiz scores (out of 10): 7, 8, 8, 9, 7, 6, 10, 8, 9, 7</p>
+        <p>Plot: <code>6·  7···  8···  9··  10·</code></p>
+        <p>You can immediately see that 8 is the most common score, and the distribution is roughly symmetric.</p>
+      </div>
+
+      <h2>Stem-and-Leaf Plots</h2>
+      <p>A <strong>stem-and-leaf plot</strong> splits each value into a stem (leading digit(s)) and a leaf (last digit). It preserves actual data values while showing the shape of the distribution.</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>Ages of people at a meeting: 22, 25, 28, 31, 33, 35, 35, 41, 45, 52</p>
+        <pre style="background:var(--bg);padding:12px;border-radius:6px;font-size:.9rem;line-height:1.8">
+Stem | Leaf
+  2  | 2 5 8
+  3  | 1 3 5 5
+  4  | 1 5
+  5  | 2</pre>
+        <p>Key: 3 | 1 = 31 years old</p>
+      </div>
+
+      <p>For comparing two groups, use a <strong>back-to-back stem-and-leaf plot</strong> with a shared stem in the middle and leaves extending left and right.</p>
+
+      <h2>Histograms</h2>
+      <p>A <strong>histogram</strong> displays quantitative data by dividing the range into equal-width intervals (called <strong>classes</strong> or <strong>bins</strong>) and drawing a bar for each bin whose height = frequency or relative frequency.</p>
+
+      <p>Key features:</p>
+      <ul>
+        <li>Bars touch (no gaps) — this shows that the data is continuous</li>
+        <li>The <em>width</em> of each bar represents the bin interval</li>
+        <li>The <em>height</em> (or area) represents frequency</li>
+        <li>Choosing too few bins hides detail; too many bins creates noise</li>
+      </ul>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>A good rule of thumb:</strong> Use roughly √n bins where n is the number of data values, but always adjust for context.</div>
+      </div>
+
+      <!-- INTERACTIVE HISTOGRAM -->
+      <div class="interactive">
+        <div class="interactive-hdr">⬡ Interactive: Histogram Explorer</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Type or paste space-separated numbers below, then see the histogram update in real time.</p>
+        <canvas id="hist-canvas" height="220"></canvas>
+        <div class="controls" style="margin-top:12px">
+          <div style="flex:1">
+            <label style="font-size:.72rem;color:var(--muted);font-weight:500;display:block;margin-bottom:4px">Data values (space or comma separated)</label>
+            <input id="hist-input" type="text"
+              value="12 15 18 14 20 22 19 17 16 21 23 18 15 14 25 20 19 16 17 22"
+              style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--font-mono);font-size:.82rem;background:var(--surface)">
+          </div>
+        </div>
+      </div>
+
+      <h2>Reading a Histogram</h2>
+      <p>When you look at a histogram, ask: What is the shape? Are there outliers? Where is the center? How spread out is it? (You'll learn the formal SOCS framework in the next lesson.)</p>
+
+      <div class="example">
+        <div class="example-label">Example</div>
+        <p>A histogram of household incomes in the US would be <em>right-skewed</em> — most households earn moderate amounts, but a few earn extremely high incomes, pulling the right tail out.</p>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Choosing Bin Width</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>Bin width dramatically changes what a histogram "looks like." With too-wide bins, all the data falls into a few bars and detail is lost. With too-narrow bins, every bar has height 0 or 1 and you see noise, not pattern.</p>
+          <p>There is no single "correct" bin width. The Sturges rule (k = 1 + log₂n bins), the Freedman-Diaconis rule, and Scott's rule all give different answers. The goal is to show the true shape of the data clearly.</p>
+          <p>On the AP exam, you'll typically be given the histogram — you need to interpret it, not construct it. But understanding bin width helps you read them critically.</p>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <div class="dd-hdr">
+          <span class="dd-pill">Deep Dive</span>
+          <span>Relative Frequency Histograms</span>
+          <svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="dd-body">
+          <p>A <strong>relative frequency histogram</strong> uses proportion on the y-axis instead of count. The shape is identical to a frequency histogram — only the y-axis scale changes.</p>
+          <p>Relative frequency histograms are useful for comparing two distributions of different sizes, since both have y-axes that top out at 1 (or 100%).</p>
+        </div>
+      </div>
+
+      <!-- PRACTICE -->
+      <div class="practice-section">
+        <h2>Practice Problems</h2>
+
+        <div class="problem" data-answer="B">
+          <div class="problem-num">Problem 1</div>
+          <div class="problem-text">Which of the following is TRUE about histograms vs. bar charts?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Histograms have gaps between bars; bar charts do not</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Histograms have no gaps between bars; bar charts have gaps</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Both histograms and bar charts are used for categorical data</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Histograms can only show relative frequency</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>B.</strong> Histograms are for quantitative (continuous) data — adjacent bars touch, showing no gap between intervals. Bar charts are for categorical data and include gaps to show that categories are distinct groups, not a continuum.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="C">
+          <div class="problem-num">Problem 2</div>
+          <div class="problem-text">A stem-and-leaf plot shows:<br>
+          <code style="display:block;margin:8px 0;padding:8px;background:var(--bg);border-radius:4px">1 | 3 5 8<br>2 | 0 2 6 9<br>3 | 1 4</code>
+          How many data values are there, and what is the largest value?</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 9 values; largest is 34</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 10 values; largest is 41</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 9 values; largest is 34</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 9 values; largest is 39</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>A/C — 9 values; largest is 34.</strong> Count leaves: 3 + 4 + 2 = 9. The last stem is 3, last leaf is 4, so the largest value is 34.</p>
+          </div>
+        </div>
+
+        <div class="problem" data-answer="D">
+          <div class="problem-num">Problem 3</div>
+          <div class="problem-text">A histogram shows that most values are bunched on the left with a long tail extending to the right. This distribution is described as:</div>
+          <div class="choices">
+            <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> Left-skewed (negatively skewed)</button>
+            <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> Symmetric</button>
+            <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> Bimodal</button>
+            <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> Right-skewed (positively skewed)</button>
+          </div>
+          <button class="reveal-btn">Show Solution</button>
+          <div class="solution">
+            <div class="solution-label">Solution</div>
+            <p><strong>D — Right-skewed.</strong> The <em>tail</em> points to the right, so it is right-skewed (or positively skewed). The bulk of the data is on the left, but there are some large values pulling the distribution to the right. Income distributions are the classic example.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mark-done-wrap">
+        <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="1-2-categorical-data.html" class="lnav-btn prev">
+          <span class="lnav-arrow">←</span>
+          <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Representing Categorical Data</span></span>
+        </a>
+        <a href="1-4-describing.html" class="lnav-btn next">
+          <span class="lnav-arrow">→</span>
+          <span><span class="lnav-lbl">Next</span><span class="lnav-title">Describing Distributions (SOCS)</span></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="../../js/app.js"></script>
+<script src="../../js/visualizations.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    histogramExplorer('hist-canvas','hist-input');
+  });
+</script>
+</body>
+</html>

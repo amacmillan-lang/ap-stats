@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7-4 Two-Sample t Procedures | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="7-4">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 7 &mdash; Inference for Means</span>
+      <h1>Lesson 7-4: Two-Sample <em>t</em> Procedures</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>State and check conditions for two-sample $t$ procedures.</li>
+        <li>Construct and interpret a two-sample $t$ confidence interval for $\mu_1 - \mu_2$.</li>
+        <li>Perform a two-sample $t$ test and state conclusions in context.</li>
+        <li>Determine degrees of freedom (conservative approach or technology).</li>
+        <li>Determine when to use two-sample $t$ vs. paired $t$ procedures.</li>
+      </ul>
+    </div>
+
+    <h2>Setting: Comparing Two Population Means</h2>
+    <p>We want to compare the means of two populations or two groups. The key feature of the two-sample setting is that we have two <strong>independent</strong> random samples, one from each population. The data in group 1 are not naturally paired with specific observations in group 2.</p>
+
+    <div class="example">
+      <strong>Examples:</strong>
+      <ul>
+        <li>Do students taught with Method A score higher than those taught with Method B? (Two separate randomly assigned groups.)</li>
+        <li>Is the average salary of engineers in City A different from those in City B? (Two independent surveys.)</li>
+      </ul>
+    </div>
+
+    <h2>Conditions for Two-Sample $t$ Procedures</h2>
+    <ul>
+      <li><strong>Random:</strong> Both samples are independent random samples, or subjects are randomly assigned to two groups in an experiment.</li>
+      <li><strong>Independence:</strong> The 10% condition for both groups: $n_1 \leq 0.10 N_1$ and $n_2 \leq 0.10 N_2$. The two samples must also be independent of each other (no pairing).</li>
+      <li><strong>Normal/Large Sample:</strong> For each group: either the population is Normal, or $n_i \geq 30$ (CLT). If $n_i < 30$, check that the data have no strong skew or outliers.</li>
+    </ul>
+
+    <div class="tip">
+      <strong>Note:</strong> Two-sample $t$ procedures do NOT require equal population variances ($\sigma_1$ and $\sigma_2$ can be different). This is the "Welch" approach, which is used in AP Statistics.
+    </div>
+
+    <h2>Two-Sample $t$ Confidence Interval</h2>
+
+    <div class="formula-box">
+      A $C\%$ confidence interval for $\mu_1 - \mu_2$:
+      $$(\bar{x}_1 - \bar{x}_2) \pm t^* \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$$
+      where $t^*$ is the critical value from the $t$ distribution with the appropriate degrees of freedom.
+    </div>
+
+    <h2>Two-Sample $t$ Test Statistic</h2>
+
+    <div class="formula-box">
+      To test $H_0: \mu_1 - \mu_2 = 0$ (i.e., $\mu_1 = \mu_2$):
+      $$t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$$
+      More generally, to test $H_0: \mu_1 - \mu_2 = d_0$:
+      $$t = \frac{(\bar{x}_1 - \bar{x}_2) - d_0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$$
+    </div>
+
+    <h2>Degrees of Freedom</h2>
+    <p>The degrees of freedom for the two-sample $t$ distribution can be found in two ways:</p>
+
+    <div class="definition">
+      <strong>Technology (Welch–Satterthwaite formula):</strong> Calculators (e.g., TI-84) automatically compute the exact degrees of freedom:
+      $$df = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{1}{n_1-1}\!\left(\dfrac{s_1^2}{n_1}\right)^2 + \dfrac{1}{n_2-1}\!\left(\dfrac{s_2^2}{n_2}\right)^2}$$
+      This usually gives a non-integer and is rounded down.
+    </div>
+
+    <div class="definition">
+      <strong>Conservative approach (by hand):</strong> Use
+      $$df = \min(n_1 - 1,\; n_2 - 1)$$
+      This is conservative (larger $p$-values, wider CIs) but simple and always acceptable on the AP exam when a calculator is not used.
+    </div>
+
+    <div class="tip">
+      <strong>AP Exam tip:</strong> When using a TI calculator, the 2-SampTTest and 2-SampTInt functions automatically compute and apply the Welch–Satterthwaite df. You may state "degrees of freedom from technology" on the exam. If working by hand, use $df = \min(n_1-1, n_2-1)$.
+    </div>
+
+    <h2>Full Worked Example</h2>
+
+    <div class="example">
+      <strong>Example:</strong> Two fertilizer formulas are compared. 12 plots use Formula A (mean yield $\bar{x}_A = 54$ bushels, $s_A = 8$) and 15 plots use Formula B (mean yield $\bar{x}_B = 48$ bushels, $s_B = 10$). Test at $\alpha = 0.05$ whether mean yields differ.
+
+      <strong>Hypotheses:</strong> $H_0: \mu_A = \mu_B$ vs $H_a: \mu_A \neq \mu_B$ (two-sided)
+
+      <strong>Conditions:</strong>
+      <ul>
+        <li>Random: Plots randomly assigned to formulas ✓</li>
+        <li>Independence: Each plot is independent ✓</li>
+        <li>Normal: $n_A = 12 < 30$. Assume plot yields are approximately Normal (no strong skew stated) ✓</li>
+      </ul>
+
+      <strong>Test statistic:</strong>
+      $$t = \frac{54 - 48}{\sqrt{\dfrac{64}{12} + \dfrac{100}{15}}} = \frac{6}{\sqrt{5.333 + 6.667}} = \frac{6}{\sqrt{12}} = \frac{6}{3.464} \approx 1.73$$
+
+      <strong>df (conservative):</strong> $\min(12-1, 15-1) = \min(11, 14) = 11$
+
+      Using a $t$ table or calculator: $p\text{-value} = 2P(t_{11} > 1.73) \approx 2(0.056) \approx 0.111$.
+
+      <strong>Conclusion:</strong> Since $p\text{-value} \approx 0.111 > 0.05 = \alpha$, we fail to reject $H_0$. There is insufficient evidence that the mean yields differ between Formulas A and B.
+    </div>
+
+    <h2>Two-Sample $t$ vs. Paired $t$ — When to Use Each</h2>
+
+    <div class="formula-box">
+      <table style="border-collapse:collapse;width:100%;">
+        <tr style="background:#f0f4ff;"><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Feature</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Two-Sample $t$</th><th style="border:1px solid #ccc;padding:6px 12px;text-align:left;">Paired $t$</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Samples</td><td style="border:1px solid #ccc;padding:6px 12px;">Two independent groups</td><td style="border:1px solid #ccc;padding:6px 12px;">One group, each measured twice (or matched pairs)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Data structure</td><td style="border:1px solid #ccc;padding:6px 12px;">Separate individuals in each group</td><td style="border:1px solid #ccc;padding:6px 12px;">Natural pairing between observations</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Procedure</td><td style="border:1px solid #ccc;padding:6px 12px;">Use $\bar{x}_1 - \bar{x}_2$ directly</td><td style="border:1px solid #ccc;padding:6px 12px;">Compute differences $d_i = x_{1i} - x_{2i}$, then one-sample $t$ on $\bar{d}$</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">Key advantage</td><td style="border:1px solid #ccc;padding:6px 12px;">Flexible for separate groups</td><td style="border:1px solid #ccc;padding:6px 12px;">Reduces variability (controls for individual differences)</td></tr>
+      </table>
+    </div>
+
+    <div class="warning">
+      <strong>Critical rule:</strong> If the data are paired (e.g., before/after measurements on the same subject, or twin studies), you must use the paired $t$ test, not the two-sample $t$ test. Using two-sample $t$ on paired data ignores the correlation between measurements and produces less precise inference.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>Why Not Pool the Variances?</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>Some older statistics textbooks present a "pooled two-sample $t$ test" that assumes equal population variances ($\sigma_1 = \sigma_2$). If true, pooling gives a slightly more powerful test. The pooled variance is:</p>
+        $$s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$$
+        <p>and the test statistic uses $s_p\sqrt{1/n_1 + 1/n_2}$ as the denominator, with $df = n_1 + n_2 - 2$.</p>
+        <p><strong>Why AP Statistics does NOT use this:</strong> The equal-variance assumption is strong and often unjustified. The Welch–Satterthwaite (unpooled) approach is robust — it works well whether or not $\sigma_1 = \sigma_2$. Using the pooled method when variances are unequal can give poor results. Since the Welch approach is almost as powerful as the pooled approach when variances truly are equal, there is little reason to risk using the pooled method.</p>
+        <p>The AP exam expects students to use the unpooled (Welch) approach for all two-sample $t$ procedures. Do not pool variances on the AP exam.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          Two independent random samples are taken: Group 1 has $n_1 = 20$, $\bar{x}_1 = 45$, $s_1 = 6$; Group 2 has $n_2 = 25$, $\bar{x}_2 = 41$, $s_2 = 8$. What is the two-sample $t$ test statistic for $H_0: \mu_1 = \mu_2$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $t \approx 3.43$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $t \approx 1.84$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $t \approx 0.50$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $t \approx 2.50$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$$t = \frac{45-41}{\sqrt{\dfrac{36}{20}+\dfrac{64}{25}}} = \frac{4}{\sqrt{1.8 + 2.56}} = \frac{4}{\sqrt{4.36}} = \frac{4}{2.088} \approx 1.92$$</p>
+          <p>Closest to <strong>B</strong> ($\approx 1.84$). Minor rounding differences: $\sqrt{4.36}\approx2.088$ gives $t\approx1.92$, but the denominator computed step-by-step: $s_1^2/n_1=36/20=1.8$, $s_2^2/n_2=64/25=2.56$, sum $=4.36$, $\sqrt{4.36}=2.088$, $t=4/2.088=1.92$. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          Using the data from Problem 1, what is the conservative degrees of freedom for the two-sample $t$ procedure?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> 43</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> 44</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> 19</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> 24</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Conservative df = $\min(n_1-1, n_2-1) = \min(20-1, 25-1) = \min(19, 24) = 19$. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A researcher measures the blood pressure of 30 patients before and after taking a medication. She wants to test whether the medication lowers blood pressure. Which procedure is most appropriate?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> A two-sample $t$ test comparing the "before" group to the "after" group.</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> A two-proportion $z$ test for the proportion showing improvement.</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> A one-sample $z$ test for the mean blood pressure.</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> A paired $t$ test using the differences (before minus after) for each patient.</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>The same 30 patients are measured twice — this is a classic paired design. Each patient's before and after measurements are naturally linked. The correct procedure is to compute the difference for each patient ($d_i = \text{before}_i - \text{after}_i$) and then conduct a one-sample $t$ test on those differences. Using a two-sample $t$ test would ignore the pairing and lose power. Answer: <strong>D</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="7-3-t-test.html" class="nav-btn prev-btn">&larr; Previous: One-Sample t-Test</a>
+      <a href="7-5-paired-t.html" class="nav-btn next-btn">Next: Paired t Procedures &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

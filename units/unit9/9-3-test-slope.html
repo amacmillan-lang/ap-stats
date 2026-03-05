@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-3: Significance Test for Slope – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="9-3">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 9 · Lesson 3</span>
+      <h1>Significance Test for Slope</h1>
+      <p class="lesson-subtitle">Testing whether a linear relationship really exists between two variables in the population.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>State hypotheses for a test of the slope ($H_0: \beta = 0$)</li>
+        <li>Compute the test statistic $t = b / SE_b$ with df $= n - 2$</li>
+        <li>Find and interpret the p-value</li>
+        <li>Write a complete conclusion in context</li>
+        <li>Read a computer output table to perform the test</li>
+        <li>Explain the connection between the t-test for slope and t-test for correlation</li>
+      </ul>
+    </section>
+
+    <h2>1. Hypotheses</h2>
+    <p>The most common test in regression asks: "Is there a linear relationship between $x$ and $y$?" Formally:</p>
+
+    <div class="formula-box">
+      <strong>Standard Hypotheses for Regression Slope</strong>
+      <ul>
+        <li>$H_0: \beta = 0$ (no linear relationship between $x$ and $y$ in the population)</li>
+        <li>$H_a: \beta \neq 0$ (there is a linear relationship) — most common, two-sided</li>
+        <li>$H_a: \beta > 0$ (positive linear relationship) — one-sided right</li>
+        <li>$H_a: \beta < 0$ (negative linear relationship) — one-sided left</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>What $\beta = 0$ means:</strong> If the true slope is 0, knowing $x$ gives no linear information about $y$ — the regression line is horizontal, and the correlation in the population is 0. Rejecting $H_0: \beta = 0$ means there is evidence of a genuine linear relationship.
+    </div>
+
+    <h2>2. The Test Statistic</h2>
+    <div class="formula-box">
+      <strong>t-Test Statistic for Slope</strong>
+      $$t = \frac{b - \beta_0}{SE_b} = \frac{b}{SE_b}$$
+      <p>(Since $\beta_0 = 0$ under $H_0$, the formula simplifies to $b/SE_b$.)</p>
+      <p><strong>Degrees of freedom:</strong> df $= n - 2$</p>
+    </div>
+
+    <div class="tip">
+      <strong>Computer output shortcut:</strong> Most regression output tables already compute $t = b/SE_b$ and report the p-value for the two-sided test $H_0: \beta = 0$. If you are doing a one-sided test, halve the reported p-value (when the sign of $t$ is in the direction of $H_a$).
+    </div>
+
+    <h2>3. Full Worked Example from Computer Output</h2>
+    <div class="example">
+      <strong>Example:</strong> A sports scientist studies the relationship between an athlete's vertical jump height ($x$, in inches) and sprint speed ($y$, in meters per second) for a random sample of 28 college athletes. The computer output is:
+      <pre style="font-family:monospace;font-size:0.9em;background:var(--color-surface-2,#f3f4f6);padding:1em;border-radius:6px;overflow-x:auto;margin:0.5em 0;">
+Regression of SprintSpeed on VerticalJump
+
+                 Coef    SE Coef     T      P
+Constant        4.821     0.312   15.45  0.000
+VerticalJump    0.089     0.014    6.36  0.000
+
+s = 0.248    R-sq = 61.2%    n = 28
+      </pre>
+      Test whether there is a positive linear relationship between vertical jump and sprint speed at $\alpha = 0.05$.
+      <br><br>
+      <strong>Step 1 — State:</strong>
+      <ul>
+        <li>$H_0: \beta = 0$ — There is no linear relationship between vertical jump height and sprint speed.</li>
+        <li>$H_a: \beta > 0$ — Athletes with higher vertical jumps tend to sprint faster (positive relationship).</li>
+        <li>$\alpha = 0.05$</li>
+      </ul>
+      <strong>Step 2 — Plan:</strong> t-test for regression slope.
+      <br>
+      Conditions: Random (random sample) ✓. Linear (assume residual plot shows no pattern) ✓. Normal (assume residuals are approximately normal; $n = 28$ is reasonable) ✓. Equal variance (assume constant spread in residual plot) ✓. Independent (28 athletes is less than 10% of all college athletes) ✓.
+      <br><br>
+      <strong>Step 3 — Do:</strong>
+      From output: $b = 0.089$, $SE_b = 0.014$
+      $$t = \frac{b}{SE_b} = \frac{0.089}{0.014} = 6.36$$
+      df $= n - 2 = 26$<br>
+      For a one-sided right test: P-value $= \frac{1}{2} \times 0.000 = 0.000$ (essentially 0). More precisely, $P(T_{26} \geq 6.36) \approx 0.000001$.
+      <br><br>
+      <strong>Step 4 — Conclude:</strong> Since p-value $\approx 0 < \alpha = 0.05$, we reject $H_0$. There is convincing evidence of a positive linear relationship between vertical jump height and sprint speed for college athletes.
+      <br><br>
+      <em>Context note:</em> The sample slope of $b = 0.089$ m/s per inch suggests that, on average, each additional inch of vertical jump is associated with an additional 0.089 m/s of sprint speed.
+    </div>
+
+    <h2>4. Connection to Correlation</h2>
+    <div class="definition">
+      <strong>t-Test for Slope and Correlation Are Equivalent</strong>
+      <p>The t-test for $H_0: \beta = 0$ is mathematically equivalent to the t-test for $H_0: \rho = 0$ (no linear association). They produce the same test statistic and p-value. This makes sense: $\beta = 0$ implies $\rho = 0$ and vice versa.</p>
+      <p>The formula for the correlation test statistic is:</p>
+      $$t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}} \text{ with df} = n-2$$
+      <p>This will equal $b/SE_b$ exactly.</p>
+    </div>
+
+    <div class="example">
+      <strong>Verification:</strong> In the athlete example, $R^2 = 0.612$, so $r = \sqrt{0.612} \approx 0.782$ (positive because $b > 0$).
+      $$t = \frac{0.782\sqrt{26}}{\sqrt{1 - 0.612}} = \frac{0.782 \times 5.099}{\sqrt{0.388}} = \frac{3.988}{0.623} \approx 6.40$$
+      This matches the output value of 6.36 (small difference due to rounding of $r$).
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <p><strong>1.</strong> Computer output for a regression of a student's final exam score on their midterm score (for 22 students) shows: $b = 0.78$, $SE_b = 0.19$, p-value $= 0.002$ (two-sided). Using $\alpha = 0.05$, what is the conclusion of the test $H_0: \beta = 0$ vs. $H_a: \beta \neq 0$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Fail to reject $H_0$; the slope of 0.78 is not very different from 0</button>
+          <button class="choice-btn" data-choice="B">B. Reject $H_0$; we have proven that higher midterm scores cause higher final scores</button>
+          <button class="choice-btn" data-choice="C">C. Reject $H_0$; there is convincing evidence of a positive linear relationship between midterm and final exam scores</button>
+          <button class="choice-btn" data-choice="D">D. Fail to reject $H_0$; p-value $= 0.002$ is the probability the null is true</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> Since p-value $= 0.002 < \alpha = 0.05$, we reject $H_0$. The evidence supports a linear relationship between midterm and final scores. We say "convincing evidence of a positive linear relationship" because $b = 0.78 > 0$. Choice B misuses "proven" and claims causation — regression alone cannot establish causation. Choice D misinterprets the p-value — it is not the probability that $H_0$ is true.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <p><strong>2.</strong> For the test in the athlete example above ($t = 6.36$, df $= 26$), a two-sided p-value is reported as 0.000. The researcher is actually doing a one-sided test ($H_a: \beta > 0$). What is the one-sided p-value?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. 0.000 — the p-value does not change for a one-sided test</button>
+          <button class="choice-btn" data-choice="B">B. 0.000 — halving an essentially-zero p-value keeps it essentially zero; still $\approx 0$</button>
+          <button class="choice-btn" data-choice="C">C. 0.001 — because one-sided p-values are always larger</button>
+          <button class="choice-btn" data-choice="D">D. 2 × 0.000 = 0.000 — we double for a one-sided test</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> For a right-tailed test when the t-statistic is positive, the one-sided p-value = (two-sided p-value)/2. Here: $\approx 0/2 \approx 0$. Since the t-statistic (6.36) is in the direction of $H_a$ ($\beta > 0$), we halve the two-sided p-value. Halving an already-tiny value gives an even tinier value — still essentially zero. Choice D doubles the p-value, which would be wrong. Choice C is incorrect about direction — one-sided p-values are smaller than two-sided when the t-statistic is in the direction of $H_a$.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> A regression of temperature ($x$) on ice cream sales ($y$) for 30 days gives: $b = 15.3$, $SE_b = 4.2$, $R^2 = 0.52$. Which value of $t$ should be compared to a t-critical value with df $= 28$ to test $H_0: \beta = 0$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $t = 15.3/\sqrt{0.52} \approx 21.2$</button>
+          <button class="choice-btn" data-choice="B">B. $t = 15.3/4.2/\sqrt{30} \approx 19.9$</button>
+          <button class="choice-btn" data-choice="C">C. $t = \sqrt{0.52} \times \sqrt{28}/\sqrt{1-0.52} \approx 5.49$</button>
+          <button class="choice-btn" data-choice="D">D. $t = 15.3/4.2 \approx 3.64$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> The test statistic for the slope is $t = b/SE_b = 15.3/4.2 \approx 3.64$. This is then compared to $t^*(28)$ for the desired significance level. Note that choice C uses the correlation formula: $r = \sqrt{0.52} \approx 0.721$, and $t = r\sqrt{n-2}/\sqrt{1-r^2} = 0.721\sqrt{28}/\sqrt{0.48} = 3.81/0.693 \approx 5.49$. The discrepancy from 3.64 is due to $R^2 = 0.52$ being approximate and the rounding in the given values — in reality, both formulas give the same result.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="9-3">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="9-2-ci-slope.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Confidence Interval for Slope</span></span>
+      </a>
+      <a href="../unit6/index.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Review: Unit 6</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

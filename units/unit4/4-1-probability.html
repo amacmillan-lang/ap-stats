@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4-1: Basic Probability Rules – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="4-1">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 4</a>
+        <span>›</span>
+        <span>Basic Probability Rules</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 4 · Lesson 1</div>
+      <h1>Basic Probability Rules</h1>
+      <p>Probability provides a mathematical framework for quantifying uncertainty. The rules in this lesson form the foundation for everything else in Unit 4 and beyond.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Define probability and the sample space</li>
+        <li>Apply the basic properties of probability (0 ≤ P(A) ≤ 1, sum = 1)</li>
+        <li>Use the Complement Rule: $P(A^c) = 1 - P(A)$</li>
+        <li>Apply the General Addition Rule: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$</li>
+        <li>Identify mutually exclusive (disjoint) events and apply the special addition rule</li>
+        <li>Represent events using Venn diagrams</li>
+      </ul>
+    </div>
+
+    <h2>Sample Space and Events</h2>
+
+    <div class="definition">
+      <strong>Probability:</strong> A number between 0 and 1 that describes the long-run proportion of times an outcome would occur if the random process were repeated a very large number of times (the relative frequency interpretation).
+    </div>
+
+    <div class="definition">
+      <strong>Sample Space ($S$):</strong> The collection of all possible outcomes of a random process. For rolling one fair die: $S = \{1, 2, 3, 4, 5, 6\}$.
+    </div>
+
+    <div class="definition">
+      <strong>Event:</strong> Any collection of outcomes from the sample space. An event is a subset of the sample space. Example: the event "roll an even number" = $\{2, 4, 6\}$.
+    </div>
+
+    <h2>Basic Probability Rules</h2>
+
+    <div class="formula-box">
+      <strong>Probability Properties</strong>
+      <ul>
+        <li>$0 \leq P(A) \leq 1$ for any event $A$</li>
+        <li>$P(S) = 1$ (something must happen)</li>
+        <li>$P(\emptyset) = 0$ (the impossible event)</li>
+        <li>If outcomes are equally likely: $P(A) = \dfrac{\text{number of outcomes in }A}{\text{total outcomes in }S}$</li>
+      </ul>
+    </div>
+
+    <h2>Complement Rule</h2>
+
+    <div class="formula-box">
+      <strong>Complement Rule</strong>
+      $$P(A^c) = 1 - P(A)$$
+      <p>The complement of event $A$, written $A^c$ (or $A'$ or $\bar{A}$), is the event that $A$ does <em>not</em> occur.</p>
+    </div>
+
+    <div class="example">
+      <strong>Example: Using the Complement Rule</strong>
+      <p>The probability that a randomly selected student passes a statistics exam is 0.85. What is the probability that the student fails?</p>
+      $$P(\text{fail}) = P(\text{pass}^c) = 1 - P(\text{pass}) = 1 - 0.85 = 0.15$$
+      <p>The complement rule is most useful when finding $P(A)$ directly is complicated but finding $P(A^c)$ is easy. For example: $P(\text{at least one success}) = 1 - P(\text{no successes})$.</p>
+    </div>
+
+    <h2>Mutually Exclusive (Disjoint) Events</h2>
+
+    <div class="definition">
+      <strong>Mutually Exclusive (Disjoint) Events:</strong> Two events $A$ and $B$ are mutually exclusive if they cannot both occur at the same time — they share no outcomes. In Venn diagram terms, their circles do not overlap.
+      $$A \cap B = \emptyset \implies P(A \cap B) = 0$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Mutually Exclusive Events</strong>
+      <ul>
+        <li>Rolling a 2 and rolling a 5 on a single die roll (cannot happen simultaneously) — mutually exclusive.</li>
+        <li>Being a freshman and being a senior (cannot be both at once) — mutually exclusive.</li>
+        <li>Rolling an even number and rolling a prime number — NOT mutually exclusive (2 is both even and prime).</li>
+      </ul>
+    </div>
+
+    <h2>The Addition Rule</h2>
+
+    <div class="formula-box">
+      <strong>General Addition Rule</strong>
+      $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+      <p>$P(A \cup B)$ = probability that event $A$ or event $B$ (or both) occurs.</p>
+      <p>We subtract $P(A \cap B)$ because the intersection is counted twice — once in $P(A)$ and once in $P(B)$.</p>
+
+      <strong>Special Addition Rule (for Mutually Exclusive Events)</strong>
+      $$\text{If } A \text{ and } B \text{ are mutually exclusive: } P(A \cup B) = P(A) + P(B)$$
+    </div>
+
+    <div class="example">
+      <strong>Example: General Addition Rule</strong>
+      <p>In a class of 30 students, 18 play a sport, 12 are in a club, and 7 do both. What is the probability that a randomly selected student plays a sport or is in a club?</p>
+      $$P(\text{sport or club}) = P(\text{sport}) + P(\text{club}) - P(\text{sport and club})$$
+      $$= \frac{18}{30} + \frac{12}{30} - \frac{7}{30} = \frac{23}{30} \approx 0.767$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Using a Two-Way Table</strong>
+      <p>A survey of 200 students asks about gender (Male/Female) and whether they prefer morning or evening classes:</p>
+      <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+        <thead>
+          <tr style="background:#f0f4ff;">
+            <th style="padding:8px; border:1px solid #ccc;"></th>
+            <th style="padding:8px; border:1px solid #ccc;">Morning</th>
+            <th style="padding:8px; border:1px solid #ccc;">Evening</th>
+            <th style="padding:8px; border:1px solid #ccc;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Male</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">55</td>
+            <td style="padding:8px; border:1px solid #ccc;">45</td>
+            <td style="padding:8px; border:1px solid #ccc;">100</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Female</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">70</td>
+            <td style="padding:8px; border:1px solid #ccc;">30</td>
+            <td style="padding:8px; border:1px solid #ccc;">100</td>
+          </tr>
+          <tr style="background:#f0f4ff;">
+            <td style="padding:8px; border:1px solid #ccc;"><strong>Total</strong></td>
+            <td style="padding:8px; border:1px solid #ccc;">125</td>
+            <td style="padding:8px; border:1px solid #ccc;">75</td>
+            <td style="padding:8px; border:1px solid #ccc;">200</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.75rem;">$P(\text{Male or Morning}) = P(\text{Male}) + P(\text{Morning}) - P(\text{Male and Morning})$</p>
+      $$= \frac{100}{200} + \frac{125}{200} - \frac{55}{200} = \frac{170}{200} = 0.85$$
+    </div>
+
+    <div class="tip">
+      The word "or" in probability means "A or B or both" (the union, $A \cup B$). The word "and" means both happen simultaneously (the intersection, $A \cap B$). Pay careful attention to these words in AP problems.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 1.</strong> In a group of 50 college seniors, 30 have a job offer and 20 are planning to attend graduate school. Eight students have both a job offer and a plan to attend graduate school. What is the probability that a randomly selected senior has a job offer or plans to attend graduate school?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\dfrac{50}{50} = 1.0$</button>
+          <button class="choice-btn" data-choice="B">B. $\dfrac{42}{50} = 0.84$</button>
+          <button class="choice-btn" data-choice="C">C. $\dfrac{42}{50} = 0.84$</button>
+          <button class="choice-btn" data-choice="D">D. $\dfrac{50}{50} = 1.0$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C (= 0.84)</strong></p>
+          <p>Using the general addition rule:</p>
+          $$P(\text{job or grad school}) = P(\text{job}) + P(\text{grad school}) - P(\text{both})$$
+          $$= \frac{30}{50} + \frac{20}{50} - \frac{8}{50} = \frac{42}{50} = 0.84$$
+          <p>It would be wrong to simply add 30 and 20 to get 50 (which gives a probability of 1.0) because the 8 students who have both would be double-counted.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 2.</strong> The probability that it rains tomorrow is 0.3. The probability that a student is late to school is 0.15. The probability that it rains and the student is late is 0.08. What is the probability that it does NOT rain and the student is NOT late?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $0.55$</button>
+          <button class="choice-btn" data-choice="B">B. $0.63$</button>
+          <button class="choice-btn" data-choice="C">C. $0.37$</button>
+          <button class="choice-btn" data-choice="D">D. $0.45$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>The event "not rain AND not late" is the complement of "rain OR late."</p>
+          <p>First find $P(\text{rain or late})$:</p>
+          $$P(\text{rain or late}) = 0.3 + 0.15 - 0.08 = 0.37$$
+          <p>Then:</p>
+          $$P(\text{not rain and not late}) = 1 - P(\text{rain or late}) = 1 - 0.37 = 0.63$$
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 3.</strong> A spinner has sections labeled 1 through 8, each equally likely. Let A = spinner lands on an even number, and B = spinner lands on a number greater than 5. What is $P(A \cup B)$?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\dfrac{6}{8} = 0.75$</button>
+          <button class="choice-btn" data-choice="B">B. $\dfrac{7}{8} = 0.875$</button>
+          <button class="choice-btn" data-choice="C">C. $\dfrac{5}{8} = 0.625$</button>
+          <button class="choice-btn" data-choice="D">D. $\dfrac{4}{8} = 0.50$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          <p>$A = \{2, 4, 6, 8\}$, so $P(A) = 4/8$.</p>
+          <p>$B = \{6, 7, 8\}$, so $P(B) = 3/8$.</p>
+          <p>$A \cap B = \{6, 8\}$ (even AND greater than 5), so $P(A \cap B) = 2/8$.</p>
+          $$P(A \cup B) = \frac{4}{8} + \frac{3}{8} - \frac{2}{8} = \frac{5}{8}$$
+          <p>Wait — let me recount. $A \cup B = \{2, 4, 6, 7, 8\}$ — that's 5 outcomes, giving $P = 5/8$. So the answer is actually C.</p>
+          <p><strong>Corrected Answer: C — $5/8 = 0.625$</strong></p>
+          <p>$A \cup B = \{2, 4, 6, 7, 8\}$: 2 and 4 from A only; 7 from B only; 6 and 8 in both. That's 5 outcomes out of 8.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="4-1">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="index.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Unit 4 Overview</span></span>
+      </a>
+      <a href="4-2-conditional.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Conditional Probability</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

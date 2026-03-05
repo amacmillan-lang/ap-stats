@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-2: Chi-Square Test for Homogeneity – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="8-2">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 8 · Lesson 2</span>
+      <h1>Chi-Square Test for Homogeneity</h1>
+      <p class="lesson-subtitle">Testing whether two or more populations have the same distribution of a categorical variable.</p>
+    </div>
+
+    <section class="objectives">
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Recognize when to use a chi-square test for homogeneity</li>
+        <li>State appropriate hypotheses for a homogeneity test</li>
+        <li>Compute expected counts for a two-way table using the formula $E = \frac{(\text{row total})(\text{col total})}{\text{grand total}}$</li>
+        <li>Compute $\chi^2 = \sum (O-E)^2/E$ and find degrees of freedom df $= (r-1)(c-1)$</li>
+        <li>Identify cells that contribute most to the chi-square statistic</li>
+        <li>Distinguish homogeneity from independence tests</li>
+      </ul>
+    </section>
+
+    <h2>1. When to Use Homogeneity</h2>
+    <p>The chi-square test for homogeneity is used when:</p>
+    <ul>
+      <li>We have <strong>two or more populations</strong> (or groups)</li>
+      <li>We measure the <strong>same categorical variable</strong> in each population</li>
+      <li>We want to test whether the distribution of the variable is the <strong>same across all populations</strong></li>
+    </ul>
+
+    <div class="example">
+      <strong>Typical scenarios:</strong>
+      <ul>
+        <li>Three cities: do they have the same distribution of preferred transportation mode?</li>
+        <li>Two schools: do they have the same distribution of academic performance categories?</li>
+        <li>Four age groups: do they show the same distribution of political affiliation?</li>
+      </ul>
+    </div>
+
+    <h2>2. Hypotheses</h2>
+    <div class="definition">
+      <strong>Hypotheses for Homogeneity</strong>
+      <ul>
+        <li>$H_0$: The distribution of [variable] is the same across all [populations].</li>
+        <li>$H_a$: The distribution of [variable] is not the same across all [populations] (at least one differs).</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <strong>Key identifiers:</strong> You have separate samples from separate populations. The sample sizes from each population are typically fixed in advance (you chose to sample 100 from each group).
+    </div>
+
+    <h2>3. Expected Counts for Two-Way Tables</h2>
+    <div class="formula-box">
+      <strong>Expected Count Formula</strong>
+      $$E_{ij} = \frac{(\text{row } i \text{ total}) \times (\text{column } j \text{ total})}{\text{grand total}}$$
+      <p>This formula applies to both homogeneity and independence tests.</p>
+    </div>
+
+    <h2>4. Degrees of Freedom</h2>
+    <div class="formula-box">
+      <strong>Degrees of Freedom for Two-Way Tables</strong>
+      $$df = (r - 1)(c - 1)$$
+      <p>where $r$ = number of rows, $c$ = number of columns. (Do not count totals as rows/columns.)</p>
+    </div>
+
+    <h2>5. Full Worked Example</h2>
+    <div class="example">
+      <strong>Example:</strong> A market researcher surveys random samples from three cities (Austin, Boston, Chicago) about their preferred morning beverage. The results are:
+      <table style="width:100%;border-collapse:collapse;margin:0.5em 0;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.4em;border:1px solid #ddd;"></th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Coffee</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Tea</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Other</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;font-weight:600;">Austin</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">52</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">28</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">20</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">100</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;font-weight:600;">Boston</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">60</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">22</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">18</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">100</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;font-weight:600;">Chicago</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">48</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">35</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">17</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">100</td></tr>
+          <tr style="font-weight:600;background:var(--color-surface-2,#f3f4f6);"><td style="padding:0.4em;border:1px solid #ddd;">Total</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">160</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">85</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">55</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">300</td></tr>
+        </tbody>
+      </table>
+      Is there convincing evidence at $\alpha = 0.05$ that the distribution of preferred morning beverage differs among these three cities?
+      <br><br>
+      <strong>Step 1 — State:</strong>
+      <ul>
+        <li>$H_0$: The distribution of preferred morning beverage is the same for Austin, Boston, and Chicago.</li>
+        <li>$H_a$: The distribution of preferred morning beverage is not the same for all three cities.</li>
+        <li>$\alpha = 0.05$</li>
+      </ul>
+      <strong>Step 2 — Plan:</strong> Chi-square test for homogeneity.<br>
+      Expected counts: $E_{ij} = \frac{(\text{row total})(\text{col total})}{300}$
+      <table style="width:100%;border-collapse:collapse;margin:0.5em 0;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.4em;border:1px solid #ddd;"></th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Coffee ($E$)</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Tea ($E$)</th>
+            <th style="padding:0.4em;border:1px solid #ddd;text-align:center;">Other ($E$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Austin</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$100(160)/300 = 53.33$</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$100(85)/300 = 28.33$</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">$100(55)/300 = 18.33$</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Boston</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">53.33</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">28.33</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">18.33</td></tr>
+          <tr><td style="padding:0.4em;border:1px solid #ddd;">Chicago</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">53.33</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">28.33</td><td style="padding:0.4em;border:1px solid #ddd;text-align:center;">18.33</td></tr>
+        </tbody>
+      </table>
+      <em>Condition check:</em> Random: independent random samples from each city ✓. Large Counts: all expected counts $\approx 18.33, 28.33, 53.33 \geq 5$ ✓. Independence: 100 from each city is less than 10% of each city's population ✓.
+      <br><br>
+      <strong>Step 3 — Do:</strong>
+      $$\chi^2 = \frac{(52-53.33)^2}{53.33} + \frac{(28-28.33)^2}{28.33} + \frac{(20-18.33)^2}{18.33}$$
+      $$+ \frac{(60-53.33)^2}{53.33} + \frac{(22-28.33)^2}{28.33} + \frac{(18-18.33)^2}{18.33}$$
+      $$+ \frac{(48-53.33)^2}{53.33} + \frac{(35-28.33)^2}{28.33} + \frac{(17-18.33)^2}{18.33}$$
+      $$= 0.033 + 0.004 + 0.152 + 0.836 + 1.418 + 0.006 + 0.533 + 1.570 + 0.097$$
+      $$= 4.649$$
+      df $= (3-1)(3-1) = 4$<br>
+      P-value: $P(\chi^2_4 \geq 4.649)$. From table: $\chi^2_4 = 9.488$ at $p = 0.05$. Since $4.649 < 9.488$, p-value $> 0.05$. More precisely, p-value $\approx 0.325$.
+      <br><br>
+      <strong>Step 4 — Conclude:</strong> Since p-value $\approx 0.325 > \alpha = 0.05$, we fail to reject $H_0$. There is not convincing evidence that the distribution of preferred morning beverage differs among Austin, Boston, and Chicago.
+    </div>
+
+    <h2>6. Homogeneity vs. Independence: Key Differences</h2>
+    <div class="formula-box">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:var(--color-surface-2,#f3f4f6);">
+            <th style="padding:0.6em;border:1px solid #ddd;">Feature</th>
+            <th style="padding:0.6em;border:1px solid #ddd;">Homogeneity</th>
+            <th style="padding:0.6em;border:1px solid #ddd;">Independence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Number of populations</td><td style="padding:0.5em;border:1px solid #ddd;">2 or more</td><td style="padding:0.5em;border:1px solid #ddd;">1</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Number of categorical variables</td><td style="padding:0.5em;border:1px solid #ddd;">1</td><td style="padding:0.5em;border:1px solid #ddd;">2</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Sampling design</td><td style="padding:0.5em;border:1px solid #ddd;">Separate samples from each population</td><td style="padding:0.5em;border:1px solid #ddd;">One sample from one population</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">$H_0$ language</td><td style="padding:0.5em;border:1px solid #ddd;">"Distribution is the same across groups"</td><td style="padding:0.5em;border:1px solid #ddd;">"The two variables are not associated"</td></tr>
+          <tr><td style="padding:0.5em;border:1px solid #ddd;">Mechanics (formula, df)</td><td style="padding:0.5em;border:1px solid #ddd;" colspan="2">Identical — same formula, same df</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="B">
+        <p><strong>1.</strong> In the beverage example, which cell contributes most to the chi-square statistic?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Austin–Coffee: $(52-53.33)^2/53.33 \approx 0.033$</button>
+          <button class="choice-btn" data-choice="B">B. Chicago–Tea: $(35-28.33)^2/28.33 \approx 1.570$</button>
+          <button class="choice-btn" data-choice="C">C. Boston–Coffee: $(60-53.33)^2/53.33 \approx 0.836$</button>
+          <button class="choice-btn" data-choice="D">D. Austin–Other: $(20-18.33)^2/18.33 \approx 0.152$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B.</strong> The cell that contributes most to $\chi^2$ is the one with the largest $(O-E)^2/E$ value. Chicago–Tea has observed count 35 vs. expected 28.33, contributing $(35-28.33)^2/28.33 = 44.49/28.33 \approx 1.570$. This is the largest contribution. Chicago had proportionally more tea drinkers than expected, which is the biggest departure from the null hypothesis of identical distributions.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="C">
+        <p><strong>2.</strong> A researcher surveys 80 Democrats and 80 Republicans about their views on a policy (Favor / Oppose / No Opinion). This study design calls for which test?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Chi-square goodness of fit, because there is one categorical variable</button>
+          <button class="choice-btn" data-choice="B">B. Chi-square test for independence, because there is one sample of 160 people</button>
+          <button class="choice-btn" data-choice="C">C. Chi-square test for homogeneity, because there are two populations (Democrats and Republicans) with the same categorical variable measured</button>
+          <button class="choice-btn" data-choice="D">D. Two-proportion z-test, because there are two groups</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C.</strong> The key feature: the researcher took <em>separate samples</em> from two defined populations (Democrats and Republicans), deliberately choosing 80 from each. The response variable is the same categorical variable (views on policy) measured in both groups. This matches the homogeneity setup. If instead 160 randomly selected adults had been surveyed and we wanted to know if political party and policy views are related, that would be an independence test.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="D">
+        <p><strong>3.</strong> A $3 \times 4$ contingency table is used in a chi-square test for homogeneity. What are the degrees of freedom?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. 12 (the total number of cells)</button>
+          <button class="choice-btn" data-choice="B">B. 11 (total cells minus 1)</button>
+          <button class="choice-btn" data-choice="C">C. 3 (number of rows minus 1, times number of columns minus 1, divided by 2)</button>
+          <button class="choice-btn" data-choice="D">D. 6, because df $= (3-1)(4-1) = 2 \times 3 = 6$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D.</strong> The degrees of freedom for a two-way chi-square test are df $= (r-1)(c-1)$. For a $3 \times 4$ table: df $= (3-1)(4-1) = 2 \times 3 = 6$. This formula applies to both homogeneity and independence tests. It reflects the number of free cells — once you know 6 cell values and all the marginal totals, the remaining cells are determined.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" data-lesson="8-2">Mark Lesson Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="8-1-gof.html" class="lnav-btn prev">
+        <span class="lnav-arrow">←</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Chi-Square Goodness of Fit</span></span>
+      </a>
+      <a href="8-3-indep.html" class="lnav-btn next">
+        <span class="lnav-arrow">→</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Chi-Square Test for Independence</span></span>
+      </a>
+    </div>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

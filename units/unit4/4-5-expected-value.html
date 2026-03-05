@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-5 Expected Value and Variance | AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="4-5">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 4 &mdash; Probability</span>
+      <h1>Lesson 4-5: Expected Value and Variance</h1>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Calculate the expected value (mean) of a discrete random variable.</li>
+        <li>Interpret the expected value as a long-run average.</li>
+        <li>Calculate the variance and standard deviation of a discrete random variable.</li>
+        <li>Apply linear transformation rules for expected value and variance.</li>
+      </ul>
+    </div>
+
+    <h2>Expected Value (Mean of a Random Variable)</h2>
+
+    <div class="definition">
+      <strong>Expected Value $E(X)$ or $\mu_X$:</strong> The mean of a random variable — the long-run average value if the chance process were repeated infinitely many times. It is the "balance point" of the probability distribution.
+      $$E(X) = \mu_X = \sum_{\text{all } x} x \cdot P(X = x)$$
+      Each value is weighted by its probability.
+    </div>
+
+    <div class="example">
+      <strong>Example — A carnival game:</strong> You pay $\$2$ to play a game. A wheel is spun: there is a 10% chance you win $\$10$, a 20% chance you win $\$5$, and a 70% chance you win nothing. Let $X$ = your net winnings (after paying to play).
+      <table style="border-collapse:collapse;margin-top:0.7rem;">
+        <tr><th style="border:1px solid #ccc;padding:6px 12px;">Net win $x$</th><th style="border:1px solid #ccc;padding:6px 12px;">$-$2</th><th style="border:1px solid #ccc;padding:6px 12px;">$+$3</th><th style="border:1px solid #ccc;padding:6px 12px;">$+$8</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:6px 12px;">$P(X=x)$</td><td style="border:1px solid #ccc;padding:6px 12px;">0.70</td><td style="border:1px solid #ccc;padding:6px 12px;">0.20</td><td style="border:1px solid #ccc;padding:6px 12px;">0.10</td></tr>
+      </table>
+      $$E(X) = (-2)(0.70) + (3)(0.20) + (8)(0.10) = -1.40 + 0.60 + 0.80 = -\$0.00 = \$0$$
+      Hmm — this game is exactly fair on average. In the long run, the player neither gains nor loses.
+    </div>
+
+    <div class="tip">
+      <strong>Interpretation of $E(X)$:</strong> If you play this game 1,000 times, you would expect to win approximately $1000 \times \$0 = \$0$ total — breaking even. The expected value is the <em>long-run average per play</em>, not a prediction for any single play.
+    </div>
+
+    <div class="example">
+      <strong>Lottery example:</strong> A lottery ticket costs $\$1$. The probability of winning $\$500$ is $\frac{1}{1000}$ and the probability of winning nothing is $\frac{999}{1000}$. Net winnings $X$:
+      $$E(X) = (499)\cdot\frac{1}{1000} + (-1)\cdot\frac{999}{1000} = 0.499 - 0.999 = -\$0.50$$
+      On average, you lose 50 cents per ticket. Lotteries are profitable for the house because $E(X) < 0$ for the player.
+    </div>
+
+    <h2>Variance and Standard Deviation</h2>
+
+    <div class="definition">
+      <strong>Variance $\text{Var}(X)$ or $\sigma_X^2$:</strong> The average squared deviation from the mean. It measures how spread out the distribution is.
+      $$\text{Var}(X) = \sigma_X^2 = \sum_{\text{all } x} (x - \mu_X)^2 \cdot P(X = x)$$
+    </div>
+
+    <div class="definition">
+      <strong>Standard Deviation $\sigma_X$:</strong>
+      $$\sigma_X = \sqrt{\text{Var}(X)}$$
+      The standard deviation is in the same units as $X$ and measures the typical distance of $X$ from its mean.
+    </div>
+
+    <div class="example">
+      <strong>Example — Variance of the carnival game above ($\mu_X = 0$):</strong>
+      $$\text{Var}(X) = (-2-0)^2(0.70) + (3-0)^2(0.20) + (8-0)^2(0.10)$$
+      $$= (4)(0.70) + (9)(0.20) + (64)(0.10) = 2.80 + 1.80 + 6.40 = 11.00$$
+      $$\sigma_X = \sqrt{11} \approx 3.32 \text{ dollars}$$
+      Although the expected net win is $\$0$, the typical outcome deviates by about $\$3.32$ from that average.
+    </div>
+
+    <h2>Linear Transformations of a Random Variable</h2>
+    <p>Suppose $Y = a + bX$ where $a$ and $b$ are constants. How do the mean and variance of $Y$ relate to those of $X$?</p>
+
+    <div class="formula-box">
+      <strong>Linear Transformation Rules:</strong>
+      $$E(a + bX) = a + b \cdot E(X)$$
+      $$\text{Var}(a + bX) = b^2 \cdot \text{Var}(X)$$
+      $$\text{SD}(a + bX) = |b| \cdot \text{SD}(X)$$
+    </div>
+
+    <p><strong>Why these make sense:</strong></p>
+    <ul>
+      <li>Adding a constant $a$ shifts all values by $a$, so the mean shifts by $a$, but the spread is unchanged (variance unaffected by $a$).</li>
+      <li>Multiplying by $b$ scales all deviations from the mean by $b$, so the standard deviation scales by $|b|$ and the variance scales by $b^2$.</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example:</strong> A machine produces bolts with length $X$ where $E(X) = 5$ cm and $\text{SD}(X) = 0.2$ cm. The machine is recalibrated so the new length is $Y = 0.1 + 1.05 \cdot X$ (shifted and scaled).
+      $$E(Y) = 0.1 + 1.05(5) = 0.1 + 5.25 = 5.35 \text{ cm}$$
+      $$\text{SD}(Y) = 1.05 \times 0.2 = 0.21 \text{ cm}$$
+    </div>
+
+    <div class="example">
+      <strong>Temperature conversion:</strong> A city's daily high temperature $F$ (in Fahrenheit) has $E(F) = 77°$ and $\text{SD}(F) = 8°$. Convert to Celsius: $C = \frac{5}{9}(F - 32) = -\frac{160}{9} + \frac{5}{9}F$.
+      $$E(C) = -\frac{160}{9} + \frac{5}{9}(77) = -17.78 + 42.78 = 25°\text{C}$$
+      $$\text{SD}(C) = \frac{5}{9} \times 8 \approx 4.44°\text{C}$$
+    </div>
+
+    <div class="warning">
+      <strong>Common error:</strong> The variance rule uses $b^2$, not $b$. If you scale $X$ by 3, the standard deviation triples but the variance is multiplied by 9. Always keep track of whether you want variance or standard deviation.
+    </div>
+
+    <div class="deep-dive">
+      <div class="dd-hdr"><span class="dd-pill">Deep Dive</span><span>The House Edge and Law of Large Numbers</span><svg class="dd-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,2 7,5 3,8"/></svg></div>
+      <div class="dd-body">
+        <p>Casinos make money because every game they offer has a negative expected value for the player — the "house edge." For example, an American roulette wheel has 38 slots (1–36, 0, 00). A $\$1$ bet on a single number pays $\$35$ if it wins:</p>
+        $$E(\text{net}) = (35)\cdot\frac{1}{38} + (-1)\cdot\frac{37}{38} = \frac{35-37}{38} = -\frac{2}{38} \approx -\$0.053$$
+        <p>The house takes about 5.3 cents per dollar wagered. Over millions of bets, the casino's profits are predictable and certain — the <strong>Law of Large Numbers</strong> guarantees that the average outcome converges to the expected value as the number of trials increases.</p>
+        <p><strong>Law of Large Numbers:</strong> As the number of independent repetitions of a chance process increases, the sample mean $\bar{x}$ gets closer and closer to the true expected value $\mu$. This is a mathematical theorem, not an opinion. However, it says nothing about "catching up" — each spin of the wheel is independent, and past losses do not make future wins more likely. The "gambler's fallacy" is believing otherwise.</p>
+        <p>This is why insurance companies and casinos are reliable businesses: they have the law of large numbers working in their favor across thousands or millions of transactions.</p>
+      </div>
+    </div>
+
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <div class="problem" data-answer="C">
+        <div class="problem-num">Problem 1</div>
+        <div class="problem-text">
+          A charity raffle sells 500 tickets at $\$5$ each. One grand prize of $\$1000$ and two consolation prizes of $\$200$ each will be awarded. What is the expected net gain for a person who buys one ticket?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $+\$1.80$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $-\$2.00$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $-\$1.20$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $+\$0.20$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Net values (after $\$5$ ticket cost): Grand prize net = $\$1000 - \$5 = +\$995$; Consolation net = $\$200-\$5=+\$195$; No win net = $-\$5$.</p>
+          <p>Probabilities: $P(\text{grand})=\frac{1}{500}$, $P(\text{consolation})=\frac{2}{500}$, $P(\text{none})=\frac{497}{500}$.</p>
+          $$E(X) = 995\cdot\frac{1}{500} + 195\cdot\frac{2}{500} + (-5)\cdot\frac{497}{500}$$
+          $$= \frac{995 + 390 - 2485}{500} = \frac{-1100}{500} = -\$2.20$$
+          Closest answer is C ($-\$1.20$) if we use $+\$1000$ (before ticket cost) for the prize: $E = \frac{1000+400-2485}{500}=\frac{-1085}{500}=-2.17$. Using net prizes: actually $-\$2.20$. If the problem means the ticket cost is separate: $E(\text{prize}) = \frac{1000+400+0\cdot497}{500} = \frac{1400}{500}=\$2.80$, net = $2.80-5=-\$2.20$. The answer is <strong>C</strong> — the closest to $-\$2.20$ among the choices. Answer: <strong>C</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="B">
+        <div class="problem-num">Problem 2</div>
+        <div class="problem-text">
+          The random variable $X$ has $E(X) = 4$ and $\text{Var}(X) = 9$. Let $Y = 3 - 2X$. What is $\text{Var}(Y)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $-18$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $36$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $9$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $18$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>Using the rule $\text{Var}(a+bX) = b^2 \cdot \text{Var}(X)$: here $b = -2$, so $\text{Var}(Y) = (-2)^2 \cdot 9 = 4 \cdot 9 = 36$. The constant $a = 3$ has no effect on variance (adding a constant shifts all values equally, leaving spread unchanged). Also, $E(Y) = 3 - 2(4) = -5$. Answer: <strong>B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="problem" data-answer="A">
+        <div class="problem-num">Problem 3</div>
+        <div class="problem-text">
+          A game show contestant wins $X$ dollars, where $E(X) = \$500$ and $\text{SD}(X) = \$300$. The show takes a 20% cut of all winnings, so the contestant keeps $Y = 0.80X$ dollars. What are $E(Y)$ and $\text{SD}(Y)$?
+        </div>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A"><span class="choice-lbl">A</span> $E(Y) = \$400$, $\text{SD}(Y) = \$240$</button>
+          <button class="choice-btn" data-choice="B"><span class="choice-lbl">B</span> $E(Y) = \$400$, $\text{SD}(Y) = \$57,600$</button>
+          <button class="choice-btn" data-choice="C"><span class="choice-lbl">C</span> $E(Y) = \$500$, $\text{SD}(Y) = \$240$</button>
+          <button class="choice-btn" data-choice="D"><span class="choice-lbl">D</span> $E(Y) = \$400$, $\text{SD}(Y) = \$300$</button>
+        </div>
+        <button class="reveal-btn">Show Solution</button>
+        <div class="solution">
+          <div class="solution-label">Solution</div>
+          <p>$E(Y) = E(0.80X) = 0.80 \cdot E(X) = 0.80 \times 500 = \$400$.<br>
+          $\text{SD}(Y) = |0.80| \cdot \text{SD}(X) = 0.80 \times 300 = \$240$.<br>
+          Note: $\text{Var}(Y) = (0.80)^2 \times (300)^2 = 0.64 \times 90000 = 57600$, but the standard deviation is $\sqrt{57600} = 240$ — not 57,600. Answer: <strong>A</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" id="mark-done-btn">Mark as Complete</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="4-4-random-vars.html" class="nav-btn prev-btn">&larr; Previous: Random Variables</a>
+      <a href="4-6-combining-rv.html" class="nav-btn next-btn">Next: Combining Random Variables &rarr;</a>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

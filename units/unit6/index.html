@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 6: Inference for Proportions – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-lesson="6-0">
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <span class="unit-tag">Unit 6</span>
+      <h1>Inference for Proportions</h1>
+      <p class="unit-description">Statistical inference allows us to draw conclusions about populations from sample data. In this unit you will construct and interpret confidence intervals, conduct hypothesis tests for proportions, understand inference errors, and compare two populations.</p>
+    </div>
+
+    <section class="unit-overview">
+      <h2>What You Will Learn</h2>
+      <p>Unit 6 introduces the two major tools of statistical inference: <strong>confidence intervals</strong> and <strong>hypothesis tests</strong>. We focus on categorical data — situations where we estimate or test a population proportion $p$. By the end of this unit you will be able to:</p>
+      <ul>
+        <li>Explain the meaning of statistical inference and why it works</li>
+        <li>Check all required conditions for inference procedures</li>
+        <li>Construct and correctly interpret confidence intervals for a proportion</li>
+        <li>Perform and interpret hypothesis tests for a proportion</li>
+        <li>Understand Type I errors, Type II errors, and statistical power</li>
+        <li>Compare proportions from two independent populations</li>
+      </ul>
+    </section>
+
+    <section class="lesson-list">
+      <h2>Lessons</h2>
+
+      <a href="6-1-intro-inference.html" class="lesson-item" data-lesson="6-1">
+        <div class="lesson-item-num" data-n="1">1</div>
+        <div class="lesson-item-title">Introduction to Inference</div>
+        <span class="lesson-item-tag" data-time="25 min">25 min</span>
+      </a>
+
+      <a href="6-2-ci-proportions.html" class="lesson-item" data-lesson="6-2">
+        <div class="lesson-item-num" data-n="2">2</div>
+        <div class="lesson-item-title">Confidence Intervals for Proportions</div>
+        <span class="lesson-item-tag" data-time="40 min">40 min</span>
+      </a>
+
+      <a href="6-3-ht-proportions.html" class="lesson-item" data-lesson="6-3">
+        <div class="lesson-item-num" data-n="3">3</div>
+        <div class="lesson-item-title">Hypothesis Tests for Proportions</div>
+        <span class="lesson-item-tag" data-time="40 min">40 min</span>
+      </a>
+
+      <a href="6-4-errors.html" class="lesson-item" data-lesson="6-4">
+        <div class="lesson-item-num" data-n="4">4</div>
+        <div class="lesson-item-title">Type I &amp; Type II Errors</div>
+        <span class="lesson-item-tag" data-time="30 min">30 min</span>
+      </a>
+
+      <a href="6-5-power.html" class="lesson-item" data-lesson="6-5">
+        <div class="lesson-item-num" data-n="5">5</div>
+        <div class="lesson-item-title">Power of a Test</div>
+        <span class="lesson-item-tag" data-time="30 min">30 min</span>
+      </a>
+
+      <a href="6-6-two-prop.html" class="lesson-item" data-lesson="6-6">
+        <div class="lesson-item-num" data-n="6">6</div>
+        <div class="lesson-item-title">Two-Proportion Inference</div>
+        <span class="lesson-item-tag" data-time="40 min">40 min</span>
+      </a>
+    </section>
+
+    <section class="unit-big-ideas">
+      <h2>Big Ideas in Unit 6</h2>
+      <div class="definition">
+        <strong>Parameters vs. Statistics</strong>
+        <p>A <em>parameter</em> is a fixed (but usually unknown) number describing a population. A <em>statistic</em> is a number computed from sample data. Inference uses statistics to draw conclusions about parameters.</p>
+      </div>
+      <div class="definition">
+        <strong>Confidence Interval</strong>
+        <p>A confidence interval gives a plausible range of values for an unknown parameter. A 95% confidence interval will capture the true parameter in about 95% of all samples taken by this method.</p>
+      </div>
+      <div class="definition">
+        <strong>Hypothesis Test</strong>
+        <p>A hypothesis test evaluates evidence against a null claim. The p-value measures how surprising the observed data would be if the null hypothesis were true.</p>
+      </div>
+    </section>
+
+    <section class="unit-exam-tips">
+      <h2>AP Exam Tips for Unit 6</h2>
+      <div class="tip">
+        <strong>Always check conditions.</strong> On the AP exam you must explicitly state and verify all three conditions (Random, Normal, Independent) before computing a confidence interval or test statistic. Skipping this step costs points.
+      </div>
+      <div class="tip">
+        <strong>Interpretation is everything.</strong> The most commonly missed points involve incorrect interpretation of confidence intervals and p-values. Practice the exact wording until it becomes automatic.
+      </div>
+      <div class="tip">
+        <strong>Conclusion format matters.</strong> Always write conclusions in context. "We reject $H_0$" earns no credit by itself — you must explain what that means for the scenario.
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/app.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2-5: Residuals and Residual Plots – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="2-5">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 2</a>
+        <span>›</span>
+        <span>Residuals and Residual Plots</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 2 · Lesson 5</div>
+      <h1>Residuals and Residual Plots</h1>
+      <p>Building a regression line is only the beginning. Residuals let us examine how well the model fits and whether a linear model is even appropriate. This lesson covers the tools we use to evaluate and critique a regression model.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Calculate and interpret a residual</li>
+        <li>Explain what residual plots reveal about model fit</li>
+        <li>Identify patterns in residual plots that indicate a linear model is inappropriate</li>
+        <li>Connect $r^2$ to the concept of explained variation</li>
+      </ul>
+    </div>
+
+    <h2>What Is a Residual?</h2>
+
+    <div class="formula-box">
+      <strong>Residual Formula</strong>
+      $$\text{Residual} = \text{Observed} - \text{Predicted} = y - \hat{y}$$
+    </div>
+
+    <div class="definition">
+      <strong>Residual:</strong> The difference between the actual observed value of the response variable and the value predicted by the regression line. A positive residual means the actual value is <em>above</em> the line; a negative residual means the actual value is <em>below</em> the line.
+    </div>
+
+    <div class="example">
+      <strong>Example: Calculating a Residual</strong>
+      <p>A student studies 7 hours per week. The regression equation is $\hat{\text{GPA}} = 2.086 + 0.156(\text{hours})$.</p>
+      <p><strong>Predicted GPA:</strong> $\hat{y} = 2.086 + 0.156(7) = 2.086 + 1.092 = 3.178$</p>
+      <p><strong>Actual GPA:</strong> The student's actual GPA is 3.5</p>
+      <p><strong>Residual:</strong> $e = 3.5 - 3.178 = +0.322$</p>
+      <p><strong>Interpretation:</strong> This student's actual GPA is 0.322 points <em>higher</em> than what the model predicted based on their study hours. The model underestimated this student's GPA.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Key fact:</strong> The sum of all residuals is always (approximately) zero for the LSRL: $\sum e_i = 0$. Some residuals are positive and some negative, but they balance out because the LSRL passes through $(\bar{x}, \bar{y})$.
+    </div>
+
+    <h2>Residual Plots</h2>
+
+    <div class="definition">
+      <strong>Residual Plot:</strong> A scatterplot that shows the residuals ($y - \hat{y}$) on the vertical axis and the explanatory variable $x$ (or the fitted values $\hat{y}$) on the horizontal axis. Residual plots are used to assess whether a linear model is appropriate and whether the conditions for regression are met.
+    </div>
+
+    <h2>Interpreting Residual Plots</h2>
+
+    <div class="definition">
+      <strong>Good Residual Plot (Linear Model Is Appropriate):</strong> The residuals are scattered randomly and unsystematically around the horizontal zero line, with no obvious pattern. The scatter should be roughly consistent across all values of $x$ (constant variance/homoscedasticity).
+    </div>
+
+    <div class="definition">
+      <strong>Curved Pattern in Residual Plot:</strong> If the residuals show a curved pattern (e.g., they are positive at low x, negative in the middle, and positive again at high x — or any consistent curve), this indicates the true relationship is nonlinear and a linear model is NOT appropriate. A transformation or curved model is needed.
+    </div>
+
+    <div class="definition">
+      <strong>Fan/Funnel Pattern:</strong> If the spread of residuals increases (or decreases) as $x$ increases, this indicates non-constant variance (heteroscedasticity). The linear model may still be okay for prediction, but standard error estimates will be unreliable.
+    </div>
+
+    <div class="example">
+      <strong>Example: Reading Residual Plots</strong>
+      <p>Three residual plots and their meanings:</p>
+      <ul>
+        <li><strong>Plot A:</strong> Residuals scattered randomly around 0 with consistent spread. Verdict: Linear model is appropriate. Go ahead and use the LSRL.</li>
+        <li><strong>Plot B:</strong> Residuals follow a U-shaped curve — positive, then negative, then positive. Verdict: The true relationship is curved (nonlinear). A linear model is NOT appropriate; consider a transformation.</li>
+        <li><strong>Plot C:</strong> Residuals fan out from left to right, with much more scatter at large x values. Verdict: Non-constant variance. The linear model's predictions become less reliable at larger x values.</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      On the AP exam, when asked about a residual plot: (1) Describe what you see (random scatter vs. a pattern), and (2) State what it means for the appropriateness of the linear model.
+    </div>
+
+    <h2>$r^2$: Proportion of Variation Explained</h2>
+
+    <div class="definition">
+      <strong>Total Variation (SST):</strong> The total squared deviation of each observed $y$ from the mean $\bar{y}$:
+      $$\text{SST} = \sum(y_i - \bar{y})^2$$
+      This represents how much $y$ varies if we know nothing about $x$.
+    </div>
+
+    <div class="definition">
+      <strong>Residual Variation (SSE):</strong> The total squared deviation of each observed $y$ from the predicted $\hat{y}$:
+      $$\text{SSE} = \sum(y_i - \hat{y}_i)^2$$
+      This is the variation that the linear model does <em>not</em> explain.
+    </div>
+
+    <div class="formula-box">
+      <strong>Coefficient of Determination</strong>
+      $$r^2 = 1 - \frac{\text{SSE}}{\text{SST}} = \frac{\text{SST} - \text{SSE}}{\text{SST}}$$
+      <p>$r^2$ equals the proportion of total variation in $y$ that is explained by the linear relationship with $x$. The remainder, $1 - r^2$, is the proportion of variation that is left unexplained (due to other factors or random chance).</p>
+    </div>
+
+    <div class="example">
+      <strong>Example: Decomposing Variation</strong>
+      <p>Suppose for our GPA data: SST = 1.80 and SSE = 0.70.</p>
+      $$r^2 = 1 - \frac{0.70}{1.80} = 1 - 0.389 = 0.611 \approx 61.1\%$$
+      <p><strong>Interpretation:</strong> About 61.1% of the variability in students' GPAs is explained by the linear relationship with hours studied per week. The remaining 38.9% is due to factors not included in the model.</p>
+    </div>
+
+    <div class="warning">
+      A high $r^2$ does not necessarily mean the model is good — you must also examine the residual plot. A curved relationship can produce a moderately high $r^2$ with a linear fit, while the residual plot clearly shows the model is inadequate. Always check the residual plot first.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 1.</strong> For a dataset on advertising spending ($x$, in thousands) and sales revenue ($y$, in thousands), the LSRL is $\hat{y} = 50 + 8x$. For a month when $\$12{,}000 was spent on advertising, actual sales were $\$160{,}000$. What is the residual for this observation?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $-\$14{,}000$</button>
+          <button class="choice-btn" data-choice="B">B. $+\$14{,}000$</button>
+          <button class="choice-btn" data-choice="C">C. $+\$160{,}000$</button>
+          <button class="choice-btn" data-choice="D">D. $-\$2{,}000$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p><strong>Predicted value:</strong> $\hat{y} = 50 + 8(12) = 50 + 96 = 146$ (thousands of dollars) = $\$146{,}000$</p>
+          <p><strong>Residual:</strong> $e = y - \hat{y} = 160 - 146 = +14$ (thousands) = $+\$14{,}000$</p>
+          <p>The actual sales were $\$14{,}000$ more than predicted by the model. This observation falls above the regression line.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> A residual plot for a linear regression of temperature on altitude shows residuals that are negative for low altitudes, positive for middle altitudes, and negative again for high altitudes — a clear curved pattern. What does this indicate?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The linear model fits the data well; the curve in residuals is random noise.</button>
+          <button class="choice-btn" data-choice="B">B. There are many outliers in the data that need to be removed.</button>
+          <button class="choice-btn" data-choice="C">C. A linear model is not appropriate because the true relationship between altitude and temperature is nonlinear.</button>
+          <button class="choice-btn" data-choice="D">D. The slope of the LSRL should be recalculated with a different formula.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>A curved (non-random) pattern in a residual plot is strong evidence that the true relationship between the variables is nonlinear, and therefore a linear model is not appropriate. The systematic pattern means the linear model is consistently making errors in a predictable direction — the signature of an incorrect model form. A transformation (such as taking the square root or log of one variable) may linearize the relationship.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> A regression of test score on study time gives $r = 0.85$. A student who studied for 5 hours scored 88. The model predicts a score of 82 for 5 hours of study. Which of the following is true?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The residual is $-6$ and the student performed worse than expected.</button>
+          <button class="choice-btn" data-choice="B">B. The $r^2$ value is 0.85, meaning 85% of variation is explained.</button>
+          <button class="choice-btn" data-choice="C">C. The residual is $+6$ but since it is positive, the model overestimated.</button>
+          <button class="choice-btn" data-choice="D">D. The residual is $+6$ and the student performed better than the model predicted.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>Residual $= y - \hat{y} = 88 - 82 = +6$. A positive residual means the observed value is <em>above</em> the regression line — the student scored 6 points <em>higher</em> than the model predicted. The model <em>underestimated</em> this student's performance.</p>
+          <p>Choice A has the wrong sign. Choice B is incorrect — $r^2 = (0.85)^2 = 0.7225 \approx 72.25\%$, not 85%. Choice C correctly computes the residual but incorrectly states what it means (a positive residual means the model underestimated, not overestimated).</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="2-5">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="2-4-lsrl.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Least-Squares Regression Line</span></span>
+      </a>
+      <a href="2-6-influential.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Influential Points &amp; Transformations</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

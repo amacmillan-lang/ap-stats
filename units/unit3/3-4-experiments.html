@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3-4: Observational Studies vs. Experiments – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="3-4">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 3</a>
+        <span>›</span>
+        <span>Observational Studies vs. Experiments</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 3 · Lesson 4</div>
+      <h1>Observational Studies vs. Experiments</h1>
+      <p>The single most important distinction in data collection is between observational studies and experiments. Only a well-designed experiment can establish a cause-and-effect relationship. Understanding why is central to critical thinking in statistics.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Distinguish observational studies from experiments</li>
+        <li>Explain why observational studies cannot establish causation</li>
+        <li>Define and identify: explanatory variable, response variable, and confounding variable</li>
+        <li>Explain the role of random assignment in experiments</li>
+        <li>Describe the concepts of control, replication, and blinding</li>
+        <li>Distinguish between single-blind and double-blind experiments</li>
+        <li>Explain the purpose of a placebo and the placebo effect</li>
+      </ul>
+    </div>
+
+    <h2>Observational Studies vs. Experiments</h2>
+
+    <div class="definition">
+      <strong>Observational Study:</strong> Researchers observe and measure variables without actively imposing any treatment or intervention. The researcher is a passive recorder — no conditions are manipulated. Examples: surveys, medical record reviews, census data.
+    </div>
+
+    <div class="definition">
+      <strong>Experiment:</strong> Researchers deliberately impose a <em>treatment</em> on subjects and measure the response. The key feature is that the researcher controls who gets which treatment, ideally through <em>random assignment</em>. Examples: clinical drug trials, agricultural yield studies, psychology experiments.
+    </div>
+
+    <div class="warning">
+      <strong>The Golden Rule:</strong> Only a well-designed experiment with random assignment can establish a cause-and-effect relationship. Observational studies can show association, but association is not causation.
+    </div>
+
+    <h2>Explanatory and Response Variables</h2>
+
+    <div class="definition">
+      <strong>Explanatory Variable (Factor):</strong> The variable whose effect on the response we are studying. In an experiment, it is the treatment applied. Also called the <em>independent variable</em>.
+    </div>
+
+    <div class="definition">
+      <strong>Response Variable:</strong> The outcome we measure to assess the effect of the explanatory variable. Also called the <em>dependent variable</em>.
+    </div>
+
+    <h2>Confounding</h2>
+
+    <div class="definition">
+      <strong>Confounding Variable:</strong> A variable that is associated with both the explanatory variable and the response variable, making it impossible to determine which variable is actually responsible for changes in the response. Confounding is the primary reason observational studies cannot establish causation.
+    </div>
+
+    <div class="example">
+      <strong>Example: Confounding in Observational Studies</strong>
+      <p>An observational study finds that people who carry cigarette lighters are more likely to develop lung cancer. Does carrying a lighter <em>cause</em> lung cancer?</p>
+      <p>No — <strong>smoking</strong> is a confounding variable. Smokers are more likely to carry lighters (explaining the association between lighters and cancer) AND smoking causes lung cancer (explaining the cancer). The apparent relationship between lighters and cancer is entirely due to this confounding variable.</p>
+    </div>
+
+    <div class="example">
+      <strong>Example: Confounding in Health Research</strong>
+      <p>Observational data shows that people who take vitamins regularly tend to live longer. Researchers want to conclude that vitamins extend life. What confounds this?</p>
+      <p>People who take vitamins regularly are also more likely to exercise, eat well, see doctors regularly, and engage in other healthy behaviors. These <em>healthy lifestyle factors</em> — not the vitamins — may explain the longer life. This confounding makes it impossible to isolate the effect of vitamins alone. A randomized experiment (randomly assigning some people to take vitamins and others to take a placebo) would control for these confounds.</p>
+    </div>
+
+    <h2>Why Random Assignment Controls Confounding</h2>
+
+    <div class="definition">
+      <strong>Random Assignment:</strong> The process of using chance to determine which treatment each experimental subject receives. Random assignment tends to balance all confounding variables — both known and unknown — across the treatment groups, so differences in the response can be attributed to the treatment.
+    </div>
+
+    <div class="example">
+      <strong>Why It Works:</strong> Suppose we want to test whether a new study app improves test scores. If we let students choose which group they're in, motivated students will choose the app group — and their motivation (a confound) will make the app look better than it is. If we randomly assign students to "app" or "no app," motivation will be roughly equal in both groups (by the laws of chance). Now, any difference in test scores is much more plausibly due to the app itself.
+    </div>
+
+    <h2>Key Principles of Experiments</h2>
+
+    <h3>Control</h3>
+    <div class="definition">
+      <strong>Control:</strong> The comparison group that does not receive the treatment of interest, or receives a standard treatment. Having a control group allows us to compare outcomes and attribute differences to the treatment. Without a control group, we cannot know if any observed change would have happened anyway.
+    </div>
+
+    <h3>Replication</h3>
+    <div class="definition">
+      <strong>Replication:</strong> Using enough subjects in each treatment group so that results are reliable and not due to chance variation. With more subjects, random variability in outcomes averages out, and real treatment effects become detectable. Note: "Replication" in this context refers to large sample size, not repeating an entire experiment (though that is also important in science).
+    </div>
+
+    <h3>Blinding</h3>
+    <div class="definition">
+      <strong>Single-Blind Experiment:</strong> The subjects do not know which treatment they are receiving (e.g., which pill is the drug and which is the placebo), but the researchers do know.
+    </div>
+    <div class="definition">
+      <strong>Double-Blind Experiment:</strong> Neither the subjects NOR the researchers who interact with them or measure their outcomes know which treatment group each subject is in. This eliminates both the placebo effect and researcher bias simultaneously. Double-blind is the gold standard.
+    </div>
+
+    <div class="definition">
+      <strong>Placebo:</strong> An inert treatment (e.g., a sugar pill) that appears identical to the real treatment but has no active effect. Given to the control group.
+    </div>
+    <div class="definition">
+      <strong>Placebo Effect:</strong> The phenomenon where subjects show improvement simply because they believe they are receiving a treatment, even when the treatment is inert. Placebos and blinding control for this effect.
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 1.</strong> A study tracks 1,000 adults for 10 years and records their coffee consumption and rates of developing Type 2 diabetes. No treatments are imposed. At the end, researchers find that higher coffee consumption is associated with lower diabetes rates. What conclusion is most appropriate?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Drinking coffee causes a reduction in the risk of Type 2 diabetes.</button>
+          <button class="choice-btn" data-choice="B">B. There is no meaningful relationship between coffee and diabetes because this is not an experiment.</button>
+          <button class="choice-btn" data-choice="C">C. There is an association between coffee consumption and diabetes rates, but causation cannot be established because this is an observational study.</button>
+          <button class="choice-btn" data-choice="D">D. The study proves that doctors should recommend coffee to patients at risk for diabetes.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: C</strong></p>
+          <p>This is an observational study — researchers observed existing behaviors without imposing any treatment. Observational studies can identify associations but cannot establish causation because of potential confounding. For example, people who drink more coffee might also have lower-calorie diets or exercise more — both of which reduce diabetes risk. Without random assignment, we cannot separate the effect of coffee from these other factors. Choice A uses causal language ("causes") which is not justified. Choice B goes too far in the other direction — observational studies are valuable and can find real associations.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="B">
+        <p><strong>Problem 2.</strong> In a clinical trial testing a new blood pressure medication, neither the patients nor the doctors measuring their blood pressure know who received the actual medication and who received a placebo. What type of study design is this?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. Single-blind experiment, because only one type of pill is given</button>
+          <button class="choice-btn" data-choice="B">B. Double-blind experiment, because neither the subjects nor the researchers know who got the treatment</button>
+          <button class="choice-btn" data-choice="C">C. Observational study, because blood pressure is being measured (observed)</button>
+          <button class="choice-btn" data-choice="D">D. Matched pairs design, because patients are compared to their own baseline</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B</strong></p>
+          <p>A double-blind experiment is one in which neither the subjects nor the people administering/measuring the experiment know who received the treatment versus the placebo. This controls for both the placebo effect (subjects can't respond differently if they don't know what they got) and researcher bias (doctors can't unconsciously measure or record outcomes differently based on patient group). This is the gold standard for medical research.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> Researchers observe that students who eat breakfast daily have higher GPAs than students who skip breakfast. A newspaper headline reads: "Eating Breakfast Boosts Academic Performance." Which of the following is the best statistical critique of this headline?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The sample size was probably too small to be reliable.</button>
+          <button class="choice-btn" data-choice="B">B. GPA is not a valid measure of academic performance.</button>
+          <button class="choice-btn" data-choice="C">C. The researchers should have used a different statistical test.</button>
+          <button class="choice-btn" data-choice="D">D. This was an observational study; confounding variables (such as family income or overall health habits) may explain both breakfast eating and higher GPA, so causation cannot be established.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>This is an observational study, and the headline claims causation. Possible confounders: students from higher-income families are more likely to eat breakfast AND more likely to have academic support resources. Students who are more health-conscious may eat breakfast AND study more. These confounds could fully explain the association without breakfast itself having any causal effect. The appropriate conclusion is: "Students who eat breakfast tend to have higher GPAs, but we cannot conclude that eating breakfast causes higher GPAs."</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="3-4">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="3-3-bias.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Sources of Bias</span></span>
+      </a>
+      <a href="3-5-design.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Principles of Experimental Design</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>

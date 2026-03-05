@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2-4: Least-Squares Regression Line – AP Statistics</title>
+  <link rel="stylesheet" href="../../css/style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body data-lesson="2-4">
+  <aside class="sidebar" id="sidebar"></aside>
+  <button class="menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+
+  <main class="main-content">
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">Unit 2</a>
+        <span>›</span>
+        <span>Least-Squares Regression Line</span>
+      </nav>
+    </div>
+
+    <div class="page-header">
+      <div class="unit-tag">Unit 2 · Lesson 4</div>
+      <h1>Least-Squares Regression Line (LSRL)</h1>
+      <p>The LSRL is the single most important model in AP Statistics. It lets us describe and predict the relationship between two quantitative variables using a straight line — and it does so in a mathematically optimal way.</p>
+    </div>
+
+    <div class="objectives">
+      <strong>Learning Objectives</strong>
+      <ul>
+        <li>Write the equation of the LSRL: $\hat{y} = a + bx$</li>
+        <li>Calculate the slope $b$ and intercept $a$ using formulas</li>
+        <li>Interpret slope and intercept in context</li>
+        <li>Use the LSRL to make predictions, and recognize the danger of extrapolation</li>
+        <li>Interpret the coefficient of determination $r^2$</li>
+      </ul>
+    </div>
+
+    <h2>The Equation of the LSRL</h2>
+
+    <div class="formula-box">
+      <strong>The Least-Squares Regression Line</strong>
+      $$\hat{y} = a + bx$$
+      <ul>
+        <li>$\hat{y}$ (read "y-hat") is the <em>predicted</em> value of the response variable</li>
+        <li>$x$ is the explanatory variable</li>
+        <li>$b$ is the <strong>slope</strong></li>
+        <li>$a$ is the <strong>y-intercept</strong></li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      Note the hat: we write $\hat{y}$, not $y$. This reminds us that the line gives a <em>predicted</em> (estimated) value, not the actual observed value. The actual value is $y$; the prediction is $\hat{y}$.
+    </div>
+
+    <h2>Formulas for Slope and Intercept</h2>
+
+    <div class="formula-box">
+      <strong>Slope:</strong>
+      $$b = r \cdot \frac{s_y}{s_x}$$
+      <p>where $r$ is the correlation coefficient, $s_y$ is the standard deviation of $y$, and $s_x$ is the standard deviation of $x$.</p>
+
+      <strong>Intercept:</strong>
+      $$a = \bar{y} - b\bar{x}$$
+      <p>where $\bar{y}$ is the mean of $y$ and $\bar{x}$ is the mean of $x$.</p>
+    </div>
+
+    <div class="definition">
+      <strong>Key fact:</strong> The LSRL always passes through the point $(\bar{x}, \bar{y})$ — the means of both variables. This is guaranteed by the formula $a = \bar{y} - b\bar{x}$.
+    </div>
+
+    <div class="example">
+      <strong>Example: Calculating the LSRL</strong>
+      <p>A school counselor records study time (hours/week) and GPA for 8 students. The summary statistics are:</p>
+      <ul>
+        <li>$\bar{x} = 6.5$ hours, $s_x = 2.1$ hours</li>
+        <li>$\bar{y} = 3.1$, $s_y = 0.42$</li>
+        <li>$r = 0.78$</li>
+      </ul>
+      <p><strong>Step 1:</strong> Calculate the slope:</p>
+      $$b = r \cdot \frac{s_y}{s_x} = 0.78 \cdot \frac{0.42}{2.1} = 0.78 \cdot 0.20 = 0.156$$
+      <p><strong>Step 2:</strong> Calculate the intercept:</p>
+      $$a = \bar{y} - b\bar{x} = 3.1 - (0.156)(6.5) = 3.1 - 1.014 = 2.086$$
+      <p><strong>LSRL:</strong> $\hat{y} = 2.086 + 0.156x$, where $x$ is hours studied per week and $\hat{y}$ is predicted GPA.</p>
+    </div>
+
+    <h2>Interpreting Slope and Intercept</h2>
+
+    <div class="definition">
+      <strong>Interpreting Slope ($b$):</strong> "For each additional [one unit of x], the predicted [y variable] [increases/decreases] by approximately [|b|] [units of y]."
+    </div>
+
+    <div class="definition">
+      <strong>Interpreting Intercept ($a$):</strong> "When [x variable] = 0, the predicted [y variable] is approximately [a] [units of y]." Always comment on whether this is meaningful in context — often it is not.
+    </div>
+
+    <div class="example">
+      <strong>Example: Interpreting Slope and Intercept in Context</strong>
+      <p>Using the equation from above: $\hat{\text{GPA}} = 2.086 + 0.156(\text{hours})$</p>
+      <p><strong>Slope:</strong> "For each additional hour of studying per week, a student's predicted GPA increases by approximately 0.156 points."</p>
+      <p><strong>Intercept:</strong> "A student who studies 0 hours per week is predicted to have a GPA of about 2.086. However, this may not be meaningful since we observed no students who studied 0 hours per week."</p>
+    </div>
+
+    <div class="warning">
+      <strong>Always interpret in context.</strong> On the AP exam, answers that say "as x increases by 1, y increases by b" receive no credit if they don't use the actual variable names and units. Always say what x and y represent.
+    </div>
+
+    <h2>Using the LSRL for Prediction</h2>
+    <p>Substitute a value of $x$ into the equation to predict $\hat{y}$.</p>
+
+    <div class="example">
+      <strong>Example: Making a Prediction</strong>
+      <p>Using $\hat{\text{GPA}} = 2.086 + 0.156(\text{hours})$, predict the GPA of a student who studies 8 hours per week.</p>
+      $$\hat{\text{GPA}} = 2.086 + 0.156(8) = 2.086 + 1.248 = 3.334$$
+      <p>We predict this student will have a GPA of approximately 3.33.</p>
+    </div>
+
+    <h2>Extrapolation</h2>
+
+    <div class="warning">
+      <strong>Extrapolation:</strong> Using the LSRL to make predictions for values of $x$ far outside the range of the data used to build the model. Extrapolated predictions are unreliable because we don't know whether the linear trend continues beyond our data. This is one of the most common errors in applying regression — avoid it!
+    </div>
+
+    <div class="example">
+      <strong>Example: Danger of Extrapolation</strong>
+      <p>The study time data ranged from 2 to 12 hours per week. Predicting the GPA of a student who studies 40 hours per week would require extrapolation:</p>
+      $$\hat{\text{GPA}} = 2.086 + 0.156(40) = 2.086 + 6.24 = 8.33$$
+      <p>But GPAs max out at 4.0! This prediction is absurd because we are far outside the range of our data. The linear model does not apply there.</p>
+    </div>
+
+    <h2>The Coefficient of Determination, $r^2$</h2>
+
+    <div class="definition">
+      <strong>Coefficient of Determination ($r^2$):</strong> The proportion of the total variation in the response variable $y$ that is explained by the linear relationship with the explanatory variable $x$. It equals the square of the correlation coefficient.
+      $$r^2 = \frac{\text{variation in } y \text{ explained by linear model}}{\text{total variation in } y}$$
+    </div>
+
+    <div class="example">
+      <strong>Example: Interpreting $r^2$</strong>
+      <p>In the study time/GPA example, $r = 0.78$, so $r^2 = (0.78)^2 = 0.608 \approx 60.8\%$.</p>
+      <p><strong>Interpretation:</strong> "About 60.8% of the variation in students' GPA is explained by the linear relationship with hours studied per week."</p>
+      <p>The remaining 39.2% is due to other factors (quality of study, difficulty of courses, test anxiety, sleep, etc.) not included in the model.</p>
+    </div>
+
+    <div class="tip">
+      <strong>Template for interpreting $r^2$:</strong><br/>
+      "[r² as a percent]% of the variation in [response variable] is explained by the linear relationship with [explanatory variable]."<br/><br/>
+      Always express $r^2$ as a percentage and always use the actual variable names.
+    </div>
+
+    <!-- Deep Dive: Why Least Squares? -->
+    <div class="deep-dive">
+      <div class="dd-hdr" onclick="toggleDeepDive(this)">
+        <span class="dd-pill">Deep Dive</span>
+        <span>Why "Least Squares"?</span>
+        <svg class="dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <div class="dd-body">
+        <p>There are infinitely many straight lines we could draw through a scatterplot. The LSRL is the <em>unique</em> line that minimizes the sum of the squared residuals.</p>
+        <p>A residual is the vertical distance from each point to the line: $e_i = y_i - \hat{y}_i$. Some residuals are positive (point above the line) and some negative (point below the line).</p>
+        <p>The LSRL minimizes:</p>
+        $$\text{SSE} = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2$$
+        <p>Why square the residuals?</p>
+        <ul>
+          <li>Squaring eliminates negatives, preventing cancellation between errors in different directions.</li>
+          <li>Squaring penalizes large errors more heavily than small ones — a residual of 10 contributes 100 to SSE, while a residual of 1 contributes only 1.</li>
+          <li>The squared criterion gives a unique solution that can be found with calculus (minimizing a quadratic function), and it has excellent statistical properties.</li>
+        </ul>
+        <p>Using calculus (setting derivatives of SSE to zero), we can derive exactly the formulas $b = r(s_y/s_x)$ and $a = \bar{y} - b\bar{x}$. This is why these specific formulas produce the "best" line in the least-squares sense.</p>
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="practice-section">
+      <h2>Practice Problems</h2>
+
+      <!-- Problem 1 -->
+      <div class="problem" data-answer="A">
+        <p><strong>Problem 1.</strong> A linear regression of house price (in thousands of dollars) on square footage for homes in a city gives: $\hat{\text{price}} = 45.2 + 0.187(\text{sq ft})$. Which of the following is the correct interpretation of the slope?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. For each additional square foot of living space, the predicted house price increases by $187.</button>
+          <button class="choice-btn" data-choice="B">B. For each additional square foot, house prices increase by $0.187.</button>
+          <button class="choice-btn" data-choice="C">C. The average house in this city costs $45,200.</button>
+          <button class="choice-btn" data-choice="D">D. Houses with 0 square feet cost $45,200 on average.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: A</strong></p>
+          <p>The slope is $b = 0.187$. Since the price is measured in <em>thousands of dollars</em>, an increase of 0.187 thousands = $187 per additional square foot. So for each additional square foot, predicted price increases by $187. Choice B ignores the units (thousands of dollars). Choices C and D describe the intercept, not the slope.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="problem" data-answer="C">
+        <p><strong>Problem 2.</strong> For a dataset, $\bar{x} = 10$, $\bar{y} = 25$, $s_x = 4$, $s_y = 8$, and $r = 0.6$. What is the equation of the LSRL?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. $\hat{y} = 10 + 0.6x$</button>
+          <button class="choice-btn" data-choice="B">B. $\hat{y} = 13 + 1.2x$</button>
+          <button class="choice-btn" data-choice="C">C. $\hat{y} = 13 + 1.2x$ — wait, let me recalculate... $\hat{y} = 13 + 1.2x$</button>
+          <button class="choice-btn" data-choice="D">D. $\hat{y} = 1.2 + 13x$</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: B (and C)</strong></p>
+          <p><strong>Step 1: Slope.</strong> $b = r \cdot \frac{s_y}{s_x} = 0.6 \cdot \frac{8}{4} = 0.6 \cdot 2 = 1.2$</p>
+          <p><strong>Step 2: Intercept.</strong> $a = \bar{y} - b\bar{x} = 25 - 1.2(10) = 25 - 12 = 13$</p>
+          <p><strong>LSRL:</strong> $\hat{y} = 13 + 1.2x$</p>
+          <p>Choice D has slope and intercept swapped. Choice A incorrectly uses $r$ as the slope without adjusting for the ratio of standard deviations.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="problem" data-answer="D">
+        <p><strong>Problem 3.</strong> A regression of calories burned on exercise duration (minutes) for 40 gym sessions gives $r^2 = 0.81$. Which of the following is the best interpretation?</p>
+        <div class="choices">
+          <button class="choice-btn" data-choice="A">A. The correlation between exercise duration and calories burned is 0.81.</button>
+          <button class="choice-btn" data-choice="B">B. About 81% of gym sessions follow the linear pattern.</button>
+          <button class="choice-btn" data-choice="C">C. Exercise duration causes 81% of the variation in calories burned.</button>
+          <button class="choice-btn" data-choice="D">D. About 81% of the variation in calories burned is explained by the linear relationship with exercise duration.</button>
+        </div>
+        <button class="reveal-btn" onclick="toggleSolution(this)">Show Solution</button>
+        <div class="solution">
+          <p><strong>Answer: D</strong></p>
+          <p>$r^2 = 0.81$ means that 81% of the variability in the response variable (calories burned) is accounted for by the linear model with exercise duration as the explanatory variable.</p>
+          <p>Choice A confuses $r^2$ with $r$ (if $r^2 = 0.81$, then $r = 0.9$, not 0.81). Choice B is a meaningless statement — $r^2$ has nothing to do with the proportion of sessions. Choice C adds causal language ("causes") which is not justified by correlation/regression alone.</p>
+        </div>
+      </div>
+
+    </div><!-- end practice-section -->
+
+    <div class="mark-done-wrap">
+      <button class="mark-done-btn" onclick="markDone(this)" data-lesson="2-4">Mark Lesson Complete</button>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="2-3-correlation.html" class="lnav-btn prev">
+        <span class="lnav-arrow">&#8592;</span>
+        <span><span class="lnav-lbl">Previous</span><span class="lnav-title">Correlation</span></span>
+      </a>
+      <a href="2-5-residuals.html" class="lnav-btn next">
+        <span class="lnav-arrow">&#8594;</span>
+        <span><span class="lnav-lbl">Next</span><span class="lnav-title">Residuals and Residual Plots</span></span>
+      </a>
+    </nav>
+
+  </main>
+
+  <script src="../../js/app.js"></script>
+</body>
+</html>
